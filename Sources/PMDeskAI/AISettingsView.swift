@@ -19,8 +19,8 @@ struct AISettingsView: View {
             Label(zh ? "AI 模型" : "AI model", systemImage: "sparkles").font(.headline)
             Text(
                 zh
-                    ? "使用自己的 API 密钥或本机模型。「主线」仅在你测试连接或发送素材时访问该服务。"
-                    : "Use your own key or a local model. Planstrand contacts the service only when you test or send."
+                    ? "使用自己的 API 密钥或本机模型。「\(Brand.name)」仅在你测试连接或发送素材时访问该服务。"
+                    : "Use your own key or a local model. \(Brand.name) contacts the service only when you test or send."
             )
             .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
 

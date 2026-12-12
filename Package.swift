@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "Planstrand",
+    name: "PMDeskAI",
     platforms: [.macOS(.v14)],
     targets: [
         .executableTarget(
-            name: "Planstrand", path: "Sources/Roadsprig",
+            name: "PMDeskAI",
             resources: [.copy("Artwork")]
         )
     ]

@@ -75,14 +75,14 @@ struct EditorFlow: View {
                     }
                     HStack(spacing: 13) {
                         Text(String(index + 1)).font(.system(size: 12, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white).frame(width: 23, height: 23).background(Color.sprig, in: Circle())
+                            .foregroundStyle(.white).frame(width: 23, height: 23).background(Color.brandBlue, in: Circle())
                         Text(nodes[index]).font(.system(size: 14, weight: .medium)).textSelection(.enabled)
                         Spacer()
                     }
                     .padding(.horizontal, 16).padding(.vertical, 12)
                     .frame(maxWidth: 370, alignment: .leading)
-                    .background(Color.sprig.opacity(0.065), in: RoundedRectangle(cornerRadius: 11))
-                    .overlay(RoundedRectangle(cornerRadius: 11).stroke(Color.sprig.opacity(0.22)))
+                    .background(Color.brandBlue.opacity(0.065), in: RoundedRectangle(cornerRadius: 11))
+                    .overlay(RoundedRectangle(cornerRadius: 11).stroke(Color.brandBlue.opacity(0.22)))
                 }
                 if !text.isEmpty {
                     Text(

@@ -1,6 +1,6 @@
-# Planstrand roadmap · 主线后续方向
+# PMDesk AI roadmap · 后续方向
 
-These questions guide our next round of product research. Scope and release dates are open. [Share a workflow](https://github.com/yxl-lab/Roadsprig/issues/new/choose) with an example of what you need to decide and how you handle it today.
+These questions guide our next round of product research. Scope and release dates are open. [Share a workflow](https://github.com/yxl-lab/PMDesk-AI/issues/new/choose) with an example of what you need to decide and how you handle it today.
 
 | Area | Question |
 | --- | --- |
@@ -12,7 +12,7 @@ These questions guide our next round of product research. Scope and release date
 
 ## 中文版
 
-以下方向还在调研，尚未排期。欢迎结合自己的工作[举例说明](https://github.com/yxl-lab/Roadsprig/issues/new/choose)，你需要做什么判断，现在怎样处理。
+以下方向还在调研，尚未排期。欢迎结合自己的工作[举例说明](https://github.com/yxl-lab/PMDesk-AI/issues/new/choose)，你需要做什么判断，现在怎样处理。
 
 | 方向 | 待验证的问题 |
 | --- | --- |

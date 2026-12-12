@@ -1,8 +1,8 @@
-# Planstrand · Workspace for Product Managers
+# PMDesk AI ｜ Workspace for Product Managers
 
-**主线 · 产品经理工作台**
+**PMDesk AI ｜ 产品经理工作台**
 
-From request to release.　从需求到交付，一条主线。
+Your product work, all in one place.　产品经理的一天，从这里开始。
 
 ## Who opens the app, and why?
 
@@ -23,9 +23,9 @@ These are design hypotheses drawn from public product documentation. Validate wi
 
 ## Identity
 
-**Planstrand** pairs the plan with the thread of evidence behind it. **主线** is what a product manager follows when a release review starts with “Which customer asked for this?” Version 1.2.0 uses a blue folded ribbon to form the letter P. On the welcome screen, the ribbon has room to unfold. In a busy workspace the smaller mark sits beside the product name and description.
+In **PMDesk AI**, PM stands for product manager. Desk brings the work of the day together, from a customer interview to a release review. AI refers to an optional assistant that works with a model the user chooses. The core workspace runs offline.
 
-Use **Planstrand · Workspace for Product Managers** in English and **主线 · 产品经理工作台** in Simplified Chinese. The [native identity](../Sources/Roadsprig/Identity.swift) pairs the localized name with its descriptor. The [artwork](../Sources/Roadsprig/Artwork/) and [vector marks](../assets/brand/) share the same fold.
+Keep the name **PMDesk AI** in both languages. Pair it with **Workspace for Product Managers** in English and **产品经理工作台** in Simplified Chinese. The [brand text](../Sources/PMDeskAI/Brand.swift) and [native layout](../Sources/PMDeskAI/Identity.swift) keep the name and description together on the welcome screen and in the toolbar. The [blue ribbon](../assets/brand/PMDesk.svg) folds into the letter P. The [Mac icon](../Sources/PMDeskAI/Artwork/PMDeskIcon.png) keeps that shape at small sizes.
 
 The light palette combines deep ink, paper and a cool gray sidebar. Blue marks primary actions and selections. Amber flags risks. The dark palette adapts the surfaces and text separately. Use system type, tabular figures and short labels that leave room for Chinese and English product names. Show dates, counts and charts only when the user has relevant records.
 
@@ -40,16 +40,16 @@ The light palette combines deep ink, paper and a cool gray sidebar. Blue marks p
 
 ## 中文设计说明
 
-产品经理准备评审时，常常要把几件事讲清楚。谁遇到了什么问题？为什么优先做这个方案？上线后看哪个指标？「主线」指的就是串起这些问题的依据。从一条客服工单出发，可以沿着需求、里程碑或文档找到指标，也可以倒过来，从指标找到当时的工单。
+PMDesk AI 中的 PM 指产品经理，Desk 指每天打开的工作台，AI 指可自行配置模型的产品助手。打开「今日」就能看到新反馈、近期任务和下一次发布。准备评审时，可以从工单查到当时的需求、取舍和上线后的指标，也能从指标倒查工单。日常工作无需联网或配置模型。
 
-1.2.0 版采用蓝色折带组成的 P 形图标。欢迎页展开折带，工作台将标志放在顶部工具栏，给标题、表格和长文档留出空间。中文使用「主线 · 产品经理工作台」，英文使用「Planstrand · Workspace for Product Managers」。选中项和主要操作用蓝色，风险提示用琥珀色。
+中英文都保留 PMDesk AI 这个名称。中文副标题写作「产品经理工作台」，英文写作「Workspace for Product Managers」。蓝色折带组成字母 P，在欢迎页展开，在顶部工具栏里缩小，让出阅读表格和长文档的空间。选中项和主要操作用蓝色，风险提示用琥珀色。
 
-- 查两条记录之间的关系，用「主线追踪」。准备发布评审，用「发布简报」集中检查依据、范围、进度和结果。关联可以帮助回溯决策，效果仍需结合实际数据验证。
+- 查两条记录之间的关系，用「关联追踪」。准备发布评审，用「发布简报」集中检查依据、范围、进度和结果。关联可以帮助回溯决策，效果仍需结合实际数据验证。
 - 中英文共用同一套界面和数据结构。示例、模板和提示语按工作习惯分别编写。中文评审关心异常流程、埋点、灰度和回滚，英文征求意见稿需要写清待定事项、备选方案和反馈期限。两套模板在任一界面都可用。
 - 前面的调研引用了公开产品资料，设计判断仍需结合实际使用验证。
 
-## Earlier identity · 旧版标志
+## Earlier releases · 历史版本
 
-Roadsprig (路芽), the name used in versions 1.0 and 1.1, combined a roadmap with a growing sprig. Its white stem and lime leaf appeared on evergreen with the line “Trace every release back to a customer need.” The repository and compatibility identifiers retain the old name.
+Versions 1.0 and 1.1 shipped as Roadsprig. Version 1.2.0 introduced the blue ribbon under the Planstrand name. PMDesk AI 1.2.1 keeps the ribbon and the existing [library and credential identifiers](DEVELOPMENT.md#upgrade-compatibility).
 
-路芽（Roadsprig）是 1.0 和 1.1 版的名称。旧标志为深绿色底上的白色枝干与嫩绿叶片，标语为「让每次上线，都有用户需求可追溯。」仓库地址、产品库目录及部分兼容标识保留旧名。
+1.0 和 1.1 版名为路芽，1.2.0 版名为主线，首次采用蓝色折带。PMDesk AI 1.2.1 延续折带标志，同时沿用旧版的产品库目录、偏好设置和钥匙串标识，方便现有用户[原地升级](GUIDE.zh-CN.md#安装或升级)。

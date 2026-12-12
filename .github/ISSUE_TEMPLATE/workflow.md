@@ -7,7 +7,7 @@ title: ""
 
 ### What were you trying to decide or deliver? / 你需要做什么决策或交付什么成果？
 
-### Where did you get stuck in Planstrand? / 使用主线时，哪一步遇到了困难？
+### Where did you get stuck in PMDesk AI? / 使用 PMDesk AI 时，哪一步遇到了困难？
 
 ### What would a good outcome look like? / 你希望怎样完成这一步？
 

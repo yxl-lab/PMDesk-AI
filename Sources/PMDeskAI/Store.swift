@@ -182,7 +182,7 @@ final class Store: ObservableObject {
     func export(csv: Bool) {
         let dialog = NSSavePanel()
         dialog.allowedContentTypes = [csv ? .commaSeparatedText : .json]
-        dialog.nameFieldStringValue = csv ? "Planstrand.csv" : "Planstrand-\(Date.now.ISO8601Format().prefix(10)).json"
+        dialog.nameFieldStringValue = csv ? "\(Brand.name).csv" : "\(Brand.name)-\(Date.now.ISO8601Format().prefix(10)).json"
         guard dialog.runModal() == .OK, let url = dialog.url else { return }
         do {
             if csv, let current {

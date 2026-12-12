@@ -3,9 +3,11 @@ import Foundation
 @main
 struct EditorChecks {
     @MainActor static func main() throws {
-        precondition(PlanstrandIdentity.name(true) == "主线" && PlanstrandIdentity.name(false) == "Planstrand")
-        precondition(PlanstrandIdentity.category(true) == "产品经理工作台")
-        precondition(PlanstrandIdentity.category(false) == "Workspace for Product Managers")
+        precondition(Brand.name == "PMDesk AI")
+        precondition(Brand.title(true) == "PMDesk AI ｜ 产品经理工作台")
+        precondition(Brand.title(false) == "PMDesk AI ｜ Workspace for Product Managers")
+        precondition(Brand.category(true) == "产品经理工作台")
+        precondition(Brand.category(false) == "Workspace for Product Managers")
         let product = Sample.product(zh: false)
         for zh in [false, true] {
             var count = 0

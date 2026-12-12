@@ -22,20 +22,23 @@ struct Welcome: View {
             HStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {
                     Spacer()
-                    SprigMark()
+                    BrandMark()
                         .frame(width: icon, height: icon)
                         .shadow(color: Color.black.opacity(0.10), radius: 11, y: 7)
                         .padding(.leading, -icon * 0.016)
                         .padding(.bottom, 17)
-                    PlanstrandLockup(zh: zh, showIcon: false)
+                    BrandLockup(zh: zh, showIcon: false)
                         .padding(.bottom, 16)
                     if store.recovery {
                         recovery
                     } else {
+                        Text(Brand.tagline(zh))
+                            .font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.accentInk)
+                            .padding(.bottom, 8)
                         Text(
                             zh
-                                ? "用示例走一遍从用户反馈到发布复盘的流程，或直接创建自己的产品。数据保存在这台 Mac 上。"
-                                : "Follow a customer request from discovery to launch in a sample product, or start your own. Your work stays on this Mac."
+                                ? "用示例体验从反馈到复盘的流程，或创建自己的产品。\n数据保存在这台 Mac 上，无需配置 AI 即可开始。"
+                                : "Explore a sample product or start your own. Your work stays on this Mac. You can connect an AI model at any time."
                         )
                         .font(.system(size: 15)).foregroundStyle(Color.dim)
                         .lineSpacing(5).fixedSize(horizontal: false, vertical: true)
@@ -73,7 +76,7 @@ struct Welcome: View {
                             } label: {
                                 Label(
                                     zh ? "导入 JSON 备份…" : "Import a JSON backup…", systemImage: "square.and.arrow.down")
-                            }.buttonStyle(.plain).foregroundStyle(Color.leaf)
+                            }.buttonStyle(.plain).foregroundStyle(Color.accentInk)
                         }
                     }
                     .font(.system(size: 13, weight: .medium)).padding(.bottom, 30)
@@ -200,7 +203,7 @@ struct Preferences: View {
     }
     private func shortcut(_ key: String, _ name: String) -> some View {
         GridRow {
-            Text(key).font(.system(size: 12, weight: .medium)).foregroundStyle(Color.leaf)
+            Text(key).font(.system(size: 12, weight: .medium)).foregroundStyle(Color.accentInk)
                 .frame(width: 68, height: 23).card(5)
             Text(name).foregroundStyle(Color.ink)
         }

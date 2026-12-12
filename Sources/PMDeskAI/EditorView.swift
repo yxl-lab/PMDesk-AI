@@ -10,7 +10,7 @@ final class EditorQuitGuard: NSObject, NSApplicationDelegate {
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard let zh = Self.unsaved.values.first else { return .terminateNow }
         let alert = NSAlert()
-        let name = PlanstrandIdentity.name(zh)
+        let name = Brand.name
         alert.messageText = zh ? "放弃更改并退出「\(name)」？" : "Discard your changes and quit \(name)?"
         alert.informativeText =
             zh ? "记录尚未保存。继续编辑即可返回并保存。" : "Your changes haven’t been saved. Keep editing to go back and save them."
@@ -99,7 +99,7 @@ struct EditorView: View {
             height: min(648, (NSScreen.main?.visibleFrame.height ?? 770) - 84)
         )
         .background(Color.paper)
-        .tint(Color.leaf)
+        .tint(Color.accentInk)
         .interactiveDismissDisabled(changed)
         .onAppear { titleFocused = draft.title.isEmpty }
         .onChange(of: changed, initial: true) {
@@ -107,7 +107,7 @@ struct EditorView: View {
         }
         .onDisappear { EditorQuitGuard.unsaved[item.id] = nil }
         .sheet(isPresented: $assistant) {
-            AIAssistantView(zh: zh, context: assistantContext, onInsert: append).tint(Color.sprig)
+            AIAssistantView(zh: zh, context: assistantContext, onInsert: append).tint(Color.brandBlue)
         }
         .sheet(isPresented: $history) {
             EditorHistory(revisions: draft.revisions, zh: zh) { revision in
@@ -138,7 +138,7 @@ struct EditorView: View {
     private var header: some View {
         HStack(spacing: 16) {
             Label(draft.kind.single(zh), systemImage: draft.kind.icon)
-                .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.leaf)
+                .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.accentInk)
             Button {
                 draft.pinned.toggle()
             } label: {
@@ -147,7 +147,7 @@ struct EditorView: View {
                     systemImage: draft.pinned ? "pin.fill" : "pin"
                 )
                 .labelStyle(.iconOnly)
-                .foregroundStyle(draft.pinned ? Color.leaf : Color.secondary)
+                .foregroundStyle(draft.pinned ? Color.accentInk : Color.secondary)
             }
             .help(zh ? "在今日工作台置顶" : "Pin to Today")
             Spacer()
@@ -162,7 +162,7 @@ struct EditorView: View {
             Button {
                 assistant = true
             } label: {
-                Label(zh ? "产品助手" : "Ask AI", systemImage: "sparkles").foregroundStyle(Color.leaf)
+                Label(zh ? "产品助手" : "Ask AI", systemImage: "sparkles").foregroundStyle(Color.accentInk)
             }
             Button {
                 history = true
@@ -181,7 +181,7 @@ struct EditorView: View {
                 inspector.toggle()
             } label: {
                 Label(zh ? "显示或隐藏详情" : "Toggle details", systemImage: "sidebar.right")
-                    .labelStyle(.iconOnly).foregroundStyle(inspector ? Color.leaf : Color.secondary)
+                    .labelStyle(.iconOnly).foregroundStyle(inspector ? Color.accentInk : Color.secondary)
             }
             .help(zh ? "显示或隐藏详情" : "Toggle details")
         }
@@ -300,7 +300,7 @@ struct EditorView: View {
                 if changed { prompt = .discard } else { closeEditor() }
             }.keyboardShortcut(.cancelAction)
             Button(zh ? "保存" : "Save") { save() }
-                .buttonStyle(.borderedProminent).tint(Color.sprig).keyboardShortcut("s", modifiers: .command)
+                .buttonStyle(.borderedProminent).tint(Color.brandBlue).keyboardShortcut("s", modifiers: .command)
                 .disabled(prepared == nil)
                 .help(zh ? "保存并关闭 ⌘S" : "Save and close ⌘S")
         }.controlSize(.large).padding(.horizontal, 20).frame(height: 57)

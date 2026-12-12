@@ -126,7 +126,7 @@ struct CollectionView: View {
                             } label: {
                                 Label(item.title, systemImage: "square.and.pencil").font(.headline)
                             }
-                            .buttonStyle(.plain).foregroundStyle(Color.leaf)
+                            .buttonStyle(.plain).foregroundStyle(Color.accentInk)
                             Text(item.source).foregroundStyle(Color.dim)
                             Divider()
                             ForEach(Array(item.body.components(separatedBy: "\n").enumerated()), id: \.offset) {
@@ -162,11 +162,11 @@ struct RecordRow: View {
                 store.open(id: item.id)
             } label: {
                 HStack(alignment: .top, spacing: 13) {
-                    Image(systemName: item.kind.icon).font(.system(size: 16)).foregroundStyle(Color.leaf)
+                    Image(systemName: item.kind.icon).font(.system(size: 16)).foregroundStyle(Color.accentInk)
                         .frame(width: 33, height: 33).background(Color.mist, in: RoundedRectangle(cornerRadius: 9))
                     VStack(alignment: .leading, spacing: 7) {
                         HStack(spacing: 7) {
-                            if item.pinned { Image(systemName: "pin.fill").font(.caption).foregroundStyle(Color.leaf) }
+                            if item.pinned { Image(systemName: "pin.fill").font(.caption).foregroundStyle(Color.accentInk) }
                             Text(item.title).lineLimit(1).font(.system(size: 14, weight: .semibold)).foregroundStyle(
                                 Color.ink)
                             if !item.links.isEmpty {
@@ -186,7 +186,7 @@ struct RecordRow: View {
                             if !item.source.isEmpty { Text(item.source).lineLimit(1) }
                             if !item.owner.isEmpty { Text(item.owner).lineLimit(1) }
                             ForEach(Array(item.tags.prefix(2).enumerated()), id: \.offset) { _, t in
-                                Text("#" + t).lineLimit(1).foregroundStyle(Color.leaf)
+                                Text("#" + t).lineLimit(1).foregroundStyle(Color.accentInk)
                             }
                             Text(item.updated.formatted(.dateTime.month(.abbreviated).day().locale(store.locale)))
                                 .fixedSize()
@@ -200,7 +200,7 @@ struct RecordRow: View {
                     store.panel = .breakdown(item)
                 } label: {
                     Label(zh ? "拆分任务" : "Plan tasks", systemImage: "checklist")
-                }.buttonStyle(.plain).foregroundStyle(Color.leaf)
+                }.buttonStyle(.plain).foregroundStyle(Color.accentInk)
             }
             Menu {
                 ForEach(Stage.allCases) { stage in
@@ -212,7 +212,7 @@ struct RecordRow: View {
                 }
             } label: {
                 Text(item.stage.name(zh, item.kind)).font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(item.stage == .done ? Color.leaf : Color.dim)
+                    .foregroundStyle(item.stage == .done ? Color.accentInk : Color.dim)
             }.menuStyle(.borderlessButton).fixedSize()
             Menu {
                 Button((zh ? "新建关联" : "Create linked ") + next.single(zh)) { store.create(next, from: item) }
@@ -260,7 +260,7 @@ struct Palette: View {
             add(kind.name(zh), kind.icon, go) { store.go(kind) }
             add((zh ? "新建" : "New ") + kind.single(zh), "plus", zh ? "新建" : "Create") { store.create(kind) }
         }
-        add(zh ? "主线追踪" : "Trace links", "point.3.connected.trianglepath.dotted", "⇧ ⌘ L") { store.panel = .links }
+        add(Brand.traceLinks(zh), "point.3.connected.trianglepath.dotted", "⇧ ⌘ L") { store.panel = .links }
         add(zh ? "AI 助手" : "AI assistant", "sparkles", zh ? "打开" : "Open") { store.panel = .assistant }
         add(zh ? "设置与数据" : "Settings & data", "gearshape", "⌘ ,") { store.panel = .preferences }
         return results
@@ -284,7 +284,7 @@ struct Palette: View {
                                 run(options, i)
                             } label: {
                                 HStack(spacing: 12) {
-                                    Image(systemName: options[i].icon).foregroundStyle(Color.leaf).frame(width: 20)
+                                    Image(systemName: options[i].icon).foregroundStyle(Color.accentInk).frame(width: 20)
                                     Text(options[i].title).lineLimit(1)
                                     Spacer()
                                     Text(options[i].hint).foregroundStyle(Color.dim).font(.caption)

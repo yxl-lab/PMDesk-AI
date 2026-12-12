@@ -78,7 +78,7 @@ struct PlanningView: View {
     private func stageColor(_ stage: Stage) -> Color {
         switch stage {
         case .todo: return .secondary
-        case .active: return .leaf
+        case .active: return .accentInk
         case .review: return .violet
         case .done: return .dim
         }
@@ -201,7 +201,7 @@ struct PlanningView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(zh ? "如何评估需求优先级" : "Compare backlog items").font(.headline)
                     Text(zh ? "覆盖人数 × 影响程度 × 置信度 ÷ 投入人月" : "Reach × Impact × Confidence ÷ Effort")
-                        .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.leaf)
+                        .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.accentInk)
                     Text(
                         zh
                             ? "以一个季度为周期，估算能触达多少人、对单个用户的帮助有多大，再按证据的可信程度折算。投入按整支团队的总人月计算。"
@@ -296,7 +296,7 @@ struct PlanningView: View {
                         let score = key == .rice
                         Text(number(key.value(item)) + (key == .confidence ? "%" : ""))
                             .font(.system(size: score ? 14 : 13, weight: score ? .semibold : .regular))
-                            .foregroundStyle(score ? Color.leaf : Color.primary)
+                            .foregroundStyle(score ? Color.accentInk : Color.primary)
                             .lineLimit(1).minimumScaleFactor(0.8)
                             .padding(.leading, 6).frame(width: key.width(width), alignment: .trailing)
                     }
@@ -356,7 +356,7 @@ struct PlanningView: View {
             ForEach(Horizon.allCases, id: \.rawValue) { horizon in
                 if let releases = groups[horizon] {
                     HStack(spacing: 10) {
-                        Circle().fill(horizon == .now ? Color.sprig : Color.secondary.opacity(0.55)).frame(
+                        Circle().fill(horizon == .now ? Color.brandBlue : Color.secondary.opacity(0.55)).frame(
                             width: 8, height: 8)
                         Text(horizon.name(zh)).font(.system(size: 15, weight: .semibold))
                         Text(horizon.detail(zh)).font(.callout).foregroundStyle(.secondary)
@@ -391,16 +391,16 @@ struct PlanningView: View {
                     }.buttonStyle(.plain)
                     if let version = item.tags.first {
                         Text(version).font(.system(size: 11, weight: .medium))
-                            .lineLimit(1).foregroundStyle(Color.leaf)
+                            .lineLimit(1).foregroundStyle(Color.accentInk)
                             .padding(.horizontal, 7).padding(.vertical, 3)
-                            .background(Color.sprig.opacity(0.1), in: RoundedRectangle(cornerRadius: 5))
+                            .background(Color.brandBlue.opacity(0.1), in: RoundedRectangle(cornerRadius: 5))
                     }
                     Spacer()
                     Button {
                         store.panel = .trace(item.id)
                     } label: {
                         Label(zh ? "发布简报" : "Brief", systemImage: "point.3.connected.trianglepath.dotted")
-                            .foregroundStyle(Color.leaf)
+                            .foregroundStyle(Color.accentInk)
                     }.buttonStyle(.plain)
                     stageLabel(item.stage)
                     actions(item)
@@ -422,7 +422,7 @@ struct PlanningView: View {
                         }.buttonStyle(.link).font(.callout)
                     } else {
                         ProgressView(value: Double(done), total: Double(tasks.count))
-                            .tint(Color.sprig).frame(width: 114)
+                            .tint(Color.brandBlue).frame(width: 114)
                             .accessibilityLabel(zh ? "任务进度" : "Task progress")
                         Text(zh ? "已完成 \(done)/\(tasks.count) 项任务" : "\(done) of \(tasks.count) complete")
                             .font(.callout).monospacedDigit().foregroundStyle(.secondary).fixedSize()
@@ -464,9 +464,8 @@ struct PlanningView: View {
 
     // A restored product can retain all of the original item IDs. Bind each
     // drag to its product so a drop cannot modify another copy of that item.
-    // Preserve the v1.x transfer format across the name change.
     func dragToken(_ task: Item) -> String {
-        "roadsprig-task-\(store.current?.id.uuidString ?? "")-\(task.id.uuidString)"
+        "pmdesk-task-\(store.current?.id.uuidString ?? "")-\(task.id.uuidString)"
     }
 
     func dropTasks(_ tokens: [String], into stage: Stage) -> Bool {
@@ -498,7 +497,7 @@ struct PlanningView: View {
             Text(zh ? "已完成 \(done)/\(tasks.count)" : "\(done) of \(tasks.count) done")
                 .font(.callout).monospacedDigit().foregroundStyle(.secondary)
             ProgressView(value: Double(done), total: Double(max(1, tasks.count)))
-                .tint(Color.sprig).frame(width: 108)
+                .tint(Color.brandBlue).frame(width: 108)
                 .accessibilityLabel(zh ? "迭代进度" : "Sprint progress")
         }
         HStack(alignment: .top, spacing: 10) {
@@ -540,8 +539,8 @@ struct PlanningView: View {
         }
         .padding(9)
         .frame(maxWidth: .infinity, minHeight: height, maxHeight: .infinity, alignment: .topLeading)
-        .background(targeted ? Color.sprig.opacity(0.12) : Color.mist, in: RoundedRectangle(cornerRadius: 12))
-        .overlay(RoundedRectangle(cornerRadius: 12).stroke(targeted ? Color.sprig : Color.clear))
+        .background(targeted ? Color.brandBlue.opacity(0.12) : Color.mist, in: RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(targeted ? Color.brandBlue : Color.clear))
         .contentShape(Rectangle())
         .dropDestination(for: String.self) { values, _ in
             dropTasks(values, into: stage)
@@ -560,7 +559,7 @@ struct PlanningView: View {
         .buttonStyle(.plain)
         .background(Color.paper, in: RoundedRectangle(cornerRadius: 9))
         .overlay(
-            RoundedRectangle(cornerRadius: 9).stroke(hoverID == item.id ? Color.leaf.opacity(0.5) : Color.hairline)
+            RoundedRectangle(cornerRadius: 9).stroke(hoverID == item.id ? Color.accentInk.opacity(0.5) : Color.hairline)
         )
         .overlay(alignment: .topTrailing) { actions(item).padding(10) }
         .shadow(color: .black.opacity(0.03), radius: 2, y: 1)
@@ -575,9 +574,9 @@ struct PlanningView: View {
                 .frame(maxWidth: .infinity, minHeight: 20, alignment: .topLeading)
             if let tag = sprint.flatMap({ item.tags.contains($0) ? $0 : nil }) ?? item.tags.first {
                 Text(tag).font(.system(size: 11, weight: .medium))
-                    .lineLimit(1).foregroundStyle(Color.leaf)
+                    .lineLimit(1).foregroundStyle(Color.accentInk)
                     .padding(.horizontal, 7).padding(.vertical, 3)
-                    .background(Color.sprig.opacity(0.1), in: RoundedRectangle(cornerRadius: 5))
+                    .background(Color.brandBlue.opacity(0.1), in: RoundedRectangle(cornerRadius: 5))
             }
             if !item.owner.isEmpty || item.due != nil {
                 HStack(spacing: 4) {
@@ -640,7 +639,7 @@ private struct OutcomeCard: View {
                     recording = true
                 } label: {
                     Image(systemName: "plus.circle").font(.system(size: 16))
-                        .foregroundStyle(Color.leaf)
+                        .foregroundStyle(Color.accentInk)
                 }
                 .buttonStyle(.plain)
                 .help(zh ? "记录数据" : "Log reading")
@@ -724,7 +723,7 @@ private struct OutcomeCard: View {
                         }
                     }
                 } label: {
-                    Text(zh ? "复盘与决策" : "Review").foregroundStyle(Color.leaf)
+                    Text(zh ? "复盘与决策" : "Review").foregroundStyle(Color.accentInk)
                 }
                 .menuStyle(.borderlessButton).fixedSize()
             }
@@ -758,16 +757,16 @@ private struct OutcomeCard: View {
             ForEach(entries.indices, id: \.self) { i in
                 let point = entries[i]
                 LineMark(x: .value(dateTitle, point.date), y: .value(item.title, point.value))
-                    .foregroundStyle(Color.leaf).lineStyle(StrokeStyle(lineWidth: 2))
+                    .foregroundStyle(Color.accentInk).lineStyle(StrokeStyle(lineWidth: 2))
                 if entries.count <= 16 || i == entries.count - 1 {
                     PointMark(x: .value(dateTitle, point.date), y: .value(item.title, point.value))
-                        .foregroundStyle(Color.leaf).symbolSize(i == entries.count - 1 ? 42 : 19)
+                        .foregroundStyle(Color.accentInk).symbolSize(i == entries.count - 1 ? 42 : 19)
                 }
             }
             if let hovered {
                 RuleMark(x: .value(dateTitle, hovered.date)).foregroundStyle(Color.secondary.opacity(0.4))
                 PointMark(x: .value(dateTitle, hovered.date), y: .value(item.title, hovered.value))
-                    .foregroundStyle(Color.leaf).symbolSize(62)
+                    .foregroundStyle(Color.accentInk).symbolSize(62)
             }
         }
         .chartXScale(domain: domain, range: .plotDimension(padding: 5))

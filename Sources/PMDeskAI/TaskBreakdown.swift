@@ -136,7 +136,7 @@ struct TaskBreakdownView: View {
                 Label(zh ? "从文档拆分任务" : "Create tasks from spec", systemImage: "checklist")
                     .font(.title2.bold()).foregroundStyle(Color.ink)
                 Label(source.title, systemImage: source.kind.icon)
-                    .font(.callout).foregroundStyle(Color.leaf).lineLimit(1)
+                    .font(.callout).foregroundStyle(Color.accentInk).lineLimit(1)
             }
             .padding(21).frame(maxWidth: .infinity, alignment: .leading)
             Divider()
@@ -156,7 +156,7 @@ struct TaskBreakdownView: View {
                 Button(zh ? "取消" : "Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
                 Button(createTitle(batch.ready.count)) { submit(batch) }
                     .keyboardShortcut(.defaultAction).buttonStyle(.borderedProminent)
-                    .tint(Color.sprig).disabled(batch.ready.isEmpty)
+                    .tint(Color.brandBlue).disabled(batch.ready.isEmpty)
             }
             .padding(.horizontal, 20).frame(height: 60).controlSize(.large)
         }
@@ -184,7 +184,7 @@ struct TaskBreakdownView: View {
                 writing = true
             } label: {
                 Label(zh ? "追加剪贴板内容" : "Append from clipboard", systemImage: "doc.on.clipboard")
-                    .font(.callout).foregroundStyle(Color.leaf)
+                    .font(.callout).foregroundStyle(Color.accentInk)
             }.buttonStyle(.plain)
         }
         Text(
@@ -197,7 +197,7 @@ struct TaskBreakdownView: View {
             .accessibilityLabel(zh ? "任务标题，每行一条" : "One task per line")
             .focused($writing).font(.body).lineSpacing(4).scrollContentBackground(.hidden)
             .padding(8).frame(minHeight: 85, maxHeight: 146)
-            .overlay(RoundedRectangle(cornerRadius: 8).stroke(writing ? Color.leaf : Color.hairline))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(writing ? Color.accentInk : Color.hairline))
             .background(Color.mist.opacity(0.55), in: RoundedRectangle(cornerRadius: 8))
     }
 
@@ -219,7 +219,7 @@ struct TaskBreakdownView: View {
                 ForEach(batch.candidates) { row in
                     HStack(alignment: .firstTextBaseline, spacing: 9) {
                         Image(systemName: row.status == .ready ? "circle" : "minus.circle")
-                            .foregroundStyle(row.status == .ready ? Color.leaf : Color.amber)
+                            .foregroundStyle(row.status == .ready ? Color.accentInk : Color.amber)
                         Text(row.title).lineLimit(2).help(row.title)
                             .foregroundStyle(row.status == .ready ? Color.ink : Color.dim)
                         Spacer()
@@ -295,7 +295,7 @@ struct TaskBreakdownView: View {
                             due = release?.due ?? source.due ?? Date()
                         } label: {
                             Label(zh ? "设置日期" : "Set date", systemImage: "calendar.badge.plus")
-                                .foregroundStyle(Color.leaf)
+                                .foregroundStyle(Color.accentInk)
                         }.buttonStyle(.plain)
                     }
                 }

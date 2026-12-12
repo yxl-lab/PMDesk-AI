@@ -42,9 +42,8 @@ header, .brand, .menu-shell, .navlinks, .actions, .actions a, .navlinks a, .butt
 header { height: 100px; position: relative; justify-content: space-between; z-index: 2 }
 .brand { flex-shrink: 0; line-height: 1.15; white-space: nowrap; gap: 8px }
 .brand img { margin-left: -4px }
-.brand b { font-weight: 690; letter-spacing: -.06em; font-size: 28px }
+.brand b { font-weight: 690; letter-spacing: -.052em; font-size: 28px }
 .brand span { border-left: 1px solid #14234a45; margin-left: 6px; padding: 2px 0 2px 14px; font-size: 15px; font-weight: 500; letter-spacing: -.018em }
-:lang(zh) .brand b { letter-spacing: -.04em }
 :lang(zh) .brand span { letter-spacing: .03em; font-size: 17px }
 .menu-shell {
   border-radius: 50px; gap: 26px; padding: 3px 25px;
@@ -68,8 +67,8 @@ header { height: 100px; position: relative; justify-content: space-between; z-in
 .update svg { width: 16px; height: 16px; transition: transform .2s }
 .update:hover svg { transform: translateX(4px) }
 h1,h2 { font-weight: 680; text-wrap: balance }
-h1 { font-size: clamp(64px, 6.45vw, 104px); line-height: .99; letter-spacing: -.038em; margin: 23px 0 }
-:lang(zh) h1 { font-size: clamp(54px, 5.3vw, 87px); line-height: 1.15; letter-spacing: -.046em; margin: 21px 0 }
+h1 { font-size: clamp(46px, 4.9vw, 71px); line-height: 1.04; letter-spacing: -.038em; margin: 23px 0 }
+:lang(zh) h1 { font-size: clamp(48px, 5vw, 78px); line-height: 1.15; letter-spacing: -.046em; margin: 21px 0 }
 :lang(zh) h2 { letter-spacing: -.036em }
 .intro { width: min(472px, 100%); font-size: 19px; line-height: 1.55; letter-spacing: -.02em; color: #324464; text-wrap: pretty }
 :lang(zh) .intro { letter-spacing: .015em; font-size: 18px; line-height: 1.7 }
@@ -230,8 +229,8 @@ dialog::backdrop { background: #0d1738b0; backdrop-filter: blur(10px) }
   .toggle[aria-expanded=false] svg:last-child,.toggle[aria-expanded=true] svg:first-child{display:none}
   .actions{gap:17px}
   .scenery{height:700px;background-size:100% 100%,auto 100%;background-position:center top,calc(50% + 26vw) top}
-  h1{font-size:62px}
-  :lang(zh) h1{font-size:49px}
+  h1{font-size:clamp(40px, 5.5vw, 50px)}
+  :lang(zh) h1{font-size:clamp(43px, 5.75vw, 52px)}
   .intro,:lang(zh) .intro{font-size:16px;max-width:390px}
   .button{font-size:15px;min-height:49px}
   .ctas{gap:17px}
@@ -274,10 +273,10 @@ dialog::backdrop { background: #0d1738b0; backdrop-filter: blur(10px) }
   .hero{padding-top:34px}
   .hero-text{width:100%}
   .update{font-size:13px}
-  h1{font-size:clamp(44px,11.5vw,66px);margin:21px 0 18px}
-  :lang(zh) h1{font-size:clamp(35px,9.35vw,54px);margin:19px 0 15px}
+  h1{font-size:clamp(30px,9.6vw,54px);margin:21px 0 18px}
+  :lang(zh) h1{font-size:clamp(34px,10.5vw,56px);margin:19px 0 15px}
   .intro,:lang(zh) .intro{font-size:15px;line-height:1.55;width:82%;max-width:300px}
-  :lang(zh) .intro br{display:none}
+  :lang(zh) .intro{width:100%;max-width:330px;font-size:clamp(13px,3.75vw,16px)}
   .scenery{background-position:center top,calc(50% + 45vw) top;background-size:100% 100%,auto 100%;
     background-image:linear-gradient(90deg,#e7f4ff 10%,#e7f4fff2 52%,#e7f4ffae 70%,transparent 92%),url(media/strand.jpg)}
   .button{font-size:14px;min-height:46px}
@@ -323,15 +322,22 @@ dialog::backdrop { background: #0d1738b0; backdrop-filter: blur(10px) }
   .scenery{background-position:center top,calc(50% + 52vw) top;
     background-image:radial-gradient(ellipse 99% 39% at 4% 51%,#e7f4ff 44%,#e7f4ffed 68%,transparent 98%),url(media/strand.jpg)}
 }
+@media(max-width:389px){
+  .brand span{font-size:clamp(10px,3vw,11.5px)}
+  .hero .button{padding-inline:10px}
+}
 @media(max-width:365px){
   .actions{gap:3px}
-  .brand span{font-size:10.8px}
+  .wrap{width:92%}
+  .brand img{width:30px;height:30px}
+  .menu-shell{padding-inline:9px}
+  .tour svg{display:none}
   .brand b{font-size:19px}
   .support{font-size:10px}
   .button{font-size:13px;gap:6px}
   .scenery{background-position:center top,calc(50% + 60vw) top}
   .ctas{gap:9px}
-  .intro,:lang(zh) .intro{font-size:14px}
+  .intro{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}

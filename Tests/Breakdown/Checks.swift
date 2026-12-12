@@ -55,7 +55,7 @@ struct BreakdownChecks {
         print("Passed bilingual spec extraction, exclusions, milestone selection and duplicate preview")
 
         let scratch = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
-        let suite = "PlanstrandBreakdown-\(UUID())"
+        let suite = "PMDeskAIBreakdown-\(UUID())"
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         for zh in [false, true] {

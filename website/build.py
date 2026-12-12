@@ -9,11 +9,15 @@ from string import Template
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'docs'
-HOST = 'https://yxl-lab.github.io/Roadsprig/'
-REPO = 'https://github.com/yxl-lab/Roadsprig'
-VERSION = plistlib.loads((ROOT / 'Info.plist').read_bytes())['CFBundleShortVersionString']
+APP = plistlib.loads((ROOT / 'Info.plist').read_bytes())
+NAME = APP['CFBundleName']
+SLUG = NAME.replace(' ', '-')
+HOST = f'https://yxl-lab.github.io/{SLUG}/'
+REPO = f'https://github.com/yxl-lab/{SLUG}'
+VERSION = APP['CFBundleShortVersionString']
 RELEASE = f'{REPO}/releases/tag/v{VERSION}'
-DMG = f'{REPO}/releases/download/v{VERSION}/Planstrand-{VERSION}-universal.dmg'
+ARTIFACT = f'{SLUG}-{VERSION}-universal.dmg'
+DMG = f'{REPO}/releases/download/v{VERSION}/{ARTIFACT}'
 ICONS = {
     'apple': '<path fill="currentColor" stroke="none" d="M17.05 12.54c.03 3.2 2.79 4.26 2.82 4.27-.03.08-.44 1.52-1.45 3.01-.88 1.3-1.79 2.6-3.23 2.63-1.42.03-1.88-.84-3.5-.84-1.61 0-2.12.81-3.46.87-1.39.05-2.46-1.4-3.35-2.69-1.82-2.63-3.22-7.44-1.36-10.68C4.45 7.5 6.1 6.48 7.9 6.46c1.36-.03 2.65.92 3.49.92.82 0 2.38-1.14 4.02-.97.69.03 2.61.28 3.84 2.1-.1.06-2.23 1.31-2.2 4.03M14.4 4.68c.74-.9 1.24-2.16 1.1-3.41-1.07.04-2.37.72-3.14 1.62-.69.79-1.29 2.09-1.13 3.3 1.18.09 2.43-.6 3.17-1.51Z"/>',
     'github': '<path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.19c-3.23.7-3.91-1.35-3.91-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.09 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.39.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11.08 11.08 0 0 1 5.82 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.15v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>',
@@ -44,10 +48,10 @@ def build(zh):
     code = t('en', 'zh-Hans')
     guide = f"{REPO}/blob/main/docs/GUIDE{t('', '.zh-CN')}.md"
     canonical = HOST + t('', 'zh/')
-    title = t('Planstrand · Workspace for Product Managers on Mac',
-              '主线 · 产品经理工作台 | Planstrand for Mac')
-    description = t('Follow customer feedback into a spec, plan tasks and check what changed after release. Free, open source and built for macOS.',
-                    '从用户原话追到上线结果。在本机记录反馈、评估需求、编写 PRD、拆分任务和复盘指标。原生 macOS 应用，开源免费，支持中英文和自带密钥接入 AI。')
+    category = t('Workspace for Product Managers', '产品经理工作台')
+    title = f'{NAME} ｜ {category}'
+    description = t('Plan releases, turn specs into tasks and track customer feedback in PMDesk AI. A free, open-source Mac app that works offline. Connect a model with your own API key if you like.',
+                    'PMDesk AI 是为产品经理打造的原生 macOS 工作台。收集反馈、排需求、写 PRD、跟进交付、复盘指标，离线就能用。开源免费，支持中英文和自带密钥接入 AI。')
     steps = [
         ('feedback', t('Capture feedback', '记录反馈'),
          t('A client hit a sign-up screen and sent a screenshot instead. Keep the original quote and its source next to the request.',
@@ -84,13 +88,15 @@ def build(zh):
            '用 Ollama 运行本机模型，或用自己的密钥接入兼容服务。发给服务商前可修改指令和素材，密钥存放在 macOS 钥匙串。'),
          f'{REPO}/blob/main/docs/AI.md', t('Connect a model','配置 AI 助手'))
     ]
-    upgrade = t('Back up your library to JSON and quit Roadsprig before opening Planstrand. It uses your existing library and preferences on this Mac. Use one version at a time.',
-                '先在旧版导出 JSON 备份并退出路芽，再打开主线。新版会沿用这台 Mac 上的产品库和偏好设置，请勿同时运行两个版本。')
+    upgrade = t('In Planstrand 1.2.0 or Roadsprig 1.1.0, save your work, export a JSON backup and quit the app. Open PMDesk AI under the same Mac account to use your existing library and settings. Run one version at a time. Importing the backup creates extra copies.',
+                '如果你用的是主线 1.2.0 或路芽 1.1.0，请先保存草稿，导出 JSON 备份并退出旧版。用同一个 Mac 账户打开 PMDesk AI，就能继续使用原产品库和设置。请勿同时运行两个版本，重复导入备份会创建副本。')
+    upgrade_anchor = t('install-or-upgrade', '安装或升级')
+    upgrade += f' <a href="{guide}#{upgrade_anchor}">{t("Upgrade guide", "查看升级指南")} →</a>'
     faqs = [
-        (t('I use Roadsprig. How do I upgrade?', '正在用路芽，如何升级到主线？'), upgrade),
-        (t('Is Planstrand free?', '主线可以免费使用吗？'),
-         t(f'Yes. Planstrand is open source under the <a href="{REPO}/blob/main/LICENSE">MIT license</a>. No subscription or sign-in is required. If you connect a paid AI provider, it may bill you for requests.',
-           f'可以。主线按 <a href="{REPO}/blob/main/LICENSE">MIT 许可证</a>开源，无需订阅或注册。只有在你主动接入收费的模型服务时，服务商才可能按请求计费。')),
+        (t('Will I keep my work when I upgrade?', '升级到 PMDesk AI 后，还能用原来的产品库吗？'), upgrade),
+        (t('Is PMDesk AI free?', 'PMDesk AI 可以免费使用吗？'),
+         t(f'Yes. PMDesk AI is open source under the <a href="{REPO}/blob/main/LICENSE">MIT license</a>. No subscription or sign-in is required. If you connect a paid AI provider, it may bill you for requests.',
+           f'可以。PMDesk AI（产品桌面）按 <a href="{REPO}/blob/main/LICENSE">MIT 许可证</a>开源，无需订阅或注册。只有在你主动接入收费的模型服务时，服务商才可能按请求计费。')),
         (t('Which Macs are supported?', '支持哪些 Mac？'),
          t('The universal download includes Apple silicon and Intel builds for macOS 14 Sonoma or later. There are no Windows, Linux or mobile editions.',
            '通用安装包同时包含 Apple 芯片和 Intel 版本，需要 macOS 14 Sonoma 或更新系统。目前没有 Windows、Linux 或手机端。')),
@@ -102,22 +108,21 @@ def build(zh):
          t('Yes. Search, RICE scoring, task extraction, charts and release briefs all run locally. A connected model only receives a request when you explicitly test the connection or send a prompt.',
            '可以。搜索、RICE 评分、任务拆分、趋势图和发布简报都能离线使用。只有主动测试连接或发送指令时，应用才会请求你配置的模型服务。')),
         (t('Does it sync my work across devices?', '工作资料能在不同设备间同步吗？'),
-         t('Planstrand is a single-user workspace. There is no background sync or live collaboration. Use a JSON backup to move your library between Macs. The database and exports are unencrypted. Protect them as you would your original notes.',
+         t('PMDesk AI is a single-user workspace. There is no background sync or live collaboration. Use a JSON backup to move your library between Macs. The database and exports are unencrypted. Protect them as you would your original notes.',
            '目前是个人本机工作台，没有云同步或多人实时协作。换 Mac 时请使用 JSON 导出和恢复。数据库和备份文件均未加密，请像保护原始访谈资料一样妥善保管。'))
     ]
 
     def image(name):
         return f'{base}media/{lang}-{name}.png?v={VERSION}'
 
-    def product(title):
-        name = t('Planstrand','主线')
-        category = t('Workspace for Product Managers','产品经理工作台')
-        return f'<a class="brand" href="#home" aria-label="{title}"><img width="42" height="42" src="{base}media/planstrand.svg" alt=""><b>{name}</b><span>{category}</span></a>'
+    brand = (f'<a class="brand" href="#home" aria-label="{title}">'
+             f'<img width="42" height="42" src="{base}media/pmdesk.svg" alt="">'
+             f'<b>{NAME}</b><span>{category}</span></a>')
 
     def download():
         return f'<a class="button download" href="{DMG}">{icon("apple")}{t("Download for Mac","下载 Mac 版")}</a>'
 
-    alt = t('Planstrand Today showing a release, upcoming tasks, customer feedback and a metric', '今日工作台，包含发布进度、任务、新反馈和关键指标')
+    alt = t('PMDesk AI Today showing a release, upcoming tasks, customer feedback and a metric', '今日工作台，包含发布进度、任务、新反馈和关键指标')
     zoom = t('Enlarge screenshot','放大查看截图')
     panels = ''
     images = ''
@@ -133,31 +138,31 @@ def build(zh):
 
     cards = ''.join(f'''<article><span class="mark">{icon(glyph)}</span><h3>{name}</h3><p>{copy}</p><a href="{href}">{label} {icon("external")}</a></article>''' for glyph,name,copy,href,label in features)
     questions = ''.join(f'<details><summary>{question}{icon("plus")}</summary><p>{answer}</p></details>' for question,answer in faqs)
-    listing = {'@context':'https://schema.org','@type':'SoftwareApplication','name':'Planstrand','alternateName':'主线',
+    listing = {'@context':'https://schema.org','@type':'SoftwareApplication','name':NAME,'alternateName':'产品桌面',
                'applicationCategory':'BusinessApplication','operatingSystem':'macOS 14+','softwareVersion':VERSION,
                'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'inLanguage':['en','zh-Hans'],'description':description,
-               'url':canonical,'downloadUrl':DMG,'image':HOST+'media/Planstrand-'+lang+'.png','license':REPO+'/blob/main/LICENSE'}
+               'url':canonical,'downloadUrl':DMG,'image':HOST+'media/PMDesk-'+lang+'.png','license':REPO+'/blob/main/LICENSE'}
     template = Template((ROOT/'website'/'page.html').read_text())
     html_out = template.substitute(
         code=code, title=title, description=description, canonical=canonical, host=HOST, lang=lang,
         locale=t('en_US','zh_CN'), other=t('zh_CN','en_US'), base=base, listing=json.dumps(listing,ensure_ascii=False),
-        brand=product(t('Planstrand · Workspace for Product Managers','主线 · 产品经理工作台')), skip=t('Skip to content','跳到正文'), top=t('Navigation','导航'),
+        brand=brand, name=NAME, artifact=ARTIFACT, skip=t('Skip to content','跳到正文'), top=t('Navigation','导航'),
         workflow=t('Workflow','工作流程'), features=t('Features','产品特性'), faq=t('FAQ','常见问题'), faqHeading=t('Frequently asked questions','常见问题'),
         toggle=t('Open menu','展开菜单'), langLink=t('./zh/','../'), langName=t('简体中文','English'), alternate=t('zh-Hans','en'),
         repo=REPO, guide=guide, guideLabel=t('User guide','使用指南'), release=RELEASE, version=VERSION,
-        new=t('Trace links', '主线追踪'), download=download(),
-        headline=t('From request<br>to release.', '从需求到交付，<br>一条主线。'),
-        intro=t('Connect customer feedback, specs and sprint tasks in a native Mac app. See why you shipped and what changed.',
-                '把用户反馈、需求文档和迭代任务串起来。<br>在 Mac 上随时回看决策依据，跟进上线效果。'),
+        new=t('Trace links', '关联追踪'), download=download(),
+        headline=t('Your product work, <br>all in one place.', '产品经理的一天，<br>从这里开始。'),
+        intro=t('Organize feedback, specs and releases on your Mac. Work offline, or connect AI with your own API key.',
+                '在 Mac 上收集反馈、写 PRD、跟进发布。<br>离线就能用，也可自带密钥接入 AI。'),
         demo=t('Take the tour','看工作流程'), os=t('macOS 14+ · Apple silicon & Intel','macOS 14 及以上 · Apple 芯片与 Intel'),
         todayDark=image('today-dark'), appearance=t('Screenshot appearance','工作台截图外观'),
         light=t('Light','浅色'), dark=t('Dark','深色'),
         traceTitle=t('Why did we build this?', '当初为什么做这条需求？'),
-        traceCopy=t('Choose any two records in your product. Planstrand finds a shortest path through the links you saved. Open a record to check the reasoning, or copy the titles for a review.',
-                    '选择同一产品里的两条记录，主线会沿已有的关联找出一条最短路径。逐条打开看依据，或只复制标题带到评审会上。'),
-        traceLabel=t('Trace links','主线追踪'), traceShortcut=t('Open Trace links','打开主线追踪'),
+        traceCopy=t('Choose any two records in your product. PMDesk AI finds a shortest path through the links you saved. Open a record to check the reasoning, or copy the titles for a review.',
+                    '选择同一产品里的两条记录，沿已有的关联找出一条最短路径。逐条打开看依据，或复制路径上的记录标题带到评审会上。'),
+        traceLabel=t('Trace links','关联追踪'), traceShortcut=t('Open Trace links','打开关联追踪'),
         traceImage=image('links'), traceAlt=t('From a sign-up complaint to guest review and the first review completion rate', '从客户卡在注册页的反馈，一路追踪到免注册审稿和首审完成率'),
-        upgrade=upgrade, upgradeTitle=t('Upgrading from Roadsprig?', '从路芽升级'),
+        upgrade=upgrade, upgradeTitle=t('Upgrading?', '从旧版升级'),
         installLabel=t('Installation notes','安装说明'), today=image('today'), alt=alt, zoom=zoom,
         caseTitle=t('Follow one customer request.','跟着一条需求走一遍。'),
         caseIntro=t('Inside Canopy, the included sample product, a studio wants clients to review a draft without creating an account.',
@@ -170,11 +175,11 @@ def build(zh):
         license=t('MIT license','MIT 许可证'), privacy=t('Privacy','隐私与安全'), changelog=t('Releases','版本更新'),
         close=t('Close','关闭'), previous=t('Previous screenshot','上一张'), next=t('Next screenshot','下一张'),
         screenshots=t('App screenshots','产品截图'), checksum=DMG+'.sha256',
-        installTitle=t('Install Planstrand','安装主线'), checksumText=t('SHA-256 file','SHA-256 校验文件'),
+        installTitle=t('Install PMDesk AI','安装 PMDesk AI'), checksumText=t('SHA-256 file','SHA-256 校验文件'),
         installCopy=t('Download the universal DMG and its checksum file to the same folder. Run this command in that folder to check file integrity.',
                       '把通用 DMG 和校验文件下载到同一文件夹。在该目录运行下面的命令，检查文件完整性。'),
-        installSecond=t('Open the disk image and drag Planstrand into Applications. Launch the copy in Applications.',
-                        '打开磁盘映像，将 Planstrand 拖入「应用程序」，再从「应用程序」中启动。'),
+        installSecond=t('Open the disk image, drag PMDesk AI.app into Applications and launch it from there.',
+                        '打开磁盘映像，将 PMDesk AI.app 拖入「应用程序」，再从那里启动。'),
         caution=t('This release is ad hoc signed and <strong>has no Apple notarization</strong>. macOS may block the first launch. Only proceed if you trust the source. A checksum does not verify the publisher.',
                   '此版本采用临时签名，<strong>未经 Apple 公证</strong>，首次启动可能被 macOS 拦截。校验值只能验证文件完整性。请确认来源可信后再打开。'),
         appleGuide=t('Apple’s guidance','Apple 安全说明'), appleLang=t('en-us','zh-cn'), source=t('Build from source','从源码构建'),
@@ -230,17 +235,38 @@ class PageCheck(HTMLParser):
             raise SystemExit(f'{self.path}: missing versioned download or checksum')
 
 
+def verify_identity(content, zh):
+    # Detect drift between the title on the Mac, the README and social previews.
+    locale = 'zh-Hans' if zh else 'en'
+    strings = (ROOT / 'assets' / (locale + '.lproj') / 'InfoPlist.strings').read_text()
+    readme = (ROOT / ('README.zh-CN.md' if zh else 'README.md')).read_text()
+    title = content.split('<title>', 1)[1].split('</title>', 1)[0]
+    if (f'"CFBundleName" = "{NAME}";' not in strings
+            or f'"CFBundleDisplayName" = "{title}";' not in strings
+            or f'>{title}</h1>' not in readme or ARTIFACT not in readme
+            or f'property="og:title" content="{title}"' not in content):
+        raise SystemExit(f'{locale}: check the app name, localized title and installer in the site and README.')
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--check',action='store_true')
     args=parser.parse_args()
-    for zh in [False, True]:
-        path = SITE / ('zh/index.html' if zh else 'index.html')
-        content = build(zh)
+    sitemap = f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{HOST}</loc></url>
+  <url><loc>{HOST}zh/</loc></url>
+</urlset>
+'''
+    outputs = {'index.html': build(False), 'zh/index.html': build(True), 'sitemap.xml': sitemap}
+    for filename, content in outputs.items():
+        path = SITE / filename
         if args.check:
             if path.read_text()!=content:
                 raise SystemExit(f'Out of date: {path}. Run python3 website/build.py.')
-            PageCheck(path).verify(content)
+            if path.suffix == '.html':
+                PageCheck(path).verify(content)
+                verify_identity(content, filename == 'zh/index.html')
         else:
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text(content)

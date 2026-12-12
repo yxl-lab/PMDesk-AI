@@ -116,7 +116,7 @@ struct Workspace: View {
                         store.afterDismiss { store.panel = .edit(Item(kind: .note, body: text)) }
                     }
                 }
-            }.environment(\.locale, store.locale).tint(.sprig)
+            }.environment(\.locale, store.locale).tint(.brandBlue)
         }
         .alert(
             zh ? "操作未完成" : "Couldn’t complete the action",
@@ -127,7 +127,7 @@ struct Workspace: View {
         } message: {
             Text(store.error ?? "")
         }
-        .tint(.sprig).environment(\.locale, store.locale)
+        .tint(.brandBlue).environment(\.locale, store.locale)
     }
 }
 
@@ -217,7 +217,7 @@ struct Sidebar: View {
         } label: {
             HStack(spacing: 10) {
                 Image(systemName: kind?.icon ?? "calendar").font(.system(size: 14)).frame(width: 17)
-                    .foregroundStyle(selected ? Color.leaf : Color.dim)
+                    .foregroundStyle(selected ? Color.accentInk : Color.dim)
                 Text(kind?.name(zh) ?? (zh ? "今日" : "Today"))
                     .font(.system(size: height < 30 ? 13 : 14, weight: selected ? .semibold : .regular))
                     .lineLimit(1)
@@ -228,7 +228,7 @@ struct Sidebar: View {
                         Text(String(count)).font(.system(size: 12, weight: .medium)).monospacedDigit()
                     }
                 }
-            }.padding(.horizontal, 10).frame(height: height).foregroundStyle(selected ? Color.leaf : Color.ink)
+            }.padding(.horizontal, 10).frame(height: height).foregroundStyle(selected ? Color.accentInk : Color.ink)
         }.buttonStyle(HoverButton(selected: selected))
             .accessibilityAddTraits(selected ? [.isSelected] : [])
     }
@@ -262,7 +262,7 @@ struct Header: View {
 
     var body: some View {
         HStack(spacing: 13) {
-            PlanstrandLockup(zh: zh, compact: true)
+            BrandLockup(zh: zh, compact: true)
                 .fixedSize().accessibilityElement(children: .combine)
             Spacer(minLength: 18)
             if !store.showSidebar {
@@ -277,11 +277,11 @@ struct Header: View {
             Button {
                 store.panel = .links
             } label: {
-                Label(zh ? "主线追踪" : "Trace links", systemImage: "point.3.connected.trianglepath.dotted")
+                Label(Brand.traceLinks(zh), systemImage: "point.3.connected.trianglepath.dotted")
                     .frame(height: 31).padding(.horizontal, 6)
             }
             .buttonStyle(HoverButton()).fixedSize()
-            .help(zh ? "主线追踪 ⇧⌘L" : "Trace links ⇧⌘L")
+            .help(Brand.traceLinks(zh) + " ⇧⌘L")
             Button {
                 store.panel = .palette
             } label: {

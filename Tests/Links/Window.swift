@@ -23,7 +23,7 @@ struct LinkWindowChecks {
     private static func checkCommand(_ store: Store) throws {
         let palette = Palette(store: store)
         let entries = palette.entries
-        let title = store.zh ? "主线追踪" : "Trace links"
+        let title = store.zh ? "关联追踪" : "Trace links"
         guard let index = entries.firstIndex(where: { $0.title == title && $0.hint == "⇧ ⌘ L" }) else {
             throw Failure("Missing palette command or shortcut hint for \(title)")
         }
@@ -118,7 +118,7 @@ struct LinkWindowChecks {
     private static func checkWindow(_ store: Store, defaults: UserDefaults, dark: Bool, linked: Bool) throws {
         let original = store.library
         let root = LinkExplorer(store: store).defaultAppStorage(defaults)
-            .environment(\.locale, store.locale).environment(\.colorScheme, dark ? .dark : .light).tint(.sprig)
+            .environment(\.locale, store.locale).environment(\.colorScheme, dark ? .dark : .light).tint(.brandBlue)
         let host = NSHostingView(rootView: root)
         let size = host.fittingSize
         let screenHeight = NSScreen.main?.visibleFrame.height ?? 768
@@ -160,7 +160,7 @@ struct LinkWindowChecks {
         _ = NSApplication.shared.setActivationPolicy(.prohibited)
         // App.swift is excluded to avoid launching the real app. Check its menu registration
         // statically and execute the production palette action below.
-        let source = try String(contentsOfFile: "Sources/Roadsprig/App.swift", encoding: .utf8)
+        let source = try String(contentsOfFile: "Sources/PMDeskAI/App.swift", encoding: .utf8)
             .filter { !$0.isWhitespace }
         guard
             [".command,.shift", ".shift,.command"].contains(where: {
@@ -169,7 +169,7 @@ struct LinkWindowChecks {
         else { throw Failure("Missing ⇧⌘L registration for Trace links") }
 
         let directory = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
-        let suite = "Planstrand.LinkWindow." + UUID().uuidString
+        let suite = "PMDeskAI.LinkWindow." + UUID().uuidString
         guard let defaults = UserDefaults(suiteName: suite) else { throw Failure("No isolated defaults") }
         defer { defaults.removePersistentDomain(forName: suite) }
         for zh in [false, true] {

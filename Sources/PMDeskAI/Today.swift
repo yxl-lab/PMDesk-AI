@@ -55,7 +55,7 @@ struct Today: View {
                                     }
                                     Spacer()
                                     Image(systemName: "arrow.right")
-                                }.foregroundStyle(Color.leaf).padding(16).background(
+                                }.foregroundStyle(Color.accentInk).padding(16).background(
                                     Color.rail, in: RoundedRectangle(cornerRadius: 11))
                             }.buttonStyle(.plain)
                         }
@@ -94,7 +94,7 @@ struct Today: View {
                             Text(all ? (zh ? "收起" : "Show less") : (zh ? "查看全部" : "View all"))
                             Image(systemName: all ? "chevron.up" : "arrow.right").font(.caption.weight(.semibold))
                         }
-                    }.buttonStyle(.plain).foregroundStyle(Color.leaf)
+                    }.buttonStyle(.plain).foregroundStyle(Color.accentInk)
                 }
             }.frame(height: 25).padding(.bottom, 6)
             if tasks.isEmpty {
@@ -128,7 +128,7 @@ struct Today: View {
                         Image(systemName: "arrow.right").font(.caption.weight(.semibold))
                     }
                 }
-            }.frame(height: 25).buttonStyle(.plain).foregroundStyle(Color.leaf)
+            }.frame(height: 25).buttonStyle(.plain).foregroundStyle(Color.accentInk)
             if requests.isEmpty {
                 Text(zh ? "所有反馈都已跟进。" : "You're caught up on feedback.")
                     .foregroundStyle(Color.dim)
@@ -197,13 +197,13 @@ struct Today: View {
                     if store.save(done) { store.notify(zh ? "已更新任务" : "Task updated") }
                 } label: {
                     Image(systemName: item.stage == .done ? "checkmark.circle.fill" : "circle")
-                        .font(.system(size: 16)).foregroundStyle(Color.leaf)
+                        .font(.system(size: 16)).foregroundStyle(Color.accentInk)
                         .frame(width: 20, height: 32).contentShape(Rectangle())
                 }.buttonStyle(.plain)
                     .accessibilityLabel((zh ? "切换完成状态，" : "Toggle completion for ") + item.title)
                     .help(zh ? "切换完成状态" : "Toggle completion")
             } else {
-                Image(systemName: item.kind.icon).frame(width: 20).foregroundStyle(Color.leaf)
+                Image(systemName: item.kind.icon).frame(width: 20).foregroundStyle(Color.accentInk)
             }
             Button {
                 store.open(id: item.id)
@@ -243,7 +243,7 @@ struct Today: View {
                         Spacer()
                         Text(zh ? "发布简报" : "Release brief")
                         Image(systemName: "arrow.up.right").font(.caption.weight(.semibold))
-                    }.foregroundStyle(Color.leaf).font(.system(size: 13, weight: .medium))
+                    }.foregroundStyle(Color.accentInk).font(.system(size: 13, weight: .medium))
                     Spacer(minLength: 0)
                     HStack(alignment: .firstTextBaseline) {
                         Text(release.title).font(.system(size: 21, weight: .semibold)).lineLimit(1)
@@ -299,7 +299,7 @@ struct Today: View {
                     }
                     if metric.readings.count == 1 {
                         Label((zh ? "首次记录 · " : "Baseline · ") + shortDate(last.date), systemImage: "flag")
-                            .foregroundStyle(Color.leaf).frame(
+                            .foregroundStyle(Color.accentInk).frame(
                                 maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                     } else {
                         sparkline(Array(metric.readings.suffix(20)))
@@ -335,7 +335,7 @@ struct Today: View {
         Button {
             store.create(kind)
         } label: {
-            Label(label, systemImage: "plus.circle").foregroundStyle(Color.leaf).frame(maxWidth: .infinity).padding()
+            Label(label, systemImage: "plus.circle").foregroundStyle(Color.accentInk).frame(maxWidth: .infinity).padding()
         }.buttonStyle(HoverButton())
     }
     var quickStart: some View {
@@ -351,7 +351,7 @@ struct Today: View {
                     store.create(kind)
                 } label: {
                     HStack {
-                        Image(systemName: kind.icon).foregroundStyle(Color.leaf).frame(width: 24)
+                        Image(systemName: kind.icon).foregroundStyle(Color.accentInk).frame(width: 24)
                         Text((zh ? "新建" : "New ") + kind.single(zh))
                         Spacer()
                         Image(systemName: "arrow.right").foregroundStyle(Color.dim)

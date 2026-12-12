@@ -1,6 +1,19 @@
-# Planstrand verification · 主线回归记录
+# PMDesk AI verification · 回归记录
 
-## Planstrand 1.2.0 · Local results / 本地验证
+## PMDesk AI 1.2.1 · Brand and compatibility / 品牌和兼容性
+
+Local checks used macOS 15.7.3 on Apple silicon, Swift 6.1.2 and fictional products.
+
+- The English and Simplified Chinese names, descriptors and welcome copy were reviewed in native renders. Checked the compact 960 × 640 workspace and both appearance modes. The command palette and toolbar use **Trace links** and **关联追踪**.
+- The library suite passed 298 checks, including reopening a legacy SQLite fixture, editing it and restoring its prior revision. All 49 CSV checks, 47 simulated AI checks, duplicate task detection, rollback, 23 templates per language and native editor tests passed. Tests used a loopback endpoint with fake credentials.
+- Both website languages were exercised in 10 Chromium and 6 WebKit configurations. Tested navigation, screenshot previews, the tour and installation help. Also checked language switching and the copy button in Chromium. The [site check](../website/build.py) verifies the generated HTML, sitemap, local files, download URLs and consistency with the Mac title, share metadata and both READMEs.
+- Native AppKit checks passed 24 planning renders and 12 Trace links combinations across both languages and appearances. Checked endpoint selection, reversal and opening the linked records.
+- Verified the universal disk image, SHA-256 file, ad hoc signature, both CPU slices and both localized display names. The mounted copy launched twice in an isolated home and passed SQLite integrity checks. Intel hardware was not tested. The release has no Developer ID signature or Apple notarization.
+- The app retains the existing [library and credential identifiers](DEVELOPMENT.md#upgrade-compatibility). No personal library, live provider or actual Keychain credential was used for testing.
+
+本轮用虚构数据验证了旧库恢复、CSV 往返、任务拆分、双语模板与编辑器。对照应用、官网、README 和分享卡片核对了品牌与副标题。双语官网在 Chromium 和 WebKit 中通过 16 组测试。已检查通用安装包的双架构与两种语言的显示名称，并从磁盘映像拷贝后在隔离环境中启动两次。未在 Intel 实机运行。
+
+## Planstrand 1.2.0 · Historical results / 主线历史记录
 
 The reference Mac ran macOS 15.7.3 on Apple silicon with Swift 6.1.2. Tests used synthetic projects, temporary databases and isolated preferences.
 

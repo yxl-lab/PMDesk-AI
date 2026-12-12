@@ -170,7 +170,7 @@ private enum MarkdownBlock {
             HStack(alignment: .firstTextBaseline, spacing: 9) {
                 if let checked {
                     Image(systemName: checked ? "checkmark.square.fill" : "square")
-                        .foregroundStyle(checked ? Color.leaf : Color.secondary)
+                        .foregroundStyle(checked ? Color.accentInk : Color.secondary)
                 } else {
                     Text("•").foregroundStyle(.secondary)
                 }

@@ -4,5 +4,5 @@ cd "$(dirname "$0")/.."
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 swiftc -swift-version 5 -target "$(uname -m)-apple-macosx14.0" \
-    Sources/Roadsprig/{Model,CSV}.swift Tests/CSV/Checks.swift -o "$scratch/checks"
+    Sources/PMDeskAI/{Model,CSV}.swift Tests/CSV/Checks.swift -o "$scratch/checks"
 "$scratch/checks"

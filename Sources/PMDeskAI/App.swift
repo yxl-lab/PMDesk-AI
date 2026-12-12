@@ -1,15 +1,15 @@
 import SwiftUI
 
 @main
-struct PlanstrandApp: App {
+struct PMDeskApp: App {
     @NSApplicationDelegateAdaptor(EditorQuitGuard.self) private var quitGuard
     @StateObject private var store = Store()
     var body: some Scene {
-        Window(PlanstrandIdentity.title(store.zh), id: "workspace") {
+        Window(Brand.title(store.zh), id: "workspace") {
             Workspace(store: store)
                 .frame(minWidth: 960, minHeight: 640)
                 .preferredColorScheme(store.scheme)
-                .tint(Color.sprig)
+                .tint(Color.brandBlue)
         }
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1210, height: 790)
@@ -29,7 +29,7 @@ struct WorkCommands: Commands {
                 .keyboardShortcut("n").disabled(!store.available)
             Button(store.zh ? "记录反馈" : "Capture feedback") { store.create(.feedback) }
                 .keyboardShortcut("f", modifiers: [.command, .shift]).disabled(!store.available)
-            Button(store.zh ? "主线追踪" : "Trace links") { store.panel = .links }
+            Button(Brand.traceLinks(store.zh)) { store.panel = .links }
                 .keyboardShortcut("l", modifiers: [.command, .shift]).disabled(!store.available)
             Button(store.zh ? "搜索与命令" : "Search & commands") { store.panel = .palette }
                 .keyboardShortcut("k").disabled(!store.available)

@@ -12,7 +12,7 @@ cleanup() {
 }
 trap cleanup EXIT
 swiftc -swift-version 5 -target "$(uname -m)-apple-macosx14.0" \
-    Sources/Roadsprig/AI*.swift Tests/AI/Checks.swift -o "$scratch/checks"
+    Sources/PMDeskAI/{Brand,AI*}.swift Tests/AI/Checks.swift -o "$scratch/checks"
 python3 Tests/AI/mock.py "$scratch/port" &
 server=$!
 for _ in {1..100}; do

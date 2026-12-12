@@ -10,6 +10,6 @@ fi
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 swiftc -swift-version 5 -target "$(uname -m)-apple-macosx14.0" \
-    Sources/Roadsprig/{Model,Library,CSV,Store,Sample,Templates,Identity,AI*,Editor*}.swift \
+    Sources/PMDeskAI/{Brand,Model,Library,CSV,Store,Sample,Templates,Identity,AI*,Editor*}.swift \
     Tests/Editor/*.swift -o "$scratch/checks"
 "$scratch/checks" "$scratch" "$@"

@@ -8,7 +8,7 @@ struct Icon {
         for size in [16, 32, 128, 256, 512] {
             for scale in [1, 2] {
                 let side = CGFloat(size * scale)
-                let mark = SprigMark().frame(width: side * 0.81, height: side * 0.81)
+                let mark = BrandMark().frame(width: side * 0.81, height: side * 0.81)
                     .shadow(color: .black.opacity(0.22), radius: side * 0.021, y: side * 0.02).frame(
                         width: side, height: side)
                 let renderer = ImageRenderer(content: mark)

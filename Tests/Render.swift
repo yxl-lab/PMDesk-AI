@@ -7,9 +7,9 @@ import SwiftUI
         app.setActivationPolicy(.prohibited)
         let folder = URL(fileURLWithPath: CommandLine.arguments[1])
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let temp = FileManager.default.temporaryDirectory.appending(path: "sprig-render-" + UUID().uuidString)
+        let temp = FileManager.default.temporaryDirectory.appending(path: "pmdesk-render-" + UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: temp) }
-        let suite = "Roadsprig.tests." + UUID().uuidString
+        let suite = "PMDeskAI.tests." + UUID().uuidString
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = Store(url: temp.appending(path: "Library.sqlite"), defaults: defaults)

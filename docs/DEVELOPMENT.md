@@ -1,13 +1,13 @@
-# Planstrand development · 主线本地开发
+# PMDesk AI development · 本地开发
 
 ## Run and build
 
-Use macOS 14 or later, an up-to-date Apple Command Line Tools installation or Xcode, and Python 3 for the loopback test. The Planstrand 1.2.0 reference build used Swift 6.1.2 in Swift 5 language mode with the macOS 15.5 SDK. Swift Package Manager has no external dependencies to resolve.
+Use macOS 14 or later, an up-to-date Apple Command Line Tools installation or Xcode, and Python 3 for the loopback test. The package uses Swift 5 language mode and has no external Swift dependencies.
 
-The SwiftPM executable is `Planstrand`. The repository remains [yxl-lab/Roadsprig](https://github.com/yxl-lab/Roadsprig) and the app target still points to `Sources/Roadsprig/`. From the repository root, run the commands you need.
+The SwiftPM target and executable are named `PMDeskAI`. The source lives in `Sources/PMDeskAI/`. Run these commands from the root of [yxl-lab/PMDesk-AI](https://github.com/yxl-lab/PMDesk-AI).
 
 ~~~sh
-swift run Planstrand
+swift run PMDeskAI
 ./scripts/test.sh
 ./scripts/build.sh
 ./scripts/build.sh --universal
@@ -15,11 +15,11 @@ swift run Planstrand
 
 **Before launching a development build**, back up the library as JSON and quit the installed app. An ordinary `swift run` uses the current Mac account’s library. Use a separate test account for experiments with the schema.
 
-Open `Package.swift` in Xcode if you prefer its debugger. The first packaging command uses SwiftPM for the host architecture. The second compiles the same sources twice, combines arm64 and x86_64, checks both slices, then builds an ad hoc signed bundle and a verified disk image. For 1.2.0, the universal command produces `dist/Planstrand.app`, `dist/Planstrand-1.2.0-universal.dmg` and the corresponding `.sha256` file. The scripts do not install anything. A paid developer account is unnecessary for local development. Public Developer ID signing and notarization are separate steps outside this build.
+Open `Package.swift` in Xcode if you prefer its debugger. The first packaging command uses SwiftPM for the host architecture. The second compiles the same sources twice, combines arm64 and x86_64, checks both slices, then builds an ad hoc signed bundle and a verified disk image. For 1.2.1, the universal command produces `dist/PMDesk AI.app`, `dist/PMDesk-AI-1.2.1-universal.dmg` and the corresponding `.sha256` file. The scripts do not install anything. A paid developer account is unnecessary for local development. Public Developer ID signing and notarization are separate steps outside this build.
 
 ## Upgrade compatibility
 
-As of 1.2.0, the app is Planstrand (主线), formerly Roadsprig (路芽). Keep these identifiers stable across builds. Back up before upgrading and run only one version at a time.
+PMDesk AI 1.2.1 shares the following identifiers with Planstrand 1.2.0 and Roadsprig 1.1.0. Keep them stable across builds so an upgrade can reuse the existing library, settings and credentials. Back up your work and quit the previous version before launching a new build.
 
 | Purpose | Existing identifier |
 | --- | --- |
@@ -35,16 +35,16 @@ A same-account upgrade opens the library in place. JSON import creates new produ
 - Run `./scripts/test.sh` to build the app and run the core, link traversal, CSV, task extraction, loopback AI and editor suites. These executable Swift tests work with Command Line Tools alone. There is no XCTest dependency. The Python fixture binds to a temporary loopback port. It uses fake credentials.
 - In a logged-in desktop session with at least 1050 × 732 available points, run `./scripts/test.sh --ui`. It also exercises native sheets, board handlers, Trace links endpoint selection and navigation, then renders both languages. Temporary databases and isolated preferences keep test cases separate from personal projects.
 - `./scripts/render.sh` exports sample-only NSHostingView renders to .build/screens. The captures show the application's content area without macOS window chrome. Dates are relative to the run date.
-- Use `xcrun swift-format format -i -r Sources Tests` to apply the repository style. The native identity is in `Sources/Roadsprig/Identity.swift`. SwiftPM copies `Sources/Roadsprig/Artwork/` as a resource. The packaged app needs `PlanstrandIcon.png`, `Strand.jpg`, `AppIcon.icns` and localized `InfoPlist.strings` files for `en` and `zh-Hans`. Check the icon and folded ribbon in a packaged build as well as in a checkout.
+- Use `xcrun swift-format format -i -r Sources Tests` to apply the repository style. The localized name, category and tagline live in [Brand.swift](../Sources/PMDeskAI/Brand.swift). [Identity.swift](../Sources/PMDeskAI/Identity.swift) defines the color palette and the arrangement of the mark, name and category. SwiftPM copies `Sources/PMDeskAI/Artwork/` as a resource. The packaged app needs `PMDeskIcon.png`, `Strand.jpg`, `AppIcon.icns` and localized `InfoPlist.strings` files for `en` and `zh-Hans`. Check the icon and folded ribbon in a packaged build as well as in a checkout.
 - GitHub Actions runs the noninteractive tests and builds a universal disk image. Pushes and pull requests only build and test. To publish a future release from the upstream repository, prepare releases/vX.Y.Z.md matching Info.plist. Select the macOS workflow on main, choose Run workflow and enable the publishing option. Only that explicit run can publish after tests, checksum and disk image verification succeed. An existing release cannot be overwritten. Alternatively a maintainer can publish the exact local artifact after validation with scripts/check-package.sh --launch. Never add credentials to a workflow, local configuration file or test fixture.
 
 Use `./scripts/journey.sh` to render the nine phases of a fresh product in both languages. After packaging the universal build, `./scripts/check-package.sh --launch` mounts it read-only, copies the bundle to a temporary folder, validates both slices and performs two launches in an isolated home. Run it on a logged-in Mac.
 
 ## Structure
 
-| Files in Sources/Roadsprig | Responsibility |
+| Files in Sources/PMDeskAI | Responsibility |
 | --- | --- |
-| App, Workspace, Identity, Preferences | Single SwiftUI window, menus, theme, product selection and onboarding |
+| App, Workspace, Brand, Identity, Preferences | Single SwiftUI window, menus, brand, theme, product selection and onboarding |
 | Today, Collections, Planning | Queues, command palette, discovery, prioritization, release planning, board and charts |
 | Editor*, Templates | AppKit text input, Markdown preview, user flows, metadata inspector, history and bilingual writing prompts |
 | TaskBreakdown | Acceptance-list parsing, editable preview and duplicate detection |
@@ -59,9 +59,9 @@ Interface copy is paired at the point of use, with shared model labels, template
 
 ## 中文开发说明
 
-在 macOS 14 或以上版本安装 Apple 命令行工具或 Xcode。仓库仍是 `yxl-lab/Roadsprig`，应用代码仍在 `Sources/Roadsprig/`，SwiftPM 启动命令改为 `swift run Planstrand`。开发版默认也会打开当前 Mac 用户的产品库。运行前先导出 JSON 备份，退出旧版及已安装的应用，切勿同时运行。测试存储变更时请使用独立账户与虚构数据。
+在 macOS 14 或以上版本安装 Apple 命令行工具或 Xcode。应用代码位于 `Sources/PMDeskAI/`。在 `yxl-lab/PMDesk-AI` 仓库根目录运行 `swift run PMDeskAI` 即可启动。开发版默认也会打开当前 Mac 用户的产品库。运行前先导出 JSON 备份，退出旧版及已安装的应用，切勿同时运行。测试存储变更时请使用独立账户与虚构数据。
 
-从路芽升级到主线 1.2.0 时，请保留上表中的产品库路径、Bundle ID、模型设置键名和钥匙串服务名。使用同一账户可直接打开原库。导入 JSON 会创建产品副本，不会恢复模型密钥。
+从主线 1.2.0 或路芽 1.1.0 升级到 PMDesk AI 1.2.1 时，请保留上表中的产品库路径、Bundle ID、模型设置键名和钥匙串服务名。使用同一账户可直接打开原库。导入 JSON 会创建产品副本，不会恢复模型密钥。
 
 运行文首命令可以执行测试、构建本机版或双架构版。测试所用的 Python 3 模拟服务仅监听回环地址。无第三方 Swift 依赖。界面回归需要已登录的桌面环境，输出位于 .build/screens。构建产物位于 `dist/`，脚本不会安装应用，也不包含 Developer ID 签名或公证。
 
@@ -69,7 +69,7 @@ Interface copy is paired at the point of use, with shared model labels, template
 
 ## Product website · 产品官网
 
-GitHub Pages serves [English](https://yxl-lab.github.io/Roadsprig/) and [Simplified Chinese](https://yxl-lab.github.io/Roadsprig/zh/) from `docs/` on `main`. Edit the shared layout in `website/page.html` and the paired English and Simplified Chinese copy in `website/build.py`. The version and asset URLs follow Info.plist. Keep the HTML files in sync when releasing a new version and confirm that its universal DMG and .sha256 file are public. No external fonts, analytics, application data or API keys are required.
+GitHub Pages serves [English](https://yxl-lab.github.io/PMDesk-AI/) and [Simplified Chinese](https://yxl-lab.github.io/PMDesk-AI/zh/) from `docs/` on `main`. Edit the shared layout in `website/page.html` and the paired English and Simplified Chinese copy in `website/build.py`. The version and asset URLs follow Info.plist. Keep the HTML files in sync when releasing a new version and confirm that its universal DMG and .sha256 file are public. No external fonts, analytics, application data or API keys are required.
 
 ~~~sh
 python3 website/build.py

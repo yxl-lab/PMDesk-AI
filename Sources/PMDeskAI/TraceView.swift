@@ -13,7 +13,7 @@ struct TraceView: View {
         if let brief = ReleaseBrief(id: root, items: store.items, zh: zh, locale: store.locale) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
-                    Label(zh ? "发布简报" : "Release brief", systemImage: "flag.fill").foregroundStyle(Color.leaf).font(
+                    Label(zh ? "发布简报" : "Release brief", systemImage: "flag.fill").foregroundStyle(Color.accentInk).font(
                         .headline)
                     Spacer()
                     Button(zh ? "编辑里程碑" : "Edit milestone") { open(brief.release) }
@@ -42,7 +42,7 @@ struct TraceView: View {
                                     Text(group.title)
                                     Spacer()
                                     Text(String(group.items.count)).monospacedDigit()
-                                }.foregroundStyle(selection == group.kind ? Color.leaf : Color.ink)
+                                }.foregroundStyle(selection == group.kind ? Color.accentInk : Color.ink)
                                     .padding(.horizontal, 10).frame(height: 36)
                             }.buttonStyle(HoverButton(selected: selection == group.kind))
                         }
@@ -58,7 +58,7 @@ struct TraceView: View {
                                     } label: {
                                         VStack(alignment: .leading, spacing: 7) {
                                             HStack {
-                                                Image(systemName: item.kind.icon).foregroundStyle(Color.leaf)
+                                                Image(systemName: item.kind.icon).foregroundStyle(Color.accentInk)
                                                 Text(item.title).font(.headline).lineLimit(2)
                                                 Spacer()
                                                 Image(systemName: "arrow.up.right").foregroundStyle(Color.dim).font(
@@ -76,7 +76,7 @@ struct TraceView: View {
                                     store.afterDismiss { store.create(group.kind, from: brief.release) }
                                 } label: {
                                     Label((zh ? "关联新" : "Add linked ") + group.kind.single(zh), systemImage: "plus")
-                                        .foregroundStyle(Color.leaf)
+                                        .foregroundStyle(Color.accentInk)
                                 }.buttonStyle(.plain)
                             }.padding(18).frame(maxWidth: .infinity, alignment: .leading)
                         }.id(selection)
@@ -116,7 +116,7 @@ struct TraceView: View {
     func export(_ brief: ReleaseBrief) {
         let dialog = NSSavePanel()
         dialog.allowedContentTypes = [UTType(filenameExtension: "md") ?? .plainText]
-        dialog.nameFieldStringValue = PlanstrandIdentity.name(zh) + (zh ? "-发布简报.md" : "-brief.md")
+        dialog.nameFieldStringValue = Brand.name + (zh ? "-发布简报.md" : "-brief.md")
         guard dialog.runModal() == .OK, let url = dialog.url else { return }
         do { try brief.markdown(includeQuotes: quotes).write(to: url, atomically: true, encoding: .utf8) } catch {
             problem = error.localizedDescription

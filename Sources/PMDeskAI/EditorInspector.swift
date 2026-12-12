@@ -203,7 +203,7 @@ struct EditorInspector: View {
                 Text(zh ? "RICE 评分" : "RICE score").font(.headline)
                 Spacer()
                 Text(scored?.rice.formatted(.number.precision(.fractionLength(0...2)).locale(figures.locale)) ?? "—")
-                    .font(.system(size: 18, weight: .semibold, design: .rounded)).foregroundStyle(Color.leaf)
+                    .font(.system(size: 18, weight: .semibold, design: .rounded)).foregroundStyle(Color.accentInk)
             }
             field(zh ? "季度覆盖人数" : "Reach per quarter", value: $figures.reach)
             field(zh ? "单人影响程度" : "Impact per person", value: $figures.impact)
@@ -289,7 +289,7 @@ struct EditorInspector: View {
                         open(item.id)
                     } label: {
                         HStack(alignment: .firstTextBaseline, spacing: 7) {
-                            Image(systemName: item.kind.icon).frame(width: 16).foregroundStyle(Color.leaf)
+                            Image(systemName: item.kind.icon).frame(width: 16).foregroundStyle(Color.accentInk)
                             Text(item.title).lineLimit(2).multilineTextAlignment(.leading)
                         }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                     }
@@ -356,11 +356,11 @@ private struct EditorLinkPicker: View {
                                     Image(systemName: item.kind.icon).frame(width: 20)
                                     Text(item.title).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
                                     Image(systemName: checked ? "checkmark.circle.fill" : "circle")
-                                        .foregroundStyle(checked ? Color.leaf : Color.secondary)
+                                        .foregroundStyle(checked ? Color.accentInk : Color.secondary)
                                 }
                                 .padding(7)
                                 .background(
-                                    Color.sprig.opacity(checked ? 0.09 : 0), in: RoundedRectangle(cornerRadius: 6)
+                                    Color.brandBlue.opacity(checked ? 0.09 : 0), in: RoundedRectangle(cornerRadius: 6)
                                 )
                                 .contentShape(Rectangle())
                             }.buttonStyle(.plain)

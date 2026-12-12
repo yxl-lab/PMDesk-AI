@@ -83,7 +83,7 @@ enum AIError: Error, Equatable {
         case .key:
             return zh ? "请检查此地址的 API 密钥。" : "Check the API key for this endpoint."
         case .keychain:
-            return zh ? "请解锁钥匙串，允许「主线」访问密钥。" : "Unlock Keychain and allow Planstrand to access the key."
+            return zh ? "请解锁钥匙串，允许「\(Brand.name)」访问密钥。" : "Unlock Keychain and allow \(Brand.name) to access the key."
         case .invalidResponse:
             return zh
                 ? "未收到有效文本，请检查接口是否兼容 Chat Completions。"

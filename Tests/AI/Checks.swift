@@ -33,7 +33,7 @@ struct AIChecks {
             fatalError("invalid key")
         } catch { check(error as? AIError == .key, "header characters") }
 
-        let suite = "PlanstrandAI.Tests." + UUID().uuidString
+        let suite = "PMDeskAI.AITests." + UUID().uuidString
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         check(AIConfiguration.saved(in: defaults) == nil, "opt-in")
@@ -51,8 +51,8 @@ struct AIChecks {
         check(
             query[kSecAttrAccount as String] as? String == "https://model.example.org/lab/v1/chat/completions",
             "v1.1 keys remain scoped to the full endpoint")
-        check(AIError.message(AIError.keychain, zh: true).contains("主线"), "localized key access guidance")
-        check(AIError.message(AIError.keychain, zh: false).contains("Planstrand"), "English key access guidance")
+        check(AIError.message(AIError.keychain, zh: true).contains("PMDesk AI"), "localized key access guidance")
+        check(AIError.message(AIError.keychain, zh: false).contains("PMDesk AI"), "English key access guidance")
         var saved = AIProfile.deepSeek.settings
         saved.output = .english
         try saved.save(in: defaults)

@@ -1,12 +1,20 @@
 # Changelog · 更新日志
 
+## 1.2.1 · PMDesk AI ｜ 产品经理工作台
+
+- PMDesk AI now pairs its name with **Workspace for Product Managers** in the app, on the [website](https://yxl-lab.github.io/PMDesk-AI/) and in the guides. The Mac installer, export filenames, screenshots and link previews use the new name.
+- Trace links keeps its shortcut **⇧⌘L**. The Chinese label is now **关联追踪**.
+- The existing library, preferences and Keychain identifiers are unchanged. Save your work, export a backup and quit the previous version before starting PMDesk AI. [Upgrade guide](docs/GUIDE.md#install-or-upgrade)
+
+PMDesk AI（产品桌面）启用「产品经理工作台」副标题，统一了应用、[中英文官网](https://yxl-lab.github.io/PMDesk-AI/zh/)、导出文件、文档与安装包的名称和视觉。「主线追踪」更名为「关联追踪」，快捷键保持不变。升级前请备份并退出旧版，使用原 Mac 账户即可接着使用现有产品库。[查看升级说明](docs/GUIDE.zh-CN.md#安装或升级)
+
 ## 1.2.0 · Planstrand / 主线
 
-- Roadsprig is now **Planstrand · Workspace for Product Managers**. A folded blue ribbon ties together the Mac icon, welcome screen, Today, light and dark themes and the [bilingual website](https://yxl-lab.github.io/Roadsprig/).
+- Roadsprig is now **Planstrand · Workspace for Product Managers**. A folded blue ribbon ties together the Mac icon, welcome screen, Today, light and dark themes and the [bilingual website](https://yxl-lab.github.io/PMDesk-AI/).
 - Press **⇧⌘L** for **Trace links**. Search two records, trace a shortest path between them, reverse the search, open the evidence or copy a list of record titles and types. Everything runs locally.
 - Existing libraries, preferences and Keychain identifiers stay in place. Save your work, export a backup and quit Roadsprig before starting Planstrand. [Upgrade instructions](docs/GUIDE.md#install-or-upgrade)
 
-路芽更名为 **主线 · 产品经理工作台**。Mac 图标、欢迎页、今日页和[中英文官网](https://yxl-lab.github.io/Roadsprig/zh/)统一采用蓝色折带。按 **⇧⌘L** 打开「主线追踪」，从反馈查到里程碑和指标，或反向追溯决策依据。升级前请保存草稿、导出备份并退出路芽，主线会沿用原产品库。[升级说明](docs/GUIDE.zh-CN.md#安装或从路芽升级)
+路芽更名为 **主线 · 产品经理工作台**。Mac 图标、欢迎页、今日页和[中英文官网](https://yxl-lab.github.io/PMDesk-AI/zh/)统一采用蓝色折带。按 **⇧⌘L** 打开「主线追踪」，从反馈查到里程碑和指标，或反向追溯决策依据。升级前请保存草稿、导出备份并退出路芽，主线会沿用原产品库。[升级说明](docs/GUIDE.zh-CN.md#安装或升级)
 
 ## 1.1.0 · First public build
 

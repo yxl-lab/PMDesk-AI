@@ -1,4 +1,4 @@
-## How does this change the workflow in Planstrand? / 这次改动怎样影响主线的使用流程？
+## How does this change a PMDesk AI workflow? / 这次改动怎样影响 PMDesk AI 的使用流程？
 
 ## Verification / 验证结果
 

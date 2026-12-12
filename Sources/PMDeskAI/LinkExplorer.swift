@@ -20,8 +20,8 @@ struct LinkExplorer: View {
         let path = graph.shortest(from: start, to: end)
         VStack(spacing: 0) {
             HStack(spacing: 10) {
-                Label(zh ? "主线追踪" : "Trace links", systemImage: "link")
-                    .font(.headline).foregroundStyle(Color.leaf)
+                Label(Brand.traceLinks(zh), systemImage: "link")
+                    .font(.headline).foregroundStyle(Color.accentInk)
                 Text(store.current?.name ?? "").lineLimit(1).foregroundStyle(Color.dim)
                 Spacer()
                 Button(zh ? "完成" : "Done") { store.panel = nil }.keyboardShortcut(.cancelAction)
@@ -42,7 +42,7 @@ struct LinkExplorer: View {
             if path.isEmpty {
                 VStack(spacing: 15) {
                     Image(systemName: "point.3.connected.trianglepath.dotted").font(.largeTitle).foregroundStyle(
-                        Color.leaf)
+                        Color.accentInk)
                     Text(
                         store.items.count < 2
                             ? (zh ? "需要至少两条记录" : "Add at least two records")
@@ -60,19 +60,19 @@ struct LinkExplorer: View {
                         ForEach(path) { item in
                             HStack(spacing: 15) {
                                 VStack(spacing: 0) {
-                                    Rectangle().fill(item.id == start ? .clear : Color.leaf.opacity(0.35)).frame(
+                                    Rectangle().fill(item.id == start ? .clear : Color.accentInk.opacity(0.35)).frame(
                                         width: 2)
                                     Image(systemName: item.kind.icon).font(.system(size: 16, weight: .medium))
-                                        .foregroundStyle(Color.leaf).frame(width: 37, height: 37)
+                                        .foregroundStyle(Color.accentInk).frame(width: 37, height: 37)
                                         .background(Color.activeRail, in: Circle())
-                                    Rectangle().fill(item.id == end ? .clear : Color.leaf.opacity(0.35)).frame(width: 2)
+                                    Rectangle().fill(item.id == end ? .clear : Color.accentInk.opacity(0.35)).frame(width: 2)
                                 }
                                 Button {
                                     open(item.id)
                                 } label: {
                                     HStack(spacing: 15) {
                                         VStack(alignment: .leading, spacing: 5) {
-                                            Text(metadata(item)).font(.callout).foregroundStyle(Color.leaf).lineLimit(1)
+                                            Text(metadata(item)).font(.callout).foregroundStyle(Color.accentInk).lineLimit(1)
                                             Text(item.title).font(.headline).foregroundStyle(Color.ink).lineLimit(1)
                                             if !item.summary.isEmpty {
                                                 Text(item.summary).foregroundStyle(Color.dim).lineLimit(1)
@@ -91,7 +91,7 @@ struct LinkExplorer: View {
             HStack {
                 if !path.isEmpty {
                     Text(zh ? "最短路径 · \(path.count) 条记录" : "Shortest path · \(path.count) records")
-                        .fontWeight(.medium).foregroundStyle(Color.leaf)
+                        .fontWeight(.medium).foregroundStyle(Color.accentInk)
                 }
                 Spacer()
                 Button {
@@ -167,7 +167,7 @@ struct LinkExplorer: View {
                                             choose(record.id)
                                         } label: {
                                             HStack {
-                                                Image(systemName: record.kind.icon).foregroundStyle(Color.leaf).frame(
+                                                Image(systemName: record.kind.icon).foregroundStyle(Color.accentInk).frame(
                                                     width: 20)
                                                 VStack(alignment: .leading, spacing: 2) {
                                                     Text(record.title).lineLimit(1)
