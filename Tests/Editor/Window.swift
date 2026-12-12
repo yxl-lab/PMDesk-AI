@@ -31,10 +31,11 @@ enum EditorWindowChecks {
         guard let content = window.contentView else { throw Failure("No content view") }
         let point = CGPoint(x: x, y: content.bounds.height - y)
         func event(_ type: NSEvent.EventType) -> NSEvent? {
-            NSEvent.mouseEvent(with: type, location: point, modifierFlags: [],
-                               timestamp: ProcessInfo.processInfo.systemUptime,
-                               windowNumber: window.windowNumber, context: nil,
-                               eventNumber: 1, clickCount: 1, pressure: type == .leftMouseDown ? 1 : 0)
+            NSEvent.mouseEvent(
+                with: type, location: point, modifierFlags: [],
+                timestamp: ProcessInfo.processInfo.systemUptime,
+                windowNumber: window.windowNumber, context: nil,
+                eventNumber: 1, clickCount: 1, pressure: type == .leftMouseDown ? 1 : 0)
         }
         guard let down = event(.leftMouseDown), let up = event(.leftMouseUp) else {
             throw Failure("Could not construct local button interaction")
@@ -66,8 +67,9 @@ enum EditorWindowChecks {
         let store = Store(url: scratch.appending(path: "Library.sqlite"), defaults: defaults)
         store.language = "en"
         guard store.add(Sample.product(zh: false)) else { throw Failure("Cannot add sample") }
-        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1050, height: 690),
-                              styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 1050, height: 690),
+            styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
         window.contentView = NSHostingView(rootView: EditorTestRoot(store: store))
         window.center()
         window.orderBack(nil)
@@ -78,7 +80,8 @@ enum EditorWindowChecks {
         store.open(id: idea.id)
         wait(for: 0.65)
         guard let sheet = window.attachedSheet, let root = sheet.contentView,
-              let input = textView(root) else { throw Failure("No editor input") }
+            let input = textView(root)
+        else { throw Failure("No editor input") }
         let newText = "More evidence. 用户访谈 👤"
         input.insertText(newText, replacementRange: NSRange(location: 0, length: input.string.utf16.count))
         wait()
@@ -104,7 +107,8 @@ enum EditorWindowChecks {
         try click(reopened, x: 800, fromTop: 416)
         wait()
         guard case .edit(let linked) = store.panel, linked.kind == .feedback,
-              linked.links.contains(idea.id), window.attachedSheet != nil else {
+            linked.links.contains(idea.id), window.attachedSheet != nil
+        else {
             throw Failure("Could not follow link to original feedback")
         }
         print("Passed native editor changes, quit guard, revisions, AI and linked-sheet navigation")

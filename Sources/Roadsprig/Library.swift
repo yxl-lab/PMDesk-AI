@@ -2,7 +2,8 @@ import Foundation
 import SQLite3
 
 enum LibraryError: LocalizedError {
-    case invalid, conflict, storage(String)
+    case invalid, conflict
+    case storage(String)
     var errorDescription: String? {
         switch self {
         case .invalid: return "The library is invalid or requires a newer version. / 数据无效或需要新版应用。"
@@ -49,7 +50,9 @@ struct Library: Codable, Equatable {
                 next.revisions.insert(Revision(date: old.updated, title: old.title, body: old.body), at: 0)
             }
             product.items[i] = next
-        } else { product.items.append(next) }
+        } else {
+            product.items.append(next)
+        }
         update(product)
     }
     mutating func delete(_ id: UUID) {
@@ -61,17 +64,21 @@ struct Library: Codable, Equatable {
 
     func validate() throws {
         guard version == 1, (products.isEmpty && selection == nil) || current != nil,
-              Set(products.map(\.id)).count == products.count else { throw LibraryError.invalid }
+            Set(products.map(\.id)).count == products.count
+        else { throw LibraryError.invalid }
         for product in products {
-            guard !product.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw LibraryError.invalid }
+            guard !product.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                throw LibraryError.invalid
+            }
             var edges: [UUID: Set<UUID>] = [:]
             for item in product.items {
                 guard edges[item.id] == nil, !item.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-                      !item.links.contains(item.id), Set(item.links).count == item.links.count,
-                      Set(item.revisions.map(\.id)).count == item.revisions.count,
-                      item.reach >= 0, item.impact >= 0, (0...100).contains(item.confidence),
-                      item.effort > 0, item.rice.isFinite, abs(item.target) <= 1e100,
-                      item.readings.allSatisfy({ abs($0.value) <= 1e100 }) else { throw LibraryError.invalid }
+                    !item.links.contains(item.id), Set(item.links).count == item.links.count,
+                    Set(item.revisions.map(\.id)).count == item.revisions.count,
+                    item.reach >= 0, item.impact >= 0, (0...100).contains(item.confidence),
+                    item.effort > 0, item.rice.isFinite, abs(item.target) <= 1e100,
+                    item.readings.allSatisfy({ abs($0.value) <= 1e100 })
+                else { throw LibraryError.invalid }
                 edges[item.id] = Set(item.links)
             }
             for (id, related) in edges {
@@ -105,8 +112,9 @@ final class Vault {
     private var db: OpaquePointer?
     private var generation: Int64 = 0
     init(url: URL) throws {
-        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true,
-                                                attributes: [.posixPermissions: 0o700])
+        try FileManager.default.createDirectory(
+            at: url.deletingLastPathComponent(), withIntermediateDirectories: true,
+            attributes: [.posixPermissions: 0o700])
         guard sqlite3_open(url.path, &db) == SQLITE_OK else { throw failure }
         sqlite3_busy_timeout(db, 1500)
         try execute("CREATE TABLE IF NOT EXISTS library (id INTEGER PRIMARY KEY, data BLOB NOT NULL)")
@@ -140,12 +148,15 @@ final class Vault {
         let data = try value.data()
         try execute("BEGIN IMMEDIATE")
         do {
-            let s = try prepare("INSERT INTO library (id,data) SELECT ?, ? WHERE COALESCE((SELECT MAX(id) FROM library),0)=?")
+            let s = try prepare(
+                "INSERT INTO library (id,data) SELECT ?, ? WHERE COALESCE((SELECT MAX(id) FROM library),0)=?")
             defer { sqlite3_finalize(s) }
             sqlite3_bind_int64(s, 1, generation + 1)
             sqlite3_bind_int64(s, 3, generation)
             let rc = data.withUnsafeBytes { ptr -> Int32 in
-                guard sqlite3_bind_blob64(s, 2, ptr.baseAddress, UInt64(ptr.count), nil) == SQLITE_OK else { return SQLITE_ERROR }
+                guard sqlite3_bind_blob64(s, 2, ptr.baseAddress, UInt64(ptr.count), nil) == SQLITE_OK else {
+                    return SQLITE_ERROR
+                }
                 return sqlite3_step(s)
             }
             guard rc == SQLITE_DONE else { throw failure }
@@ -163,8 +174,11 @@ final class Vault {
 extension String {
     var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) }
     var searchKey: String {
-        folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: Locale(identifier: "en_US_POSIX"))
-            .lowercased().filter { !$0.isWhitespace }
+        folding(
+            options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
+            locale: Locale(identifier: "en_US_POSIX")
+        )
+        .lowercased().filter { !$0.isWhitespace }
     }
 }
 
@@ -174,9 +188,14 @@ struct SearchIndex {
     init(_ value: String) {
         text = value.searchKey
         if value.unicodeScalars.contains(where: { $0.value >= 0x3400 && $0.value <= 0x9fff }),
-           let latin = value.applyingTransform(.mandarinToLatin, reverse: false) {
-            phonetics = latin.searchKey + " " + String(latin.split(whereSeparator: \.isWhitespace).compactMap(\.first)).searchKey
-        } else { phonetics = "" }
+            let latin = value.applyingTransform(.mandarinToLatin, reverse: false)
+        {
+            phonetics =
+                latin.searchKey + " "
+                + String(latin.split(whereSeparator: \.isWhitespace).compactMap(\.first)).searchKey
+        } else {
+            phonetics = ""
+        }
     }
     func matches(_ query: String) -> Bool {
         let q = query.searchKey

@@ -42,7 +42,8 @@ struct EditorFigures: Equatable {
         var next = item
         if item.kind == .idea {
             guard let r = number(reach), r >= 0, let i = number(impact), i >= 0,
-                  let c = number(confidence), (0...100).contains(c), let e = number(effort), e > 0 else { return nil }
+                let c = number(confidence), (0...100).contains(c), let e = number(effort), e > 0
+            else { return nil }
             next.reach = r
             next.impact = i
             next.confidence = c
@@ -119,17 +120,24 @@ struct EditorInspector: View {
             caption(draft.kind == .milestone ? (zh ? "发布日期" : "Release date") : (zh ? "截止日期" : "Due date"))
             Spacer()
             if draft.due != nil {
-                DatePicker(zh ? "日期" : "Date", selection: Binding(
-                    get: { draft.due ?? Date() },
-                    set: { draft.due = $0 }
-                ), displayedComponents: .date)
+                DatePicker(
+                    zh ? "日期" : "Date",
+                    selection: Binding(
+                        get: { draft.due ?? Date() },
+                        set: { draft.due = $0 }
+                    ), displayedComponents: .date
+                )
                 .labelsHidden()
-                Button { draft.due = nil } label: {
+                Button {
+                    draft.due = nil
+                } label: {
                     Label(zh ? "移除日期" : "Remove date", systemImage: "xmark.circle.fill")
                         .labelStyle(.iconOnly).foregroundStyle(.secondary)
                 }.buttonStyle(.plain)
             } else {
-                Button { draft.due = Date() } label: {
+                Button {
+                    draft.due = Date()
+                } label: {
                     Label(zh ? "设置日期" : "Set date", systemImage: "calendar.badge.plus")
                 }.buttonStyle(.borderless)
             }
@@ -153,7 +161,8 @@ struct EditorInspector: View {
                 caption(sourceTitle)
                 Spacer()
                 if let url = URL(string: draft.source.trimmed), url.host?.isEmpty == false,
-                   ["http", "https"].contains(url.scheme?.lowercased() ?? "") {
+                    ["http", "https"].contains(url.scheme?.lowercased() ?? "")
+                {
                     Link(destination: url) {
                         Label(zh ? "打开链接" : "Open link", systemImage: "arrow.up.right.square")
                     }.font(.caption)
@@ -167,10 +176,12 @@ struct EditorInspector: View {
             TextField(zh ? "使用逗号分隔" : "Separate with commas", text: $tags, axis: .vertical)
                 .lineLimit(1...3).accessibilityLabel(zh ? "标签" : "Tags")
             if draft.kind == .task || draft.kind == .feedback {
-                Text(draft.kind == .task
-                     ? (zh ? "将迭代名称设为标签，方便筛选看板。" : "Use a sprint name to filter the board.")
-                     : (zh ? "可标注客群或反馈主题。" : "Add a customer segment or topic."))
-                    .font(.caption).foregroundStyle(.secondary)
+                Text(
+                    draft.kind == .task
+                        ? (zh ? "将迭代名称设为标签，方便筛选看板。" : "Use a sprint name to filter the board.")
+                        : (zh ? "可标注客群或反馈主题。" : "Add a customer segment or topic.")
+                )
+                .font(.caption).foregroundStyle(.secondary)
             }
         }
     }
@@ -199,9 +210,12 @@ struct EditorInspector: View {
             field(zh ? "置信度 (%)" : "Confidence (%)", value: $figures.confidence)
             field(zh ? "投入人月" : "Person-months", value: $figures.effort)
             if scored == nil {
-                Text(zh ? "覆盖和影响需非负，置信度为 0–100，投入需大于 0。" :
-                     "Use nonnegative reach and impact, 0–100% confidence and effort above zero.")
-                    .foregroundStyle(.red).font(.caption)
+                Text(
+                    zh
+                        ? "覆盖和影响需非负，置信度为 0–100，投入需大于 0。"
+                        : "Use nonnegative reach and impact, 0–100% confidence and effort above zero."
+                )
+                .foregroundStyle(.red).font(.caption)
             } else {
                 Text(zh ? "覆盖人数 × 影响程度 × 置信度 ÷ 投入人月" : "Reach × impact × confidence ÷ effort")
                     .font(.caption).foregroundStyle(.secondary)
@@ -241,7 +255,9 @@ struct EditorInspector: View {
                         Text(reading.date, format: .dateTime.year().month().day()).foregroundStyle(.secondary)
                         Spacer()
                         Text(reading.value.formatted(.number.locale(figures.locale))).monospacedDigit()
-                        Button { draft.readings.remove(at: index) } label: {
+                        Button {
+                            draft.readings.remove(at: index)
+                        } label: {
                             Label(zh ? "移除数据点" : "Remove reading", systemImage: "minus.circle")
                                 .labelStyle(.iconOnly)
                         }.buttonStyle(.plain)
@@ -255,7 +271,9 @@ struct EditorInspector: View {
         HStack {
             Text(zh ? "关联记录" : "Related work").font(.headline)
             Spacer()
-            Button { linkPicker.toggle() } label: {
+            Button {
+                linkPicker.toggle()
+            } label: {
                 Label(zh ? "关联已有记录" : "Link existing", systemImage: "link.badge.plus")
                     .font(.callout)
             }
@@ -267,7 +285,9 @@ struct EditorInspector: View {
         VStack(alignment: .leading, spacing: 10) {
             ForEach(items.filter { draft.links.contains($0.id) }) { item in
                 HStack(spacing: 8) {
-                    Button { open(item.id) } label: {
+                    Button {
+                        open(item.id)
+                    } label: {
                         HStack(alignment: .firstTextBaseline, spacing: 7) {
                             Image(systemName: item.kind.icon).frame(width: 16).foregroundStyle(Color.leaf)
                             Text(item.title).lineLimit(2).multilineTextAlignment(.leading)
@@ -275,7 +295,9 @@ struct EditorInspector: View {
                     }
                     .buttonStyle(.plain)
                     .help(zh ? "打开\(item.kind.single(zh))" : "Open \(item.kind.single(zh).lowercased())")
-                    Button { draft.links.removeAll { $0 == item.id } } label: {
+                    Button {
+                        draft.links.removeAll { $0 == item.id }
+                    } label: {
                         Label(zh ? "解除关联" : "Unlink", systemImage: "xmark").font(.caption2)
                             .labelStyle(.iconOnly).foregroundStyle(.secondary)
                     }.buttonStyle(.plain)
@@ -283,7 +305,11 @@ struct EditorInspector: View {
             }
             Menu {
                 ForEach(Kind.allCases) { kind in
-                    Button { create(kind) } label: { Label(kind.single(zh), systemImage: kind.icon) }
+                    Button {
+                        create(kind)
+                    } label: {
+                        Label(kind.single(zh), systemImage: kind.icon)
+                    }
                 }
             } label: {
                 Label(zh ? "保存并新建关联记录" : "Save and create linked…", systemImage: "plus")
@@ -311,8 +337,9 @@ private struct EditorLinkPicker: View {
                 }.labelsHidden().frame(width: 124)
             }
             let matches = items.filter {
-                (filter == nil || $0.kind == filter) &&
-                    (query.trimmed.isEmpty || SearchIndex(([$0.title] + $0.tags).joined(separator: " ")).matches(query))
+                (filter == nil || $0.kind == filter)
+                    && (query.trimmed.isEmpty
+                        || SearchIndex(([$0.title] + $0.tags).joined(separator: " ")).matches(query))
             }
             if matches.isEmpty {
                 Text(zh ? "没有可关联的记录" : "No matching items").foregroundStyle(.secondary)
@@ -323,8 +350,7 @@ private struct EditorLinkPicker: View {
                         ForEach(matches) { item in
                             let checked = links.contains(item.id)
                             Button {
-                                if checked { links.removeAll { $0 == item.id } }
-                                else { links.append(item.id) }
+                                if checked { links.removeAll { $0 == item.id } } else { links.append(item.id) }
                             } label: {
                                 HStack(spacing: 8) {
                                     Image(systemName: item.kind.icon).frame(width: 20)
@@ -333,7 +359,9 @@ private struct EditorLinkPicker: View {
                                         .foregroundStyle(checked ? Color.sprig : Color.secondary)
                                 }
                                 .padding(7)
-                                .background(Color.sprig.opacity(checked ? 0.09 : 0), in: RoundedRectangle(cornerRadius: 6))
+                                .background(
+                                    Color.sprig.opacity(checked ? 0.09 : 0), in: RoundedRectangle(cornerRadius: 6)
+                                )
                                 .contentShape(Rectangle())
                             }.buttonStyle(.plain)
                         }

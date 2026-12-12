@@ -23,8 +23,10 @@ enum AIProfile: String, CaseIterable {
     var settings: AIConfiguration {
         switch self {
         case .ollama: return AIConfiguration(endpoint: "http://localhost:11434/v1/chat/completions", model: "qwen3:8b")
-        case .openAI: return AIConfiguration(endpoint: "https://api.openai.com/v1/chat/completions", model: "gpt-5-mini")
-        case .deepSeek: return AIConfiguration(endpoint: "https://api.deepseek.com/chat/completions", model: "deepseek-flash")
+        case .openAI:
+            return AIConfiguration(endpoint: "https://api.openai.com/v1/chat/completions", model: "gpt-5-mini")
+        case .deepSeek:
+            return AIConfiguration(endpoint: "https://api.deepseek.com/chat/completions", model: "deepseek-flash")
         }
     }
 }
@@ -47,12 +49,14 @@ struct AIConfiguration: Codable, Equatable, Sendable {
     }
 
     func address() throws -> URL {
-        guard let url = URL(string: endpoint.trimmingCharacters(in: .whitespacesAndNewlines),
-                            encodingInvalidCharacters: false),
-              let host = url.host(), !host.isEmpty, url.user() == nil, url.password() == nil,
-              url.query() == nil, url.fragment() == nil,
-              url.scheme == "https" || (url.scheme == "http" && Self.isLoopback(url)),
-              url.path.hasSuffix("/chat/completions")
+        guard
+            let url = URL(
+                string: endpoint.trimmingCharacters(in: .whitespacesAndNewlines),
+                encodingInvalidCharacters: false),
+            let host = url.host(), !host.isEmpty, url.user() == nil, url.password() == nil,
+            url.query() == nil, url.fragment() == nil,
+            url.scheme == "https" || (url.scheme == "http" && Self.isLoopback(url)),
+            url.path.hasSuffix("/chat/completions")
         else { throw AIError.endpoint }
         guard !model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw AIError.model }
         return url
@@ -64,13 +68,15 @@ struct AIConfiguration: Codable, Equatable, Sendable {
 }
 
 enum AIError: Error, Equatable {
-    case endpoint, model, key, keychain, invalidResponse, network, timeout, http(Int)
+    case endpoint, model, key, keychain, invalidResponse, network, timeout
+    case http(Int)
 
     static func message(_ error: Error, zh: Bool) -> String {
         switch error as? Self ?? .network {
         case .endpoint:
-            return zh ? "请填写以 /chat/completions 结尾的 HTTPS 地址，不含参数或登录信息。仅本机可用 HTTP。"
-                      : "Use an HTTPS URL ending in /chat/completions with no credentials or query. HTTP is limited to loopback."
+            return zh
+                ? "请填写以 /chat/completions 结尾的 HTTPS 地址，不含参数或登录信息。仅本机可用 HTTP。"
+                : "Use an HTTPS URL ending in /chat/completions with no credentials or query. HTTP is limited to loopback."
         case .model:
             return zh ? "请填写服务商提供的模型名称。" : "Enter your provider’s model ID."
         case .key:
@@ -78,7 +84,9 @@ enum AIError: Error, Equatable {
         case .keychain:
             return zh ? "无法访问钥匙串，请检查是否已解锁并授权访问。" : "Unlock Keychain and allow Roadsprig to access the key."
         case .invalidResponse:
-            return zh ? "未收到有效文本，请检查接口是否兼容 Chat Completions。" : "No usable text returned. Check Chat Completions compatibility."
+            return zh
+                ? "未收到有效文本，请检查接口是否兼容 Chat Completions。"
+                : "No usable text returned. Check Chat Completions compatibility."
         case .network:
             return zh ? "连接失败，请检查网络、接口地址或本机服务。" : "Couldn’t connect. Check the address, network or local server."
         case .timeout:
@@ -100,9 +108,11 @@ actor AIKeys {
     static let shared = AIKeys()
 
     private func query(_ url: URL) -> [String: Any] {
-        [kSecClass as String: kSecClassGenericPassword,
-         kSecAttrService as String: "Roadsprig AI",
-         kSecAttrAccount as String: url.absoluteString]
+        [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: "Roadsprig AI",
+            kSecAttrAccount as String: url.absoluteString,
+        ]
     }
 
     func read(_ url: URL) throws -> String {
@@ -155,20 +165,25 @@ enum AIClient {
     }
 
     private final class NoRedirects: NSObject, URLSessionTaskDelegate {
-        func urlSession(_ session: URLSession, task: URLSessionTask,
-                        willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
-                        completionHandler: @escaping (URLRequest?) -> Void) {
+        func urlSession(
+            _ session: URLSession, task: URLSessionTask,
+            willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
+            completionHandler: @escaping (URLRequest?) -> Void
+        ) {
             completionHandler(nil)
         }
     }
 
     static func checkKey(_ key: String, for url: URL) throws {
-        guard (!key.isEmpty || AIConfiguration.isLoopback(url)),
-              key.utf8.allSatisfy({ 33...126 ~= $0 }) else { throw AIError.key }
+        guard !key.isEmpty || AIConfiguration.isLoopback(url),
+            key.utf8.allSatisfy({ 33...126 ~= $0 })
+        else { throw AIError.key }
     }
 
-    static func send(_ messages: [AIMessage], using configuration: AIConfiguration,
-                     keyOverride: String? = nil) async throws -> String {
+    static func send(
+        _ messages: [AIMessage], using configuration: AIConfiguration,
+        keyOverride: String? = nil
+    ) async throws -> String {
         let url = try configuration.address()
         let key: String
         if let keyOverride { key = keyOverride } else { key = try await AIKeys.shared.read(url) }
@@ -179,7 +194,8 @@ enum AIClient {
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         if !key.isEmpty { request.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization") }
-        let body = Request(model: configuration.model.trimmingCharacters(in: .whitespacesAndNewlines), messages: messages)
+        let body = Request(
+            model: configuration.model.trimmingCharacters(in: .whitespacesAndNewlines), messages: messages)
         request.httpBody = try JSONEncoder().encode(body)
 
         let options = URLSessionConfiguration.ephemeral
@@ -197,7 +213,7 @@ enum AIClient {
             guard let http = response as? HTTPURLResponse else { throw AIError.invalidResponse }
             guard 200..<300 ~= http.statusCode else { throw AIError.http(http.statusCode) }
             guard let message = try? JSONDecoder().decode(Response.self, from: data).choices.first?.message.content,
-                  !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             else { throw AIError.invalidResponse }
             return message
         } catch let error as URLError where error.code == .timedOut {

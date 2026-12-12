@@ -11,7 +11,8 @@ final class EditorQuitGuard: NSObject, NSApplicationDelegate {
         guard let zh = Self.unsaved.values.first else { return .terminateNow }
         let alert = NSAlert()
         alert.messageText = zh ? "要放弃更改并退出路芽吗？" : "Discard your changes and quit Roadsprig?"
-        alert.informativeText = zh ? "记录尚未保存。继续编辑即可返回并保存。" : "Your changes haven’t been saved. Keep editing to go back and save them."
+        alert.informativeText =
+            zh ? "记录尚未保存。继续编辑即可返回并保存。" : "Your changes haven’t been saved. Keep editing to go back and save them."
         alert.addButton(withTitle: zh ? "继续编辑" : "Keep Editing")
         alert.addButton(withTitle: zh ? "放弃并退出" : "Discard and Quit").hasDestructiveAction = true
         return alert.runModal() == .alertSecondButtonReturn ? .terminateNow : .terminateCancel
@@ -35,12 +36,15 @@ struct EditorView: View {
     @FocusState private var titleFocused: Bool
 
     private enum Prompt {
-        case discard, delete, saveAndOpen(UUID), error(String)
+        case discard, delete
+        case saveAndOpen(UUID)
+        case error(String)
     }
 
     private enum Navigation {
         case open(UUID)
         case create(Kind, Item)
+        case breakdown(Item)
     }
 
     init(item: Item, store: Store) {
@@ -79,16 +83,20 @@ struct EditorView: View {
                 writingArea
                 if inspector {
                     Divider()
-                    EditorInspector(draft: $draft, tags: $tags, figures: $figures, zh: zh, items: store.items,
-                                    open: open, create: create, canSave: prepared != nil)
-                        .frame(width: 275)
+                    EditorInspector(
+                        draft: $draft, tags: $tags, figures: $figures, zh: zh, items: store.items,
+                        open: open, create: create, canSave: prepared != nil
+                    )
+                    .frame(width: 275)
                 }
             }
             Divider()
             footer
         }
-        .frame(width: min(944, (NSScreen.main?.visibleFrame.width ?? 1080) - 72),
-               height: min(648, (NSScreen.main?.visibleFrame.height ?? 770) - 84))
+        .frame(
+            width: min(944, (NSScreen.main?.visibleFrame.width ?? 1080) - 72),
+            height: min(648, (NSScreen.main?.visibleFrame.height ?? 770) - 84)
+        )
         .background(Color.paper)
         .tint(Color.leaf)
         .interactiveDismissDisabled(changed)
@@ -107,11 +115,18 @@ struct EditorView: View {
                 preview = true
             }
         }
-        .alert(promptTitle, isPresented: Binding(get: { prompt != nil }, set: { if !$0 { prompt = nil } }), presenting: prompt) { value in
+        .alert(
+            promptTitle, isPresented: Binding(get: { prompt != nil }, set: { if !$0 { prompt = nil } }),
+            presenting: prompt
+        ) { value in
             promptButtons(value)
         } message: { value in
             switch value {
-            case .delete: Text(zh ? "将删除版本历史并解除全部关联。此操作无法撤销。" : "This also removes its history and links. You can’t undo this action.")
+            case .delete:
+                Text(
+                    zh
+                        ? "将删除版本历史并解除全部关联。此操作无法撤销。"
+                        : "This also removes its history and links. You can’t undo this action.")
             case .discard: Text(zh ? "当前更改尚未保存。" : "Your edits haven’t been saved.")
             case .saveAndOpen: Text(zh ? "先保存当前记录，再打开关联记录。" : "Your changes will be saved before you leave.")
             case .error(let message): Text(message)
@@ -123,27 +138,47 @@ struct EditorView: View {
         HStack(spacing: 16) {
             Label(draft.kind.single(zh), systemImage: draft.kind.icon)
                 .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.leaf)
-            Button { draft.pinned.toggle() } label: {
-                Label(draft.pinned ? (zh ? "取消置顶" : "Unpin") : (zh ? "置顶" : "Pin"),
-                      systemImage: draft.pinned ? "pin.fill" : "pin")
-                    .labelStyle(.iconOnly)
-                    .foregroundStyle(draft.pinned ? Color.leaf : Color.secondary)
+            Button {
+                draft.pinned.toggle()
+            } label: {
+                Label(
+                    draft.pinned ? (zh ? "取消置顶" : "Unpin") : (zh ? "置顶" : "Pin"),
+                    systemImage: draft.pinned ? "pin.fill" : "pin"
+                )
+                .labelStyle(.iconOnly)
+                .foregroundStyle(draft.pinned ? Color.leaf : Color.secondary)
             }
             .help(zh ? "在今日工作台置顶" : "Pin to Today")
             Spacer()
-            Button { assistant = true } label: {
+            if draft.kind == .spec {
+                Button {
+                    if let value = prepared { save(then: .breakdown(value)) }
+                } label: {
+                    Label(zh ? "拆分任务" : "Plan tasks", systemImage: "checklist")
+                }.disabled(prepared == nil).help(
+                    zh ? "保存文档并预览任务清单" : "Save this spec and review tasks before adding them")
+            }
+            Button {
+                assistant = true
+            } label: {
                 Label(zh ? "产品助手" : "Ask AI", systemImage: "sparkles").foregroundStyle(Color.leaf)
             }
-            Button { history = true } label: {
+            Button {
+                history = true
+            } label: {
                 Label(zh ? "版本历史" : "History", systemImage: "clock.arrow.circlepath")
             }
             .disabled(draft.revisions.isEmpty)
             .help(zh ? "保存修改后可查看之前的标题和正文" : "Previous titles and text appear after you save edits")
-            Button { export() } label: {
+            Button {
+                export()
+            } label: {
                 Label(zh ? "导出" : "Export", systemImage: "square.and.arrow.up")
             }.help(zh ? "导出为 Markdown 文件" : "Export Markdown")
             Divider().frame(height: 16)
-            Button { inspector.toggle() } label: {
+            Button {
+                inspector.toggle()
+            } label: {
                 Label(zh ? "显示或隐藏详情" : "Toggle details", systemImage: "sidebar.right")
                     .labelStyle(.iconOnly).foregroundStyle(inspector ? Color.leaf : Color.secondary)
             }
@@ -183,7 +218,8 @@ struct EditorView: View {
                         EditorPreview(text: draft.body)
                     }
                 } else {
-                    MarkdownInput(text: $draft.body, commands: commands, accessibilityLabel: zh ? "正文" : "Document body")
+                    MarkdownInput(
+                        text: $draft.body, commands: commands, accessibilityLabel: zh ? "正文" : "Document body")
                 }
                 if draft.body.isEmpty {
                     Text(placeholder).foregroundStyle(.tertiary).font(.system(size: 14))
@@ -194,7 +230,9 @@ struct EditorView: View {
     }
 
     private var placeholder: String {
-        if draft.kind == .design { return zh ? "每行输入一个步骤，切换到流程图查看。" : "Enter one step per line, then choose Flow to see the path." }
+        if draft.kind == .design {
+            return zh ? "每行输入一个步骤，切换到流程图查看。" : "Enter one step per line, then choose Flow to see the path."
+        }
         return zh ? "从这里开始写，或从模板插入内容。支持 Markdown。" : "Write in Markdown or insert a template to get started."
     }
 
@@ -210,7 +248,9 @@ struct EditorView: View {
     }
 
     private func tool(_ icon: String, _ label: String, _ prefix: String, _ suffix: String) -> some View {
-        Button { commands.wrap(prefix, suffix, sample: label) } label: {
+        Button {
+            commands.wrap(prefix, suffix, sample: label)
+        } label: {
             Label(label, systemImage: icon).labelStyle(.iconOnly).frame(minWidth: 13)
         }.help(label)
     }
@@ -235,7 +275,9 @@ struct EditorView: View {
     private var footer: some View {
         HStack(spacing: 15) {
             if !isNew {
-                Button(role: .destructive) { prompt = .delete } label: {
+                Button(role: .destructive) {
+                    prompt = .delete
+                } label: {
                     Label(zh ? "删除" : "Delete", systemImage: "trash").foregroundStyle(.secondary)
                 }.buttonStyle(.plain)
                 Divider().frame(height: 14)
@@ -298,7 +340,9 @@ struct EditorView: View {
         if record.kind == .metric {
             text += "\n\n" + (zh ? "目标值 " : "Target ") + String(record.target) + record.unit
             for reading in record.readings {
-                text += "\n" + reading.date.formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day()) + " " + String(reading.value) + record.unit
+                text +=
+                    "\n" + reading.date.formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
+                    + " " + String(reading.value) + record.unit
             }
         }
         return text
@@ -335,9 +379,19 @@ struct EditorView: View {
     private func save(then navigation: Navigation? = nil) {
         guard let value = prepared else { return }
         if isNew || changed {
-            guard store.save(value) else { showStoreError(); return }
+            guard store.save(value) else {
+                showStoreError()
+                return
+            }
         }
-        if let navigation { followLink(navigation) } else { closeEditor() }
+        if let navigation {
+            followLink(navigation)
+        } else {
+            if isNew {
+                store.notify((zh ? "已保存至" : "Saved to ") + value.kind.name(zh))
+            }
+            closeEditor()
+        }
     }
 
     private func showStoreError() {
@@ -352,14 +406,14 @@ struct EditorView: View {
     }
 
     private func open(_ id: UUID) {
-        if changed || isNew { prompt = .saveAndOpen(id) }
-        else { followLink(.open(id)) }
+        if changed || isNew { prompt = .saveAndOpen(id) } else { followLink(.open(id)) }
     }
 
     private func followLink(_ navigation: Navigation) {
         EditorQuitGuard.unsaved[item.id] = nil
         store.afterDismiss {
             switch navigation {
+            case .breakdown(let value): store.panel = .breakdown(value)
             case .open(let id): store.open(id: id)
             case .create(let kind, let parent): store.create(kind, from: parent)
             }

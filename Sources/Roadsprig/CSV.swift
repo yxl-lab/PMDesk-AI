@@ -5,7 +5,10 @@ enum CSV {
         let row: Int
         let reason: String
 
-        init(_ row: Int, _ reason: String) { self.row = row; self.reason = reason }
+        init(_ row: Int, _ reason: String) {
+            self.row = row
+            self.reason = reason
+        }
 
         var errorDescription: String? { "CSV row \(row) / 第 \(row) 行 · " + reason }
     }
@@ -27,7 +30,7 @@ enum CSV {
                 "置信度": .confidence, "投入": .effort, "工作量": .effort,
                 "指标": .metric, "指标名称": .metric, "metricname": .metric, "日期": .date,
                 "值": .value, "读数": .value, "数值": .value, "指标值": .value, "单位": .unit,
-                "目标": .target, "目标值": .target
+                "目标": .target, "目标值": .target,
             ]
             return aliases[key] ?? Self(rawValue: key)
         }
@@ -156,7 +159,9 @@ enum CSV {
                 kind = measurement ? .metric : .feedback
             } else if let mapped = kinds[type] {
                 kind = mapped
-            } else { throw Invalid(n, "Unknown kind / 无法识别的类型") }
+            } else {
+                throw Invalid(n, "Unknown kind / 无法识别的类型")
+            }
 
             var item = Item(kind: kind, title: title)
             if let body = columns[.body] { item.body = row[body] }
@@ -167,9 +172,11 @@ enum CSV {
                 .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
             let stage = field(.stage).lowercased()
             if !stage.isEmpty {
-                guard let value = Stage.allCases.first(where: {
-                    [$0.rawValue, $0.name(true, kind), $0.name(false, kind).lowercased()].contains(stage)
-                }) else { throw Invalid(n, "Unknown stage for this kind / 状态与类型不符") }
+                guard
+                    let value = Stage.allCases.first(where: {
+                        [$0.rawValue, $0.name(true, kind), $0.name(false, kind).lowercased()].contains(stage)
+                    })
+                else { throw Invalid(n, "Unknown stage for this kind / 状态与类型不符") }
                 item.stage = value
             }
             if kind == .idea {
@@ -178,7 +185,8 @@ enum CSV {
                 item.confidence = try number(.confidence) ?? item.confidence
                 item.effort = try number(.effort) ?? item.effort
                 guard item.reach >= 0, item.impact >= 0, (0...100).contains(item.confidence),
-                      item.effort > 0, item.rice.isFinite else {
+                    item.effort > 0, item.rice.isFinite
+                else {
                     throw Invalid(n, "Check RICE inputs / 请检查 RICE 评分参数")
                 }
             }
@@ -241,14 +249,20 @@ enum CSV {
         let formatter = calendarDayFormatter()
         var csv = "\u{feff}" + Column.allCases.filter { $0 != .metric }.map(\.rawValue).joined(separator: ",") + "\r\n"
         for item in product.items {
-            var fields = [item.kind.rawValue, item.title, item.body, item.source, item.tags.joined(separator: ";"),
-                          item.stage.rawValue, item.owner, item.due.map(formatter.string(from:)) ?? ""]
-            fields += item.kind == .idea ? [String(item.reach), String(item.impact), String(item.confidence), String(item.effort)]
-                                         : ["", "", "", ""]
+            var fields = [
+                item.kind.rawValue, item.title, item.body, item.source, item.tags.joined(separator: ";"),
+                item.stage.rawValue, item.owner, item.due.map(formatter.string(from:)) ?? "",
+            ]
+            fields +=
+                item.kind == .idea
+                ? [String(item.reach), String(item.impact), String(item.confidence), String(item.effort)]
+                : ["", "", "", ""]
             let readings: [Reading?] = item.readings.isEmpty ? [nil] : item.readings.map { $0 }
             for reading in readings {
-                let values = [reading.map { formatter.string(from: $0.date) } ?? "", reading.map { String($0.value) } ?? "",
-                              item.unit, item.kind == .metric ? String(item.target) : ""]
+                let values = [
+                    reading.map { formatter.string(from: $0.date) } ?? "", reading.map { String($0.value) } ?? "",
+                    item.unit, item.kind == .metric ? String(item.target) : "",
+                ]
                 csv += (fields + values).map(quote).joined(separator: ",") + "\r\n"
             }
         }

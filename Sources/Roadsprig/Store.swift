@@ -2,7 +2,12 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 enum Panel: Identifiable {
-    case edit(Item), preferences, palette, product(Bool), assistant, trace(UUID)
+    case edit(Item)
+    case preferences, palette
+    case product(Bool)
+    case assistant
+    case trace(UUID)
+    case breakdown(Item)
     var id: String {
         switch self {
         case .edit(let item): return item.id.uuidString
@@ -11,6 +16,7 @@ enum Panel: Identifiable {
         case .product: return "product"
         case .assistant: return "assistant"
         case .trace: return "trace"
+        case .breakdown: return "breakdown"
         }
     }
 }
@@ -30,8 +36,11 @@ final class Store: ObservableObject {
     private let defaults: UserDefaults
     private var vault: Vault?
     private var index: [UUID: (raw: String, key: SearchIndex)] = [:]
-    private let kinds = Dictionary(uniqueKeysWithValues: Kind.allCases.map { ($0, SearchIndex($0.name(true)+" "+$0.name(false))) })
-    var zh: Bool { language == "zh" || (language == "auto" && Locale.preferredLanguages.first?.hasPrefix("zh") == true) }
+    private let kinds = Dictionary(
+        uniqueKeysWithValues: Kind.allCases.map { ($0, SearchIndex($0.name(true) + " " + $0.name(false))) })
+    var zh: Bool {
+        language == "zh" || (language == "auto" && Locale.preferredLanguages.first?.hasPrefix("zh") == true)
+    }
     var locale: Locale {
         var components = Locale.Components(locale: .current)
         components.languageComponents = Locale.Language.Components(identifier: zh ? "zh-Hans" : "en")
@@ -59,11 +68,13 @@ final class Store: ObservableObject {
         }
     }
     private func reindex() {
-        index = Dictionary(uniqueKeysWithValues: items.map { item in
-            let text = [item.title, item.source, item.owner, item.tags.joined(separator: " "), item.body].joined(separator: " ")
-            if let cached = index[item.id], cached.raw == text { return (item.id, cached) }
-            return (item.id, (raw:text, key:SearchIndex(text)))
-        })
+        index = Dictionary(
+            uniqueKeysWithValues: items.map { item in
+                let text = [item.title, item.source, item.owner, item.tags.joined(separator: " "), item.body].joined(
+                    separator: " ")
+                if let cached = index[item.id], cached.raw == text { return (item.id, cached) }
+                return (item.id, (raw: text, key: SearchIndex(text)))
+            })
     }
     func matches(_ item: Item, _ q: String) -> Bool {
         guard let entry = index[item.id] else { return false }
@@ -81,10 +92,19 @@ final class Store: ObservableObject {
         if let parent {
             draft.title = parent.title
             draft.links = [parent.id]
+            if kind == .task && parent.kind == .spec {
+                let releases = items.filter {
+                    $0.kind == .milestone && $0.stage != .done && parent.links.contains($0.id)
+                }
+                if releases.count == 1 { draft.links.append(releases[0].id) }
+            }
             draft.tags = parent.tags
             draft.body = Templates.body(for: kind, zh: zh)
-            if !parent.body.trimmed.isEmpty && [.feedback, .research, .idea, .meeting, .decision].contains(parent.kind) {
-                draft.body += "\n\n## " + (zh ? "来源摘录" : "Source excerpt") + "\n> " + String(parent.body.prefix(800)).replacingOccurrences(of: "\n", with: "\n> ")
+            if !parent.body.trimmed.isEmpty && [.feedback, .research, .idea, .meeting, .decision].contains(parent.kind)
+            {
+                draft.body +=
+                    "\n\n## " + (zh ? "来源摘录" : "Source excerpt") + "\n> "
+                    + String(parent.body.prefix(800)).replacingOccurrences(of: "\n", with: "\n> ")
             }
         }
         panel = .edit(draft)
@@ -104,9 +124,22 @@ final class Store: ObservableObject {
             reindex()
             recovery = false
             return true
-        } catch { self.error = error.localizedDescription; return false }
+        } catch {
+            self.error = error.localizedDescription
+            return false
+        }
     }
     @discardableResult func save(_ item: Item) -> Bool { commit { try $0.upsert(item) } }
+    @discardableResult func saveTasks(_ tasks: [Item]) -> Bool {
+        commit { snapshot in
+            var ids = Set(items.map(\.id))
+            guard !tasks.isEmpty else { throw LibraryError.invalid }
+            for task in tasks {
+                guard task.kind == .task, ids.insert(task.id).inserted else { throw LibraryError.invalid }
+                try snapshot.upsert(task)
+            }
+        }
+    }
     @discardableResult func delete(_ item: Item) -> Bool { commit { $0.delete(item.id) } }
     @discardableResult func add(_ product: Product) -> Bool {
         let ok = commit { $0.add(product) }
@@ -150,12 +183,17 @@ final class Store: ObservableObject {
         do {
             if csv, let current {
                 try CSV.export(current).write(to: url, atomically: true, encoding: .utf8)
-            } else { try library.data(pretty: true).write(to: url, options: .atomic) }
+            } else {
+                try library.data(pretty: true).write(to: url, options: .atomic)
+            }
             NSWorkspace.shared.activateFileViewerSelecting([url])
         } catch { self.error = error.localizedDescription }
     }
     func load(csv: Bool) {
-        guard !recovery else { error = LibraryError.invalid.localizedDescription; return }
+        guard !recovery else {
+            error = LibraryError.invalid.localizedDescription
+            return
+        }
         let dialog = NSOpenPanel()
         dialog.allowedContentTypes = csv ? [.commaSeparatedText, .plainText] : [.json]
         dialog.allowsMultipleSelection = false

@@ -10,9 +10,9 @@ struct CSVChecks {
 
     static func main() throws {
         let original = Product(name: "Project")
-        let csv = "\u{feff}title,body,source,tags,owner,due,extra\r\n" +
-            "\"Quotes, commas\",\"One \"\"quote\"\"\r\n二\",Inbox,\"UX,Setup\",Mae,2024-02-29,✓\r\n" +
-            "Second,,,,,,"
+        let csv =
+            "\u{feff}title,body,source,tags,owner,due,extra\r\n"
+            + "\"Quotes, commas\",\"One \"\"quote\"\"\r\n二\",Inbox,\"UX,Setup\",Mae,2024-02-29,✓\r\n" + "Second,,,,,,"
         let product = try CSV.ingest(csv, into: original)
         let first = product.items[0]
         check(product.items.count == 2 && first.kind == .feedback, "BOM, default feedback, EOF")
@@ -55,7 +55,7 @@ struct CSVChecks {
             "title\nbad\"quote", "title,body\nmissing", "title,body\n,empty", "title,stage\nx,wrong",
             "kind,title\ninvalid,abc", "title,due\nx,2023-02-29", "title,due\nx,2025-2-1",
             "title,kind,effort\nx,idea,0", "metric,date,value\nx,2025-01-01,NaN", "metric,value\nx,1",
-            "metric,unit\n增长,kg", "metric,target\nx,10\nx,5", "metric,date\nx,2025-01-01"
+            "metric,unit\n增长,kg", "metric,target\nx,10\nx,5", "metric,date\nx,2025-01-01",
         ] {
             do {
                 _ = try CSV.ingest(invalid, into: metrics)

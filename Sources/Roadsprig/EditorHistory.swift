@@ -85,9 +85,12 @@ struct EditorFlow: View {
                     .overlay(RoundedRectangle(cornerRadius: 11).stroke(Color.sprig.opacity(0.22)))
                 }
                 if !text.isEmpty {
-                    Text(zh ? "每行代表一个步骤。以 # 或 > 开头的行会被忽略。" :
-                            "Each line is a step. Lines starting with # or > are skipped.")
-                        .font(.caption).foregroundStyle(.secondary).padding(.top, 12)
+                    Text(
+                        zh
+                            ? "每行代表一个步骤。以 # 或 > 开头的行会被忽略。"
+                            : "Each line is a step. Lines starting with # or > are skipped."
+                    )
+                    .font(.caption).foregroundStyle(.secondary).padding(.top, 12)
                 }
             }.padding(20)
         }

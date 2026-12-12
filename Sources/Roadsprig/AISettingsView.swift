@@ -17,9 +17,12 @@ struct AISettingsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label(zh ? "AI 模型" : "AI model", systemImage: "sparkles").font(.headline)
-            Text(zh ? "使用你自己的 API 密钥或本机模型。只有点击测试或发送时，才会请求该服务。"
-                    : "Use your own key or a local model. Roadsprig contacts the service only when you test or send.")
-                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Text(
+                zh
+                    ? "使用你自己的 API 密钥或本机模型。只有点击测试或发送时，才会请求该服务。"
+                    : "Use your own key or a local model. Roadsprig contacts the service only when you test or send."
+            )
+            .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
 
             fields.disabled(work != nil)
             HStack {
@@ -37,8 +40,12 @@ struct AISettingsView: View {
                         .buttonStyle(.borderedProminent)
                 }
             }
-            Text(zh ? "测试只会发送“Reply with OK.”，服务商可能计费。" : "A test sends only “Reply with OK.” Provider charges may apply.")
-                .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Text(
+                zh
+                    ? "测试只会发送“Reply with OK.”，服务商可能计费。"
+                    : "A test sends only “Reply with OK.” Provider charges may apply."
+            )
+            .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             if !feedback.isEmpty {
                 Label(feedback, systemImage: failed ? "exclamationmark.circle" : "checkmark.circle")
                     .font(.callout).foregroundStyle(failed ? Color.red : Color.primary)
@@ -52,7 +59,9 @@ struct AISettingsView: View {
         .alert(zh ? "从钥匙串移除此地址的密钥？" : "Remove this endpoint’s key from Keychain?", isPresented: $confirmRemoval) {
             Button(zh ? "取消" : "Cancel", role: .cancel) {}
             Button(zh ? "移除" : "Remove", role: .destructive) { run(.remove) }
-        } message: { Text(configuration.endpoint) }
+        } message: {
+            Text(configuration.endpoint)
+        }
     }
 
     private var fields: some View {
@@ -83,11 +92,16 @@ struct AISettingsView: View {
                 }
             }
             Text(zh ? "API 密钥" : "API key").fontWeight(.medium)
-            SecureField(zh ? "留空沿用此地址的密钥，本机可不填" : "Leave blank to reuse this endpoint’s key. Optional locally.", text: $newKey)
-                .accessibilityLabel(zh ? "API 密钥" : "API key")
-            Text(zh ? "密钥按接口地址单独保存在 macOS 钥匙串中。更改地址会清空未保存的密钥。"
-                    : "Keys are stored per endpoint in macOS Keychain. Changing the URL clears an unsaved key.")
-                .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            SecureField(
+                zh ? "留空沿用此地址的密钥，本机可不填" : "Leave blank to reuse this endpoint’s key. Optional locally.", text: $newKey
+            )
+            .accessibilityLabel(zh ? "API 密钥" : "API key")
+            Text(
+                zh
+                    ? "密钥按接口地址单独保存在 macOS 钥匙串中。更改地址会清空未保存的密钥。"
+                    : "Keys are stored per endpoint in macOS Keychain. Changing the URL clears an unsaved key."
+            )
+            .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }.textFieldStyle(.roundedBorder)
     }
 
@@ -108,8 +122,9 @@ struct AISettingsView: View {
                 let url = try config.address()
                 switch action {
                 case .test:
-                    _ = try await AIClient.send(AIMessage.probe, using: config,
-                                                keyOverride: proposed.isEmpty ? nil : proposed)
+                    _ = try await AIClient.send(
+                        AIMessage.probe, using: config,
+                        keyOverride: proposed.isEmpty ? nil : proposed)
                     try Task.checkCancellation()
                     feedback = zh ? "已连接。点击保存以应用当前设置。" : "Connected. Save the model to use these settings."
                 case .save:

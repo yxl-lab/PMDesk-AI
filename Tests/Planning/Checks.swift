@@ -40,19 +40,23 @@ struct PlanningChecks {
             let board = PlanningView(store: store, kind: .task, items: tasks)
             let token = board.dragToken(task)
             guard !board.dropTasks(["unrelated text"], into: .done),
-                  !board.dropTasks([token, token], into: .done),
-                  board.dropTasks([token], into: .review) else { throw Failure("Task drop validation failed") }
+                !board.dropTasks([token, token], into: .done),
+                board.dropTasks([token], into: .review)
+            else { throw Failure("Task drop validation failed") }
             let reopened = Store(url: url, defaults: defaults)
             guard reopened.items.count == sample.count + 1,
-                  reopened.items.first(where: { $0.id == task.id })?.stage == .review,
-                  reopened.items.last?.title == "Planning test",
-                  reopened.items.last?.stage == .active,
-                  reopened.items.last?.kind == .task
+                reopened.items.first(where: { $0.id == task.id })?.stage == .review,
+                reopened.items.last?.title == "Planning test",
+                reopened.items.last?.stage == .active,
+                reopened.items.last?.kind == .task
             else { throw Failure("Board draft did not survive reopening the store") }
             guard store.add(Product(name: "Restored copy", items: sample)),
-                  !board.dropTasks([token], into: .active),
-                  store.items == sample else { throw Failure("Task drag escaped the original product") }
-            print("PASS \(language) • 12 native renders, RICE sort, item navigation, task creation, drops and persistence")
+                !board.dropTasks([token], into: .active),
+                store.items == sample
+            else { throw Failure("Task drag escaped the original product") }
+            print(
+                "PASS \(language) • 12 native renders, RICE sort, item navigation, task creation, drops and persistence"
+            )
         }
     }
 
@@ -76,7 +80,8 @@ struct PlanningChecks {
         }
         host.cacheDisplay(in: host.bounds, to: bitmap)
         guard let corner = bitmap.colorAt(x: 2, y: 2)?.usingColorSpace(.sRGB),
-              (corner.brightnessComponent < 0.5) == dark else {
+            (corner.brightnessComponent < 0.5) == dark
+        else {
             throw Failure("\(name) rendered the wrong appearance")
         }
         // Only the compact layout is pinned to click coordinates. Wider views
@@ -86,12 +91,13 @@ struct PlanningChecks {
         func click(_ x: CGFloat, _ y: CGFloat) throws -> Item? {
             let point = NSPoint(x: x, y: frame.height - y)
             for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
-                guard let event = NSEvent.mouseEvent(
-                    with: type, location: point, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
-                    windowNumber: window.windowNumber, context: nil, eventNumber: 1, clickCount: 1, pressure: 1
-                ) else { throw Failure("\(name) could not create mouse event") }
-                if type == .leftMouseDown { host.mouseDown(with: event) }
-                else { host.mouseUp(with: event) }
+                guard
+                    let event = NSEvent.mouseEvent(
+                        with: type, location: point, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                        windowNumber: window.windowNumber, context: nil, eventNumber: 1, clickCount: 1, pressure: 1
+                    )
+                else { throw Failure("\(name) could not create mouse event") }
+                if type == .leftMouseDown { host.mouseDown(with: event) } else { host.mouseUp(with: event) }
             }
             RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.1))
             defer { store.panel = nil }
@@ -102,7 +108,9 @@ struct PlanningChecks {
         func expect(_ x: CGFloat, _ y: CGFloat, _ expected: Item?) throws {
             let actual = try click(x, y)
             guard let expected, expected.id == actual?.id else {
-                throw Failure("\(name) at (\(x), \(y)) expected \(expected?.title ?? "missing fixture"), got \(actual?.title ?? "no editor")")
+                throw Failure(
+                    "\(name) at (\(x), \(y)) expected \(expected?.title ?? "missing fixture"), got \(actual?.title ?? "no editor")"
+                )
             }
         }
 
@@ -123,7 +131,7 @@ struct PlanningChecks {
             try expect(84, 176, first)
             if !store.zh { try expect(85, 207, first) }
             guard var draft = try click(327, 75), draft.stage == .active, draft.kind == .task,
-                  draft.title.isEmpty, !rows.contains(where: { $0.id == draft.id })
+                draft.title.isEmpty, !rows.contains(where: { $0.id == draft.id })
             else { throw Failure("\(name) did not create a draft in the active lane") }
             draft.title = "Planning test"
             guard store.save(draft) else { throw Failure("Saving the new draft failed") }

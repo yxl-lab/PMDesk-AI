@@ -7,8 +7,10 @@ struct CoreChecks {
     private static var count = 0
     static let time = Date(timeIntervalSince1970: 1_800_000_000)
 
-    static func check(_ result: Bool, _ description: String,
-                      file: StaticString = #fileID, line: UInt = #line) {
+    static func check(
+        _ result: Bool, _ description: String,
+        file: StaticString = #fileID, line: UInt = #line
+    ) {
         guard result else { fatalError("FAILED: " + description, file: file, line: line) }
         count += 1
     }
@@ -43,8 +45,9 @@ struct CoreChecks {
     static func examples() throws {
         let en = Sample.product(zh: false, now: time)
         let zh = Sample.product(zh: true, now: time)
-        check(!en.vision.isEmpty && !zh.vision.isEmpty && en.vision != zh.vision && en.name != zh.name,
-              "independent sample products")
+        check(
+            !en.vision.isEmpty && !zh.vision.isEmpty && en.vision != zh.vision && en.name != zh.name,
+            "independent sample products")
         for product in [en, zh] {
             let library = Library(products: [product], selection: product.id)
             check(try Library.read(library.data(pretty: true)) == library, "sample JSON, dates, links")
@@ -52,7 +55,8 @@ struct CoreChecks {
             check(Set(product.items.filter { $0.kind == .task }.map(\.stage)) == Set(Stage.allCases), "board columns")
             check(product.items.contains { ($0.due ?? .distantFuture) < time && $0.stage != .done }, "overdue work")
             check(product.items.contains { $0.pinned }, "pinned work")
-            check(product.items.contains { $0.kind == .metric && $0.readings.count > 2 && $0.target > 0 }, "time series")
+            check(
+                product.items.contains { $0.kind == .metric && $0.readings.count > 2 && $0.target > 0 }, "time series")
             var candidates = product.items.filter { $0.kind == .feedback }
             for kind in [Kind.idea, .spec, .milestone, .metric] {
                 let links = Set(candidates.flatMap(\.links))
@@ -67,8 +71,9 @@ struct CoreChecks {
             }
             for zh in [false, true] {
                 let templates = Templates.entries(for: kind, zh: zh)
-                check(!templates.isEmpty && templates.allSatisfy { !$0.name.trimmed.isEmpty && !$0.body.trimmed.isEmpty },
-                      "usable templates for " + kind.rawValue)
+                check(
+                    !templates.isEmpty && templates.allSatisfy { !$0.name.trimmed.isEmpty && !$0.body.trimmed.isEmpty },
+                    "usable templates for " + kind.rawValue)
                 check(templates.first?.body == Templates.body(for: kind, zh: zh), "consistent default")
                 check(Set(templates.map(\.name)).count == templates.count, "distinct template names")
             }
@@ -92,8 +97,9 @@ struct CoreChecks {
         try lib.upsert(source, now: time)
         source = lib.current!.items[0]
         check(source.title == "Source", "trim titles")
-        var backlog = Item(kind: .idea, title: "Idea", body: "Draft one", links: [source.id],
-                           reach: 12, impact: 3, confidence: 50, effort: 2)
+        var backlog = Item(
+            kind: .idea, title: "Idea", body: "Draft one", links: [source.id],
+            reach: 12, impact: 3, confidence: 50, effort: 2)
         check(backlog.rice == 9, "RICE confidence as a percentage")
         try lib.upsert(backlog, now: time)
         check(lib.current!.items[0].links == [backlog.id], "automatic backlink")
@@ -106,7 +112,9 @@ struct CoreChecks {
         try lib.upsert(backlog, now: time.addingTimeInterval(2))
         let snapshots = lib.current!.items[1].revisions
         check(snapshots.map(\.title) == ["New title", "Idea"], "newest snapshot first")
-        check(snapshots[0].body == "Draft one" && snapshots[0].date == time.addingTimeInterval(1), "prior content and date")
+        check(
+            snapshots[0].body == "Draft one" && snapshots[0].date == time.addingTimeInterval(1),
+            "prior content and date")
         backlog.title = snapshots[1].title
         backlog.body = snapshots[1].body
         backlog.links = []
@@ -115,9 +123,11 @@ struct CoreChecks {
         check(lib.current!.items[0].links.isEmpty, "unlink removes backlink")
         backlog.links = [source.id]
         try lib.upsert(backlog, now: time)
-        try lib.upsert(Item(kind: .metric, title: "Metric", links: [source.id, backlog.id],
-                            readings: [Reading(date: time, value: 2), Reading(date: time.addingTimeInterval(-1), value: 1)]),
-                       now: time)
+        try lib.upsert(
+            Item(
+                kind: .metric, title: "Metric", links: [source.id, backlog.id],
+                readings: [Reading(date: time, value: 2), Reading(date: time.addingTimeInterval(-1), value: 1)]),
+            now: time)
         check(lib.current!.items[2].readings.map(\.value) == [1, 2], "chronological readings")
         check(try Library.read(lib.data()) == lib, "graph and revision backup round trip")
         let before = lib
@@ -128,8 +138,9 @@ struct CoreChecks {
         check(before == lib, "bad edges are atomic")
         lib.delete(source.id)
         try lib.validate()
-        check(lib.current!.items.count == 2 && lib.current!.items.allSatisfy { !$0.links.contains(source.id) },
-              "delete removes all inbound edges")
+        check(
+            lib.current!.items.count == 2 && lib.current!.items.allSatisfy { !$0.links.contains(source.id) },
+            "delete removes all inbound edges")
         check(lib.current!.items[1].links == [backlog.id], "delete preserves other edges")
     }
 
@@ -148,13 +159,16 @@ struct CoreChecks {
             ("empty title", { $0.products[0].items[0].title = "\n" }),
             ("dangling edge", { $0.products[0].items[0].links = [UUID()] }),
             ("asymmetric edge", { $0.products[0].items.append(Item(kind: .task, title: "T", links: [item.id])) }),
-            ("duplicate revision", {
-                let snapshot = Revision(date: time, title: "Snapshot", body: "Body")
-                $0.products[0].items[0].revisions = [snapshot, snapshot]
-            }),
+            (
+                "duplicate revision",
+                {
+                    let snapshot = Revision(date: time, title: "Snapshot", body: "Body")
+                    $0.products[0].items[0].revisions = [snapshot, snapshot]
+                }
+            ),
             ("invalid confidence", { $0.products[0].items[0].confidence = 101 }),
             ("zero effort", { $0.products[0].items[0].effort = 0 }),
-            ("negative reach", { $0.products[0].items[0].reach = -1 })
+            ("negative reach", { $0.products[0].items[0].reach = -1 }),
         ]
         for (label, mutate) in changes {
             var bad = valid

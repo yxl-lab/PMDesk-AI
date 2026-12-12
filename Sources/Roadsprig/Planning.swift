@@ -1,5 +1,5 @@
-import SwiftUI
 import Charts
+import SwiftUI
 
 @MainActor
 struct PlanningView: View {
@@ -62,7 +62,9 @@ struct PlanningView: View {
             if let date = item.due {
                 let style = Date.FormatStyle.dateTime.month(.abbreviated).day().locale(store.locale)
                 let late = overdue(item)
-                let name = date.formatted(full || !Calendar.current.isDate(date, equalTo: Date(), toGranularity: .year) ? style.year() : style)
+                let name = date.formatted(
+                    full || !Calendar.current.isDate(date, equalTo: Date(), toGranularity: .year) ? style.year() : style
+                )
                 Label(name, systemImage: late ? "exclamationmark.triangle" : "calendar")
                     .font(.system(size: 11, weight: late ? .medium : .regular))
                     .foregroundStyle(late ? Color.amber : Color.dim)
@@ -119,7 +121,9 @@ struct PlanningView: View {
         Divider()
         Section(zh ? "更改状态" : "Move to") {
             ForEach(Stage.allCases) { stage in
-                Button { move(item.id, to: stage) } label: {
+                Button {
+                    move(item.id, to: stage)
+                } label: {
                     Label(stage.name(zh, item.kind), systemImage: stage == item.stage ? "checkmark" : stageIcon(stage))
                 }
                 .disabled(stage == item.stage)
@@ -128,7 +132,9 @@ struct PlanningView: View {
     }
 
     private func actions(_ item: Item) -> some View {
-        Menu { itemActions(item) } label: {
+        Menu {
+            itemActions(item)
+        } label: {
             Image(systemName: "ellipsis").frame(width: 19, height: 20)
                 .foregroundStyle(.secondary)
         }
@@ -154,8 +160,8 @@ struct PlanningView: View {
         }
 
         func name(_ zh: Bool) -> String {
-            let names = zh ? ["覆盖人数", "影响程度", "置信度", "投入人月", "RICE"] :
-                ["Reach", "Impact", "Confidence", "Effort", "RICE"]
+            let names =
+                zh ? ["覆盖人数", "影响程度", "置信度", "投入人月", "RICE"] : ["Reach", "Impact", "Confidence", "Effort", "RICE"]
             return names[rawValue]
         }
 
@@ -167,7 +173,8 @@ struct PlanningView: View {
 
     private var ranked: [Item] {
         items.filter { filter == nil || filter == $0.stage }.sorted { a, b in
-            let x = ranking.value(a), y = ranking.value(b)
+            let x = ranking.value(a)
+            let y = ranking.value(b)
             if x == y { return a.title.localizedStandardCompare(b.title) == .orderedAscending }
             return ascending ? x < y : x > y
         }
@@ -183,7 +190,9 @@ struct PlanningView: View {
             }
             .labelsHidden().pickerStyle(.segmented).fixedSize()
             Spacer()
-            Button { showFormula.toggle() } label: {
+            Button {
+                showFormula.toggle()
+            } label: {
                 Label(zh ? "评分规则" : "How RICE works", systemImage: "questionmark.circle")
                     .font(.callout).foregroundStyle(.secondary)
             }
@@ -193,11 +202,17 @@ struct PlanningView: View {
                     Text(zh ? "如何评估需求优先级" : "Compare backlog items").font(.headline)
                     Text(zh ? "覆盖人数 × 影响程度 × 置信度 ÷ 投入人月" : "Reach × Impact × Confidence ÷ Effort")
                         .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.sprig)
-                    Text(zh ? "以一个季度为周期，估算能触达多少人、对单个用户的帮助有多大，再按证据的可信程度折算。投入按整支团队的总人月计算。" :
-                            "Estimate how many people you’ll reach in a quarter and how much each person benefits. Weight that by your confidence in the evidence, then divide by total team effort in person-months.")
-                    Text(zh ? "例如，覆盖 500 人、影响为 2、置信度为 80%、投入 4 人月，得分 200。" :
-                            "For example, 500 people × 2 × 80% ÷ 4 person-months gives a score of 200.")
-                        .foregroundStyle(.secondary)
+                    Text(
+                        zh
+                            ? "以一个季度为周期，估算能触达多少人、对单个用户的帮助有多大，再按证据的可信程度折算。投入按整支团队的总人月计算。"
+                            : "Estimate how many people you’ll reach in a quarter and how much each person benefits. Weight that by your confidence in the evidence, then divide by total team effort in person-months."
+                    )
+                    Text(
+                        zh
+                            ? "例如，覆盖 500 人、影响为 2、置信度为 80%、投入 4 人月，得分 200。"
+                            : "For example, 500 people × 2 × 80% ÷ 4 person-months gives a score of 200."
+                    )
+                    .foregroundStyle(.secondary)
                 }
                 .lineSpacing(2).frame(width: 323).fixedSize(horizontal: false, vertical: true).padding(20)
             }
@@ -224,12 +239,17 @@ struct PlanningView: View {
                     }
                     ForEach(Rank.allCases, id: \.rawValue) { key in
                         Button {
-                            if ranking == key { ascending.toggle() }
-                            else { ranking = key; ascending = key == .effort }
+                            if ranking == key {
+                                ascending.toggle()
+                            } else {
+                                ranking = key
+                                ascending = key == .effort
+                            }
                         } label: {
                             HStack(spacing: 3) {
                                 if ranking == key {
-                                    Image(systemName: ascending ? "arrow.up" : "arrow.down").font(.system(size: 10, weight: .bold))
+                                    Image(systemName: ascending ? "arrow.up" : "arrow.down").font(
+                                        .system(size: 10, weight: .bold))
                                 }
                                 Text(key.name(zh))
                             }
@@ -252,7 +272,9 @@ struct PlanningView: View {
     private func backlogRow(_ item: Item, _ rank: Int, _ width: CGFloat, _ records: [UUID: Item]) -> some View {
         let evidence = item.links.filter { records[$0]?.kind == .feedback || records[$0]?.kind == .research }.count
         return HStack(spacing: 0) {
-            Button { store.open(id: item.id) } label: {
+            Button {
+                store.open(id: item.id)
+            } label: {
                 HStack(spacing: 0) {
                     Text("\(rank)").font(.callout).foregroundStyle(.secondary).frame(width: 28, alignment: .leading)
                     VStack(alignment: .leading, spacing: 6) {
@@ -291,8 +313,7 @@ struct PlanningView: View {
     }
 
     private func updateHover(_ id: UUID, _ hovering: Bool) {
-        if hovering { hoverID = id }
-        else if hoverID == id { hoverID = nil }
+        if hovering { hoverID = id } else if hoverID == id { hoverID = nil }
     }
 
     // MARK: Release horizons
@@ -301,11 +322,18 @@ struct PlanningView: View {
         case now, next, later, released
 
         init(_ item: Item, today: Date) {
-            if item.stage == .done { self = .released; return }
+            if item.stage == .done {
+                self = .released
+                return
+            }
             let days = item.due.flatMap { Calendar.current.dateComponents([.day], from: today, to: $0).day } ?? .max
-            if item.stage != .todo || days <= 30 { self = .now }
-            else if days <= 90 { self = .next }
-            else { self = .later }
+            if item.stage != .todo || days <= 30 {
+                self = .now
+            } else if days <= 90 {
+                self = .next
+            } else {
+                self = .later
+            }
         }
 
         func name(_ zh: Bool) -> String {
@@ -313,8 +341,10 @@ struct PlanningView: View {
         }
 
         func detail(_ zh: Bool) -> String {
-            (zh ? ["进行中或 30 天内到期", "第 31 至 90 天", "90 天后或待定", ""] :
-                ["Underway or due in the next 30 days", "31–90 days out", "Beyond 90 days or unscheduled", ""])[rawValue]
+            (zh
+                ? ["进行中或 30 天内到期", "第 31 至 90 天", "90 天后或待定", ""]
+                : ["Underway or due in the next 30 days", "31–90 days out", "Beyond 90 days or unscheduled", ""])[
+                    rawValue]
         }
     }
 
@@ -326,16 +356,19 @@ struct PlanningView: View {
             ForEach(Horizon.allCases, id: \.rawValue) { horizon in
                 if let releases = groups[horizon] {
                     HStack(spacing: 10) {
-                        Circle().fill(horizon == .now ? Color.sprig : Color.secondary.opacity(0.55)).frame(width: 8, height: 8)
+                        Circle().fill(horizon == .now ? Color.sprig : Color.secondary.opacity(0.55)).frame(
+                            width: 8, height: 8)
                         Text(horizon.name(zh)).font(.system(size: 15, weight: .semibold))
                         Text(horizon.detail(zh)).font(.callout).foregroundStyle(.secondary)
                         Rectangle().fill(Color.hairline).frame(height: 1)
                     }
                     .padding(.top, 6)
-                    ForEach(releases.sorted {
-                        if horizon == .released { return ($0.due ?? $0.updated) > ($1.due ?? $1.updated) }
-                        return ($0.due ?? .distantFuture) < ($1.due ?? .distantFuture)
-                    }) { item in
+                    ForEach(
+                        releases.sorted {
+                            if horizon == .released { return ($0.due ?? $0.updated) > ($1.due ?? $1.updated) }
+                            return ($0.due ?? .distantFuture) < ($1.due ?? .distantFuture)
+                        }
+                    ) { item in
                         release(item, related: item.links.compactMap { records[$0] })
                     }
                 }
@@ -350,7 +383,9 @@ struct PlanningView: View {
             Rectangle().fill(Color.hairline).frame(width: 1).padding(.leading, 3.5)
             VStack(alignment: .leading, spacing: 13) {
                 HStack {
-                    Button { store.open(id: item.id) } label: {
+                    Button {
+                        store.open(id: item.id)
+                    } label: {
                         Text(item.title).font(.system(size: 16, weight: .semibold)).lineLimit(2)
                             .multilineTextAlignment(.leading)
                     }.buttonStyle(.plain)
@@ -361,15 +396,17 @@ struct PlanningView: View {
                             .background(Color.sprig.opacity(0.1), in: RoundedRectangle(cornerRadius: 5))
                     }
                     Spacer()
-                    Button { store.panel = .trace(item.id) } label: {
-                        Label(zh ? "发布简报" : "Brief",systemImage:"point.3.connected.trianglepath.dotted")
+                    Button {
+                        store.panel = .trace(item.id)
+                    } label: {
+                        Label(zh ? "发布简报" : "Brief", systemImage: "point.3.connected.trianglepath.dotted")
                             .foregroundStyle(Color.leaf)
                     }.buttonStyle(.plain)
                     stageLabel(item.stage)
                     actions(item)
                 }
-                if !item.body.isEmpty {
-                    Text(item.body).font(.callout).foregroundStyle(.secondary).lineLimit(2)
+                if !item.summary.isEmpty {
+                    Text(item.summary).font(.callout).foregroundStyle(.secondary).lineLimit(2)
                 }
                 HStack(spacing: 14) {
                     dueLabel(item, full: true)
@@ -378,7 +415,9 @@ struct PlanningView: View {
                     }
                     Spacer()
                     if tasks.isEmpty {
-                        Button { store.create(.task, from: item) } label: {
+                        Button {
+                            store.create(.task, from: item)
+                        } label: {
                             Label(zh ? "添加关联任务" : "Add linked task", systemImage: "plus")
                         }.buttonStyle(.link).font(.callout)
                     } else {
@@ -394,7 +433,9 @@ struct PlanningView: View {
                     DisclosureGroup {
                         VStack(spacing: 9) {
                             ForEach(related) { linked in
-                                Button { store.open(id: linked.id) } label: {
+                                Button {
+                                    store.open(id: linked.id)
+                                } label: {
                                     HStack(spacing: 10) {
                                         Image(systemName: linked.kind.icon).foregroundStyle(.secondary).frame(width: 16)
                                         Text(linked.title).lineLimit(1)
@@ -429,7 +470,7 @@ struct PlanningView: View {
 
     func dropTasks(_ tokens: [String], into stage: Stage) -> Bool {
         guard kind == .task, tokens.count == 1, let token = tokens.first,
-              let task = items.first(where: { $0.kind == .task && dragToken($0) == token })
+            let task = items.first(where: { $0.kind == .task && dragToken($0) == token })
         else { return false }
         return move(task.id, to: stage)
     }
@@ -473,7 +514,9 @@ struct PlanningView: View {
                 stageLabel(stage)
                 Text("\(tasks.count)").foregroundStyle(.secondary).font(.callout).monospacedDigit()
                 Spacer(minLength: 0)
-                Button { store.create(.task, stage: stage, tags: sprint.map { [$0] } ?? []) } label: {
+                Button {
+                    store.create(.task, stage: stage, tags: sprint.map { [$0] } ?? [])
+                } label: {
                     Image(systemName: "plus").font(.system(size: 12, weight: .medium))
                         .foregroundStyle(.secondary).frame(width: 21, height: 23).contentShape(Rectangle())
                 }
@@ -490,7 +533,8 @@ struct PlanningView: View {
                 Text(zh ? "将任务拖到这里" : "Drop a task here")
                     .font(.callout).foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, minHeight: 75)
-                    .overlay(RoundedRectangle(cornerRadius: 9).stroke(Color.hairline, style: StrokeStyle(dash: [4, 3])))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 9).stroke(Color.hairline, style: StrokeStyle(dash: [4, 3])))
             }
         }
         .padding(9)
@@ -501,19 +545,22 @@ struct PlanningView: View {
         .dropDestination(for: String.self) { values, _ in
             dropTasks(values, into: stage)
         } isTargeted: { active in
-            if active { dropLane = stage }
-            else if dropLane == stage { dropLane = nil }
+            if active { dropLane = stage } else if dropLane == stage { dropLane = nil }
         }
     }
 
     private func taskCard(_ item: Item) -> some View {
-        Button { store.open(id: item.id) } label: {
+        Button {
+            store.open(id: item.id)
+        } label: {
             taskContent(item).padding(11).frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .background(Color.paper, in: RoundedRectangle(cornerRadius: 9))
-        .overlay(RoundedRectangle(cornerRadius: 9).stroke(hoverID == item.id ? Color.leaf.opacity(0.5) : Color.hairline))
+        .overlay(
+            RoundedRectangle(cornerRadius: 9).stroke(hoverID == item.id ? Color.leaf.opacity(0.5) : Color.hairline)
+        )
         .overlay(alignment: .topTrailing) { actions(item).padding(10) }
         .shadow(color: .black.opacity(0.03), radius: 2, y: 1)
         .onHover { hovering in updateHover(item.id, hovering) }
@@ -568,8 +615,8 @@ private struct OutcomeCard: View {
         let prefix = (delta && value > 0) ? "+" : ""
         let isRate = ["%", "％"].contains(item.unit)
         let number = value.measurement(store.locale)
-        let suffix = isRate && delta ? (zh ? " 个百分点" : " pp") :
-            (item.unit.isEmpty || isRate ? item.unit : " " + item.unit)
+        let suffix =
+            isRate && delta ? (zh ? " 个百分点" : " pp") : (item.unit.isEmpty || isRate ? item.unit : " " + item.unit)
         return prefix + number + suffix
     }
 
@@ -579,7 +626,9 @@ private struct OutcomeCard: View {
         let selected = selection.map { history[$0] }
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Button { store.open(id: item.id) } label: {
+                Button {
+                    store.open(id: item.id)
+                } label: {
                     Text(item.title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                 }
@@ -597,8 +646,8 @@ private struct OutcomeCard: View {
                 .accessibilityLabel(zh ? "记录数据" : "Log reading")
                 .popover(isPresented: $recording) { entryForm }
             }
-            if !item.body.isEmpty {
-                Text(item.body)
+            if !item.summary.isEmpty {
+                Text(item.summary)
                     .font(.callout).foregroundStyle(Color.dim).lineLimit(2, reservesSpace: true)
                     .frame(maxWidth: .infinity, alignment: .topLeading)
             }
@@ -614,7 +663,9 @@ private struct OutcomeCard: View {
             }
             if history.isEmpty {
                 Button(zh ? "记录第一笔数据" : "Log the first reading") {
-                    date = Date(); value = ""; recording = true
+                    date = Date()
+                    value = ""
+                    recording = true
                 }
                 .buttonStyle(.link)
                 .frame(maxWidth: .infinity, minHeight: 132)
@@ -629,18 +680,25 @@ private struct OutcomeCard: View {
                 Spacer()
                 if let selection, selection > 0 {
                     let difference = history[selection].value - history[selection - 1].value
-                    Text(zh ? "较上次 \(formatted(difference, delta: true))" :
-                            "\(formatted(difference, delta: true)) vs. previous")
-                        .lineLimit(1).foregroundStyle(.secondary)
+                    Text(
+                        zh
+                            ? "较上次 \(formatted(difference, delta: true))"
+                            : "\(formatted(difference, delta: true)) vs. previous"
+                    )
+                    .lineLimit(1).foregroundStyle(.secondary)
                 }
             }
             .font(.callout)
             Divider()
             HStack(spacing: 8) {
-                Button { store.open(id: item.id) } label: {
+                Button {
+                    store.open(id: item.id)
+                } label: {
                     HStack(spacing: 7) {
-                        Text(zh ? "\(history.count) 条记录" : history.count == 1 ? "1 reading" : "\(history.count) readings")
-                            .fixedSize()
+                        Text(
+                            zh ? "\(history.count) 条记录" : history.count == 1 ? "1 reading" : "\(history.count) readings"
+                        )
+                        .fixedSize()
                         if !item.source.isEmpty {
                             Text("·")
                             Text(item.source).lineLimit(1)
@@ -656,7 +714,9 @@ private struct OutcomeCard: View {
                     if !item.links.isEmpty {
                         Section(zh ? "关联内容" : "Linked work") {
                             ForEach(store.items.filter { item.links.contains($0.id) }) { related in
-                                Button { store.open(id: related.id) } label: {
+                                Button {
+                                    store.open(id: related.id)
+                                } label: {
                                     Label(related.title, systemImage: related.kind.icon)
                                 }
                             }
@@ -682,7 +742,8 @@ private struct OutcomeCard: View {
         let interval = end.timeIntervalSince(start)
         let labels = interval < 86400 * 3 ? [start, end] : [start, start.addingTimeInterval(interval / 2), end]
         let stamp = Date.FormatStyle.dateTime.month(.abbreviated).day().locale(store.locale)
-        let format = Calendar.current.isDate(start, inSameDayAs: end) && start != end
+        let format =
+            Calendar.current.isDate(start, inSameDayAs: end) && start != end
             ? Date.FormatStyle.dateTime.hour().minute().locale(store.locale)
             : Calendar.current.isDate(start, equalTo: end, toGranularity: .year) ? stamp : stamp.year(.twoDigits)
         let low = min(entries.map(\.value).min() ?? item.target, item.target)
@@ -713,7 +774,8 @@ private struct OutcomeCard: View {
         .chartXAxis {
             AxisMarks(values: start == end ? [start] : labels) { axis in
                 if let date = axis.as(Date.self) {
-                    let anchor: UnitPoint = start == end ? .top : date == start ? .topLeading : date == end ? .topTrailing : .top
+                    let anchor: UnitPoint =
+                        start == end ? .top : date == start ? .topLeading : date == end ? .topTrailing : .top
                     AxisValueLabel(anchor: anchor) {
                         Text(date.formatted(format)).fixedSize()
                     }
@@ -731,10 +793,15 @@ private struct OutcomeCard: View {
                 Color.clear.contentShape(Rectangle())
                     .onContinuousHover { phase in
                         guard case .active(let location) = phase, let plot = proxy.plotFrame,
-                              geometry[plot].contains(location),
-                              let day = proxy.value(atX: location.x - geometry[plot].minX, as: Date.self)
-                        else { hovered = nil; return }
-                        hovered = entries.min { abs($0.date.timeIntervalSince(day)) < abs($1.date.timeIntervalSince(day)) }
+                            geometry[plot].contains(location),
+                            let day = proxy.value(atX: location.x - geometry[plot].minX, as: Date.self)
+                        else {
+                            hovered = nil
+                            return
+                        }
+                        hovered = entries.min {
+                            abs($0.date.timeIntervalSince(day)) < abs($1.date.timeIntervalSince(day))
+                        }
                     }
             }
         }

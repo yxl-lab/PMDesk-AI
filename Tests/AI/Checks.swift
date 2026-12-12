@@ -18,7 +18,7 @@ struct AIChecks {
             "http://example.com/chat/completions", "http://localhost.evil.test/chat/completions",
             "https://user:password@example.org/chat/completions", "https://example.org/chat/completions?key=x",
             "https://example.org/chat/completions#fragment", "ftp://localhost/chat/completions",
-            "https://example.org/v1", ""
+            "https://example.org/v1", "",
         ] {
             check((try? AIConfiguration(endpoint: address, model: "test").address()) == nil, "reject " + address)
         }
@@ -56,7 +56,7 @@ struct AIChecks {
 
         for (model, expected) in [
             ("limited", AIError.http(429)), ("denied", .http(401)), ("redirect", .http(307)),
-            ("empty", .invalidResponse), ("invalid", .invalidResponse)
+            ("empty", .invalidResponse), ("invalid", .invalidResponse),
         ] {
             do {
                 _ = try await AIClient.send(messages, using: settings(model), keyOverride: "")

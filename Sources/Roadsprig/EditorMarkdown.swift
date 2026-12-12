@@ -102,9 +102,11 @@ struct EditorPreview: View {
             .padding(.horizontal, 25)
             .padding(.vertical, 16)
         }
-        .environment(\.openURL, OpenURLAction { url in
-            ["http", "https", "mailto"].contains(url.scheme?.lowercased() ?? "") ? .systemAction : .discarded
-        })
+        .environment(
+            \.openURL,
+            OpenURLAction { url in
+                ["http", "https", "mailto"].contains(url.scheme?.lowercased() ?? "") ? .systemAction : .discarded
+            })
     }
 }
 
@@ -152,7 +154,8 @@ private enum MarkdownBlock {
     }
 
     private func inline(_ text: String) -> Text {
-        let rendered = try? AttributedString(markdown: text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))
+        let rendered = try? AttributedString(
+            markdown: text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))
         return Text(rendered ?? AttributedString(text))
     }
 
