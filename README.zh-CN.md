@@ -1,0 +1,74 @@
+<p align="center"><img src="assets/logo.png" alt="路芽" width="100"></p>
+
+<h1 align="center">Roadsprig · 路芽</h1>
+<p align="center"><b>让每次上线，都有用户需求可追溯。</b></p>
+<p align="center">原生 macOS 应用 · 本地存储 · 中英文双语 · 自带密钥接入 AI · MIT 开源</p>
+<p align="center"><a href="README.md">English</a> · <a href="https://github.com/yxl-lab/Roadsprig/releases/latest">下载安装包</a> · <a href="docs/GUIDE.zh-CN.md">上手指南</a> · <a href="docs/AI.md">配置模型</a> · <a href="CONTRIBUTING.md">参与贡献</a></p>
+
+产品评审会上，有人问“这条需求最早是谁提的？上线之后，问题解决了吗？”打开路芽里的发布简报，就能从里程碑追到当时的客户反馈、访谈、取舍理由和最新指标。整套工作台都在你的 Mac 上，无需登录或部署服务。
+
+![今日工作台中的发布进度、关键指标、逾期跟进和用户反馈](assets/zh-today.png)
+
+### 用一个真实的产品问题上手
+
+首次启动选择虚构示例「小满协作」。客户在手机上打开审稿链接，遇到注册页就退了出去，最后靠截图交付意见。你的团队需要判断，免注册审稿值得做吗？
+
+1. 按 **⌘K** 搜索「木棉」，从客服工单进入访谈和关联需求。在需求池里调整置信度，看看 RICE 排名怎么变。
+2. 打开「需求文档 → 访客审稿需求说明 → 拆分任务」。核对验收清单，选里程碑和迭代标签，确认后就能在看板里分派跟进。重复任务会自动跳过。
+3. 在「路线图」打开「发布简报」。核对逾期任务和首审完成率，起草上线复盘。可以导出 Markdown，默认不附上反馈原文。
+
+[跟着案例走一遍完整流程](docs/GUIDE.zh-CN.md)，或创建空白产品，按 **⇧⌘F** 记录第一条反馈。
+
+| 把验收标准拆成迭代任务 | 从一次发布追溯用户证据 |
+| --- | --- |
+| ![确认任务拆分和里程碑](assets/zh-tasks-preview.png) | ![查看发布简报和用户证据](assets/zh-brief.png) |
+
+### 日常工作
+
+| 工作场景 | 路芽提供的工具 |
+| --- | --- |
+| 收集问题 | 用户反馈、访谈笔记、用户旅程模板、竞品并排对比、来源与标签 |
+| 评估和排期 | RICE 评分排序、决策记录、当前与中远期路线图 |
+| 写清方案 | Markdown 编辑、版本恢复、顺序流程图、原型链接、中英文各 23 份模板 |
+| 研发跟进 | 批量拆任务、迭代筛选、拖拽看板、里程碑进度、发布风险提示 |
+| 验证效果 | 目标值与趋势图、实验记录、复盘草稿、关联资料和知识笔记 |
+
+![迭代看板](assets/zh-task.png)
+
+### 中英文共用一个产品空间
+
+可以跟随系统，也可以切换到 English 或简体中文。界面语言、模板语言、AI 输出语言可以分别设置。英文需求文档从用户故事和验收条件展开，中文模板会提醒你走查异常流程、埋点口径和回滚方案。切换语言不会改写原文。搜索支持中文、拼音、拼音首字母和英文。[查看英文工作台](README.md)
+
+### 数据和模型
+
+- 每个产品有独立的记录和关联。数据保存在 **~/Library/Application Support/Roadsprig/**。当前版本用于个人本机工作，未提供多人实时协作或云同步。
+- 在「设置与数据」中导出 JSON 完整备份。导入备份会添加独立副本。也可以通过 [CSV](docs/CSV.md) 批量导入反馈和指标读数。数据库及导出文件均为明文，请妥善保管。
+- 核心功能可离线使用。[可选的 AI 助手](docs/AI.md)支持本机 Ollama 或兼容 OpenAI Chat Completions 的接口。API 密钥保存在 macOS 钥匙串。请求前可以编辑指令与素材。使用外部服务时，请核对发送内容和计费规则。
+
+## 安装
+
+需要 **macOS 14 或以上版本**。从 [Releases](https://github.com/yxl-lab/Roadsprig/releases) 下载通用 DMG 和同名 SHA-256 校验文件。将两个文件放在同一目录，进入该目录后执行以下命令。
+
+~~~sh
+shasum -a 256 -c Roadsprig-1.1.0-universal.dmg.sha256
+~~~
+
+打开 DMG，把 Roadsprig 拖到“应用程序”。安装包同时包含 Apple 芯片和 Intel 架构，使用临时签名，**未经过 Apple 公证**。macOS 可能拦截首次启动。校验值可以检查文件完整性，无法证明发布者身份。请先确认来源可信，参考 [Apple 的说明](https://support.apple.com/zh-cn/102445)，或在本机从源码构建。
+
+## 从源码运行
+
+安装 Apple 命令行工具或 Xcode 后即可运行。无第三方 Swift 依赖。
+
+~~~sh
+git clone https://github.com/yxl-lab/Roadsprig.git
+cd Roadsprig
+swift run Roadsprig
+~~~
+
+运行 **./scripts/test.sh** 执行本地回归，运行 **./scripts/build.sh --universal** 在 dist 目录生成安装包。详见[架构与开发说明](docs/DEVELOPMENT.md)。
+
+## 参与项目
+
+欢迎用中文或英文[分享产品工作中的卡点](https://github.com/yxl-lab/Roadsprig/issues/new/choose)。请用虚构案例替代真实客户资料。也欢迎改进模板、校对本地化表达或提交代码。
+
+[设计调研](docs/DESIGN.md) · [回归记录](docs/VERIFICATION.md) · [后续方向](ROADMAP.md) · [更新日志](CHANGELOG.md) · [隐私与安全](SECURITY.md) · [MIT 许可证](LICENSE)

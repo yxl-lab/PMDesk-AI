@@ -1,0 +1,70 @@
+name: macOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    outputs:
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Compile and test
+        run: ./scripts/test.sh
+      - name: Package Universal 2 disk image
+        run: ./scripts/build.sh --universal
+      - name: Verify the disk image and both CPU architectures
+        run: ./scripts/check-package.sh
+      - id: version
+        name: Check for newly added release notes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'yxl-lab/Roadsprig'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Info.plist)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          note="releases/v$version.md"
+          if git diff-tree --no-commit-id -r --diff-filter=A --name-only HEAD | grep -Fxq "$note"; then
+            cp "$note" dist/notes.md
+            echo "release=v$version" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Roadsprig-macOS
+          path: |
+            dist/*.dmg*
+            dist/notes.md
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: test
+    if: needs.test.outputs.release != '' && github.event_name == 'push' && github.repository == 'yxl-lab/Roadsprig' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Roadsprig-macOS
+      - name: Publish a new tag and verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.test.outputs.release }}
+        run: |
+          set -euo pipefail
+          sha256sum -c *.sha256
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Roadsprig $TAG · 路芽" --notes-file notes.md *.dmg *.sha256
