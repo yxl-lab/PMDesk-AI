@@ -19,9 +19,15 @@ struct CSVChecks {
         check(imported.items[0].body == "The label said \"Roadsprig\", twice.\n是在路芽里看到的。", "unmodified quotes")
         check(imported.items[1].stage == .review && imported.items[1].rice == 480, "v1.1 RICE and stage")
         check(imported.items[3].readings.map(\.value) == [40, 57.5], "v1.1 CSV metric aggregation")
-        check(
-            CSV.export(imported).replacingOccurrences(of: "\r\n", with: "\n") == legacy,
-            "legacy spreadsheet columns, values and escaping round trip")
+        // Compare the exported bytes to the file on disk. Foundation's text reader can
+        // consume a UTF-8 BOM during import. The exported spreadsheet must still include it.
+        let fixtureBytes = try Data(contentsOf: fixture)
+        let roundTrip = Data(CSV.export(imported).replacingOccurrences(of: "\r\n", with: "\n").utf8)
+        if fixtureBytes != roundTrip {
+            let offset = zip(fixtureBytes, roundTrip).prefix(while: { $0 == $1 }).count
+            fatalError("Legacy CSV differs at byte \(offset), expected \(fixtureBytes.count) bytes, got \(roundTrip.count)")
+        }
+        check(roundTrip.starts(with: [0xef, 0xbb, 0xbf]), "UTF-8 BOM after a legacy round trip")
         let csv =
             "\u{feff}title,body,source,tags,owner,due,extra\r\n"
             + "\"Quotes, commas\",\"One \"\"quote\"\"\r\n二\",Inbox,\"UX,Setup\",Mae,2024-02-29,✓\r\n" + "Second,,,,,,"
