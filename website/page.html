@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="$code">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>$title</title>
+  <meta name="description" content="$description">
+  <meta name="theme-color" content="#e3f5e9">
+  <link rel="canonical" href="$canonical">
+  <link rel="alternate" hreflang="en" href="$host">
+  <link rel="alternate" hreflang="zh-Hans" href="${host}zh/">
+  <link rel="alternate" hreflang="x-default" href="$host">
+  <link rel="icon" type="image/png" href="${base}media/logo.png">
+  <link rel="apple-touch-icon" href="${base}media/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Roadsprig">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:url" content="$canonical">
+  <meta property="og:locale" content="$locale">
+  <meta property="og:locale:alternate" content="$other">
+  <meta property="og:image" content="${host}media/Roadsprig-$lang.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">$listing</script>
+  <link rel="preload" href="${base}media/alpine.jpg" as="image">
+  <link rel="stylesheet" href="${base}site.css">
+  <script src="${base}site.js" defer></script>
+  <noscript><style>.chapter p[hidden],dialog#install:not([open]){display:block;position:static}.chapter svg,.toggle,.copy{display:none}.navlinks{display:flex}.chapter button,.preview{cursor:default}</style></noscript>
+</head>
+<body id="home">
+  <a href="#main" class="skip">$skip</a>
+  <div class="scenery" aria-hidden="true"></div>
+  <header class="wrap">
+    $brand
+    <nav aria-label="$top" id="nav" class="navlinks">
+      <a href="#workflow">$workflow</a>
+      <a href="#features">$features</a>
+      <a href="#faq">$faq</a>
+      <a href="$guide">$guideLabel $i_external</a>
+    </nav>
+    <div class="actions">
+      <a class="language" href="$langLink" hreflang="$alternate" lang="$alternate" title="$languageSwitcher">$i_globe $langName</a>
+      <a href="$repo" class="github" aria-label="GitHub">$i_github<span>GitHub</span></a>
+      <button class="toggle" type="button" aria-expanded="false" aria-label="$toggle" aria-controls="nav">$i_menu$i_close</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <a class="update" href="#workflow"><span>v$version</span>$new $i_arrow</a>
+      <h1>$headline</h1>
+      <p class="intro">$intro</p>
+      <div class="ctas">$download<a href="#workflow" class="button tour">$demo $i_arrow</a></div>
+      <p class="support"><span>$os</span><a href="#install" data-install>$installLabel</a></p>
+      <button class="hero-view" data-view="0" type="button" aria-label="$zoom · $alt">
+        <span class="window">
+          <span class="macbar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="$today" width="1180" height="770" fetchpriority="high" alt="$alt">
+        </span>
+        <span class="expand">$i_expand</span>
+      </button>
+    </section>
+    <section id="workflow" class="wrap section">
+      <div class="heading">
+        <span class="kicker">$workflow</span>
+        <h2>$caseTitle</h2>
+        <p>$caseIntro</p>
+      </div>
+      <div class="process">
+        <div class="chapters">$panels</div>
+        <div class="previews">$panelsImages</div>
+      </div>
+    </section>
+    <section id="features" class="section">
+      <div class="wrap">
+        <div class="heading"><span class="kicker">$features</span><h2>$featureHeading</h2></div>
+        <div class="cards">$cards</div>
+      </div>
+    </section>
+    <section id="faq" class="wrap section">
+      <div><h2>$faqHeading</h2><p>$faqMore <a href="$repo/issues">$issues $i_external</a></p></div>
+      <div>$questions</div>
+    </section>
+    <section class="closing">
+      <img src="${base}media/logo.png" width="84" height="84" alt="" loading="lazy">
+      <h2>$ready</h2>
+      <p>$free</p>
+      <div class="ctas">$download<a href="$repo" class="button repo">$i_github GitHub</a></div>
+      <a href="#install" data-install>$installLabel</a>
+    </section>
+  </main>
+  <footer class="wrap">
+    $brand
+    <nav aria-label="Roadsprig">
+      <a href="$repo/blob/main/LICENSE">$license</a><a href="$repo/blob/main/SECURITY.md">$privacy</a>
+      <a href="$release">$changelog</a><a href="$guide">$guideLabel</a><a href="$repo">GitHub $i_external</a>
+    </nav>
+  </footer>
+  <dialog id="install" aria-labelledby="install-title">
+    <button autofocus type="button" class="close" aria-label="$close">$i_close</button>
+    <h2 id="install-title">$installTitle</h2>
+    <p class="requirements">v$version · $os</p>
+    <div class="file-links">$download<a class="checksum" href="$checksum">$checksumText $i_external</a></div>
+    <p>$installCopy</p>
+    <div class="command"><code>shasum -a 256 -c Roadsprig-$version-universal.dmg.sha256</code>
+      <button class="copy" type="button" data-copy="$copy" data-done="$copied" aria-live="polite">$copy</button>
+    </div>
+    <p>$installSecond</p>
+    <p class="caution">$caution</p>
+    <div class="help"><a href="https://support.apple.com/$appleLang/102445">$appleGuide $i_external</a>
+      <a href="$repo/blob/main/$sourcePath">$source $i_external</a></div>
+  </dialog>
+  <dialog class="gallery" aria-label="$screenshots">
+    <button autofocus type="button" class="close" aria-label="$close">$i_close</button>
+    <img class="full" alt="">
+    <div class="controls">
+      <button type="button" class="back" aria-label="$previous">$i_arrow</button>
+      <div class="count" aria-live="polite"></div>
+      <button type="button" class="forward" aria-label="$next">$i_arrow</button>
+    </div>
+  </dialog>
+</body>
+</html>

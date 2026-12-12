@@ -3,7 +3,7 @@
 <h1 align="center">Roadsprig · 路芽</h1>
 <p align="center"><b>让每次上线，都有用户需求可追溯。</b></p>
 <p align="center">原生 macOS 应用 · 本地存储 · 中英文双语 · 自带密钥接入 AI · MIT 开源</p>
-<p align="center"><a href="README.md">English</a> · <a href="https://github.com/yxl-lab/Roadsprig/releases/latest">下载安装包</a> · <a href="docs/GUIDE.zh-CN.md">上手指南</a> · <a href="docs/AI.md">配置模型</a> · <a href="CONTRIBUTING.md">参与贡献</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="https://yxl-lab.github.io/Roadsprig/zh/">产品官网</a> · <a href="https://github.com/yxl-lab/Roadsprig/releases/latest">下载安装包</a> · <a href="docs/GUIDE.zh-CN.md">上手指南</a> · <a href="docs/AI.md">配置模型</a> · <a href="CONTRIBUTING.md">参与贡献</a></p>
 
 产品评审会上，有人问“这条需求最早是谁提的？上线之后，问题解决了吗？”打开路芽里的发布简报，就能从里程碑追到当时的客户反馈、访谈、取舍理由和最新指标。整套工作台都在你的 Mac 上，无需登录或部署服务。
 

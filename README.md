@@ -3,7 +3,7 @@
 <h1 align="center">Roadsprig</h1>
 <p align="center"><b>Trace every release back to a customer need.</b></p>
 <p align="center">Native macOS · Local SQLite · English & 简体中文 · Optional BYOK AI · MIT</p>
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yxl-lab/Roadsprig/releases/latest">Download</a> · <a href="docs/GUIDE.md">Walkthrough</a> · <a href="docs/AI.md">Connect a model</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://yxl-lab.github.io/Roadsprig/">Website</a> · <a href="https://github.com/yxl-lab/Roadsprig/releases/latest">Download</a> · <a href="docs/GUIDE.md">Walkthrough</a> · <a href="docs/AI.md">Connect a model</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 
 Roadsprig is a product manager’s workspace for Mac. Keep interviews, backlog scores, specs, delivery tasks and outcomes in one local library. When someone asks **“Why are we shipping this?”**, open the release brief and follow the links back to the original requests.
 

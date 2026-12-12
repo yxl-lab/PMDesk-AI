@@ -3,7 +3,17 @@ name: macOS
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'website/**'
+      - '*.md'
+      - '.github/workflows/website.yml'
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - 'website/**'
+      - '*.md'
+      - '.github/workflows/website.yml'
   workflow_dispatch:
     inputs:
       publish:

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Roadsprig — A local-first Mac workspace for product managers</title>
+  <meta name="description" content="Follow customer feedback into a spec, plan tasks and check what changed after release. Free, open source and built for macOS.">
+  <meta name="theme-color" content="#e3f5e9">
+  <link rel="canonical" href="https://yxl-lab.github.io/Roadsprig/">
+  <link rel="alternate" hreflang="en" href="https://yxl-lab.github.io/Roadsprig/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yxl-lab.github.io/Roadsprig/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://yxl-lab.github.io/Roadsprig/">
+  <link rel="icon" type="image/png" href="./media/logo.png">
+  <link rel="apple-touch-icon" href="./media/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Roadsprig">
+  <meta property="og:title" content="Roadsprig — A local-first Mac workspace for product managers">
+  <meta property="og:description" content="Follow customer feedback into a spec, plan tasks and check what changed after release. Free, open source and built for macOS.">
+  <meta property="og:url" content="https://yxl-lab.github.io/Roadsprig/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://yxl-lab.github.io/Roadsprig/media/Roadsprig-en.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Roadsprig", "alternateName": "路芽", "applicationCategory": "BusinessApplication", "operatingSystem": "macOS 14+", "softwareVersion": "1.1.0", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": ["en", "zh-Hans"], "description": "Follow customer feedback into a spec, plan tasks and check what changed after release. Free, open source and built for macOS.", "url": "https://yxl-lab.github.io/Roadsprig/", "downloadUrl": "https://github.com/yxl-lab/Roadsprig/releases/download/v1.1.0/Roadsprig-1.1.0-universal.dmg", "image": "https://yxl-lab.github.io/Roadsprig/media/Roadsprig-en.png", "license": "https://github.com/yxl-lab/Roadsprig/blob/main/LICENSE"}</script>
+  <link rel="preload" href="./media/alpine.jpg" as="image">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+  <noscript><style>.chapter p[hidden],dialog#install:not([open]){display:block;position:static}.chapter svg,.toggle,.copy{display:none}.navlinks{display:flex}.chapter button,.preview{cursor:default}</style></noscript>
+</head>
+<body id="home">
+  <a href="#main" class="skip">Skip to content</a>
+  <div class="scenery" aria-hidden="true"></div>
+  <header class="wrap">
+    <a class="brand" href="#home" aria-label="Roadsprig home"><img width="44" height="44" src="./media/logo.png" alt="">Roadsprig</a>
+    <nav aria-label="Navigation" id="nav" class="navlinks">
+      <a href="#workflow">Workflow</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/yxl-lab/Roadsprig/blob/main/docs/GUIDE.md">User guide <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    </nav>
+    <div class="actions">
+      <a class="language" href="./zh/" hreflang="zh-Hans" lang="zh-Hans" title="Switch language"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.8"/><ellipse cx="12" cy="12" rx="4.1" ry="9.8"/><path d="M2.5 12h19"/></svg> 简体中文</a>
+      <a href="https://github.com/yxl-lab/Roadsprig" class="github" aria-label="GitHub"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.19c-3.23.7-3.91-1.35-3.91-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.09 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.39.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11.08 11.08 0 0 1 5.82 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.15v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a>
+      <button class="toggle" type="button" aria-expanded="false" aria-label="Open menu" aria-controls="nav"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <a class="update" href="#workflow"><span>v1.1.0</span>Plan tasks from a spec <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      <h1>From feedback to <em>release.</em></h1>
+      <p class="intro">A native Mac workspace for product managers. Connect customer insights, specs, and the work you ship in one place.</p>
+      <div class="ctas"><a class="button download" href="https://github.com/yxl-lab/Roadsprig/releases/download/v1.1.0/Roadsprig-1.1.0-universal.dmg"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M17.05 12.54c.03 3.2 2.79 4.26 2.82 4.27-.03.08-.44 1.52-1.45 3.01-.88 1.3-1.79 2.6-3.23 2.63-1.42.03-1.88-.84-3.5-.84-1.61 0-2.12.81-3.46.87-1.39.05-2.46-1.4-3.35-2.69-1.82-2.63-3.22-7.44-1.36-10.68C4.45 7.5 6.1 6.48 7.9 6.46c1.36-.03 2.65.92 3.49.92.82 0 2.38-1.14 4.02-.97.69.03 2.61.28 3.84 2.1-.1.06-2.23 1.31-2.2 4.03M14.4 4.68c.74-.9 1.24-2.16 1.1-3.41-1.07.04-2.37.72-3.14 1.62-.69.79-1.29 2.09-1.13 3.3 1.18.09 2.43-.6 3.17-1.51Z"/></svg>Download for Mac</a><a href="#workflow" class="button tour">Explore the workflow <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+      <p class="support"><span>macOS 14+ · Apple silicon & Intel</span><a href="#install" data-install>Installation notes</a></p>
+      <button class="hero-view" data-view="0" type="button" aria-label="Enlarge screenshot · Roadsprig Today showing a release, upcoming tasks, customer feedback and a metric">
+        <span class="window">
+          <span class="macbar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="./media/en-today.png" width="1180" height="770" fetchpriority="high" alt="Roadsprig Today showing a release, upcoming tasks, customer feedback and a metric">
+        </span>
+        <span class="expand"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></span>
+      </button>
+    </section>
+    <section id="workflow" class="wrap section">
+      <div class="heading">
+        <span class="kicker">Workflow</span>
+        <h2>Follow a single request.</h2>
+        <p>Inside Canopy, the included sample product, a studio wants clients to review a draft without creating an account.</p>
+      </div>
+      <div class="process">
+        <div class="chapters"><div class="chapter">
+          <h3><button type="button" data-step="0" id="chapter-0" aria-controls="detail-0" aria-expanded="true"><span class="num">01</span>Capture feedback<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></h3>
+          <p id="detail-0">A client hit a sign-up screen and sent a screenshot instead. Keep the original quote and its source next to the request.</p></div><div class="chapter">
+          <h3><button type="button" data-step="1" id="chapter-1" aria-controls="detail-1" aria-expanded="false"><span class="num">02</span>Prioritize requests<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></h3>
+          <p id="detail-1" hidden>Is guest access worth building? Compare quarterly reach, impact, confidence and effort, then record the trade-off behind your call.</p></div><div class="chapter">
+          <h3><button type="button" data-step="2" id="chapter-2" aria-controls="detail-2" aria-expanded="false"><span class="num">03</span>Plan tasks from a spec<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></h3>
+          <p id="detail-2" hidden>Turn acceptance criteria into a checklist. Edit the suggestions, pick a milestone and skip duplicate tasks before anything reaches the board.</p></div><div class="chapter">
+          <h3><button type="button" data-step="3" id="chapter-3" aria-controls="detail-3" aria-expanded="false"><span class="num">04</span>Track delivery<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></h3>
+          <p id="detail-3" hidden>Filter the board by sprint. Move the permissions check into review and see which tasks still stand between you and the beta.</p></div><div class="chapter">
+          <h3><button type="button" data-step="4" id="chapter-4" aria-controls="detail-4" aria-expanded="false"><span class="num">05</span>Check release readiness<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></h3>
+          <p id="detail-4" hidden>First review completion stands at 58.4% against a 65% goal. Review the evidence and overdue work before expanding the beta.</p></div></div>
+        <div class="previews"><button class="preview" type="button" data-preview="0" aria-label="Enlarge screenshot · Capture feedback" data-view="1">
+          <img loading="lazy" decoding="async" width="1180" height="770" src="./media/en-feedback.png" alt="Customer feedback inbox with sources and links to related work"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></span></button><button class="preview" type="button" data-preview="1" aria-label="Enlarge screenshot · Prioritize requests" data-view="2" hidden>
+          <img loading="lazy" decoding="async" width="1180" height="770" src="./media/en-idea.png" alt="Backlog ranked by the four components of a RICE score"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></span></button><button class="preview" type="button" data-preview="2" aria-label="Enlarge screenshot · Plan tasks from a spec" data-view="3" hidden>
+          <img loading="lazy" decoding="async" width="798" height="601" src="./media/en-tasks-preview.png" alt="Two suggested tasks linked to Guest review beta, with fields for owner and due date"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></span></button><button class="preview" type="button" data-preview="3" aria-label="Enlarge screenshot · Track delivery" data-view="4" hidden>
+          <img loading="lazy" decoding="async" width="1180" height="770" src="./media/en-task.png" alt="A sprint board showing work in four stages"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></span></button><button class="preview" type="button" data-preview="4" aria-label="Enlarge screenshot · Check release readiness" data-view="5" hidden>
+          <img loading="lazy" decoding="async" width="815" height="610" src="./media/en-brief.png" alt="Release brief with the linked customer evidence and a warning about an overdue task"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></span></button></div>
+      </div>
+    </section>
+    <section id="features" class="section">
+      <div class="wrap">
+        <div class="heading"><span class="kicker">Features</span><h2>Built for your Mac.</h2></div>
+        <div class="cards"><article><span class="mark"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20M9 7h6"/></svg></span><h3>Your library stays local</h3><p>Work offline without an account. Back up the library to JSON, exchange data in CSV and share specs as Markdown.</p><a href="https://github.com/yxl-lab/Roadsprig/blob/main/docs/CSV.md">Data guide <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></article><article><span class="mark"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12M8 3v3m4 0c-1 6-5 10-10 12M5 9c1 3 3.5 6 6.2 7.7M13 21l4.4-11L22 21m-7.8-3h6.6"/></svg></span><h3>Two languages, one library</h3><p>Choose from 23 templates per language. Write English acceptance criteria in a Chinese workspace, or switch the interface and keep every note intact.</p><a href="https://github.com/yxl-lab/Roadsprig/blob/main/docs/GUIDE.md">Read the guide <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></article><article><span class="mark"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4c1 6 2 8 8 9-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-9Zm9-2v6m-3-3h6"/></svg></span><h3>AI when you want it</h3><p>Use a local model via Ollama or bring your own API key. Check the prompt and notes before sending them to your chosen provider. API keys are stored in macOS Keychain.</p><a href="https://github.com/yxl-lab/Roadsprig/blob/main/docs/AI.md">Connect a model <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></article></div>
+      </div>
+    </section>
+    <section id="faq" class="wrap section">
+      <div><h2>Frequently asked questions</h2><p>Still curious? <a href="https://github.com/yxl-lab/Roadsprig/issues">Ask on GitHub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></p></div>
+      <div><details><summary>Is Roadsprig free?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Yes. Roadsprig is open source under the <a href="https://github.com/yxl-lab/Roadsprig/blob/main/LICENSE">MIT license</a>. No subscription or sign-in is required. If you connect a paid AI provider, it may bill you for requests.</p></details><details><summary>Which Macs are supported?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>The universal download includes Apple silicon and Intel builds for macOS 14 Sonoma or later. There are no Windows, Linux or mobile editions.</p></details><details><summary>Why does macOS show a warning?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>The community build is ad hoc signed and has no Apple notarization. Review the source and the checksum before opening the download. You can also build it yourself with Apple Command Line Tools. <a href="#install" data-install>Installation guide →</a></p></details><details><summary>Can I use the app without AI or an internet connection?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Yes. Search, RICE scoring, task extraction, charts and release briefs all run locally. A connected model only receives a request when you explicitly test the connection or send a prompt.</p></details><details><summary>Does it sync my work across devices?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Roadsprig is a single-user workspace. There is no background sync or live collaboration. Use a JSON backup to move your library between Macs. The database and exports are unencrypted. Protect them as you would your original notes.</p></details></div>
+    </section>
+    <section class="closing">
+      <img src="./media/logo.png" width="84" height="84" alt="" loading="lazy">
+      <h2>Start with a customer question.</h2>
+      <p>Free and open source under MIT.</p>
+      <div class="ctas"><a class="button download" href="https://github.com/yxl-lab/Roadsprig/releases/download/v1.1.0/Roadsprig-1.1.0-universal.dmg"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M17.05 12.54c.03 3.2 2.79 4.26 2.82 4.27-.03.08-.44 1.52-1.45 3.01-.88 1.3-1.79 2.6-3.23 2.63-1.42.03-1.88-.84-3.5-.84-1.61 0-2.12.81-3.46.87-1.39.05-2.46-1.4-3.35-2.69-1.82-2.63-3.22-7.44-1.36-10.68C4.45 7.5 6.1 6.48 7.9 6.46c1.36-.03 2.65.92 3.49.92.82 0 2.38-1.14 4.02-.97.69.03 2.61.28 3.84 2.1-.1.06-2.23 1.31-2.2 4.03M14.4 4.68c.74-.9 1.24-2.16 1.1-3.41-1.07.04-2.37.72-3.14 1.62-.69.79-1.29 2.09-1.13 3.3 1.18.09 2.43-.6 3.17-1.51Z"/></svg>Download for Mac</a><a href="https://github.com/yxl-lab/Roadsprig" class="button repo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.19c-3.23.7-3.91-1.35-3.91-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.09 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.39.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11.08 11.08 0 0 1 5.82 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.15v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub</a></div>
+      <a href="#install" data-install>Installation notes</a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#home" aria-label="Roadsprig home"><img width="44" height="44" src="./media/logo.png" alt="">Roadsprig</a>
+    <nav aria-label="Roadsprig">
+      <a href="https://github.com/yxl-lab/Roadsprig/blob/main/LICENSE">MIT license</a><a href="https://github.com/yxl-lab/Roadsprig/blob/main/SECURITY.md">Privacy</a>
+      <a href="https://github.com/yxl-lab/Roadsprig/releases/tag/v1.1.0">Releases</a><a href="https://github.com/yxl-lab/Roadsprig/blob/main/docs/GUIDE.md">User guide</a><a href="https://github.com/yxl-lab/Roadsprig">GitHub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    </nav>
+  </footer>
+  <dialog id="install" aria-labelledby="install-title">
+    <button autofocus type="button" class="close" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <h2 id="install-title">Install Roadsprig</h2>
+    <p class="requirements">v1.1.0 · macOS 14+ · Apple silicon & Intel</p>
+    <div class="file-links"><a class="button download" href="https://github.com/yxl-lab/Roadsprig/releases/download/v1.1.0/Roadsprig-1.1.0-universal.dmg"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M17.05 12.54c.03 3.2 2.79 4.26 2.82 4.27-.03.08-.44 1.52-1.45 3.01-.88 1.3-1.79 2.6-3.23 2.63-1.42.03-1.88-.84-3.5-.84-1.61 0-2.12.81-3.46.87-1.39.05-2.46-1.4-3.35-2.69-1.82-2.63-3.22-7.44-1.36-10.68C4.45 7.5 6.1 6.48 7.9 6.46c1.36-.03 2.65.92 3.49.92.82 0 2.38-1.14 4.02-.97.69.03 2.61.28 3.84 2.1-.1.06-2.23 1.31-2.2 4.03M14.4 4.68c.74-.9 1.24-2.16 1.1-3.41-1.07.04-2.37.72-3.14 1.62-.69.79-1.29 2.09-1.13 3.3 1.18.09 2.43-.6 3.17-1.51Z"/></svg>Download for Mac</a><a class="checksum" href="https://github.com/yxl-lab/Roadsprig/releases/download/v1.1.0/Roadsprig-1.1.0-universal.dmg.sha256">SHA-256 file <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+    <p>Download the universal DMG and its checksum file to the same folder. Run this command in that folder to check file integrity.</p>
+    <div class="command"><code>shasum -a 256 -c Roadsprig-1.1.0-universal.dmg.sha256</code>
+      <button class="copy" type="button" data-copy="Copy command" data-done="Copied" aria-live="polite">Copy command</button>
+    </div>
+    <p>Open the disk image and drag Roadsprig into Applications. Launch the copy in Applications.</p>
+    <p class="caution">This release is ad hoc signed and <strong>has no Apple notarization</strong>. macOS may block the first launch. Only proceed if you trust the source. A checksum does not verify the publisher.</p>
+    <div class="help"><a href="https://support.apple.com/en-us/102445">Apple’s guidance <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      <a href="https://github.com/yxl-lab/Roadsprig/blob/main/README.md">Build from source <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+  </dialog>
+  <dialog class="gallery" aria-label="App screenshots">
+    <button autofocus type="button" class="close" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <img class="full" alt="">
+    <div class="controls">
+      <button type="button" class="back" aria-label="Previous screenshot"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      <div class="count" aria-live="polite"></div>
+      <button type="button" class="forward" aria-label="Next screenshot"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>

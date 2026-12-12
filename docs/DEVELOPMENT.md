@@ -30,7 +30,8 @@ Use **./scripts/journey.sh** to render the nine phases of a fresh product in bot
 | App, Workspace, Identity, Preferences | Single SwiftUI window, menus, theme, product selection and onboarding |
 | Today, Collections, Planning | Queues, command palette, discovery, prioritization, release planning, board and charts |
 | Editor*, Templates | AppKit text input, Markdown preview, user flows, metadata inspector, history and bilingual writing prompts |
-| TaskBreakdown | Acceptance-list parsing, editable preview and duplicate detection |\n| ReleaseBrief, TraceView | Cycle-safe traversal of linked evidence and local Markdown export |
+| TaskBreakdown | Acceptance-list parsing, editable preview and duplicate detection |
+| ReleaseBrief, TraceView | Cycle-safe traversal of linked evidence and local Markdown export |
 | Model, Library, Store, Sample | Value types, SQLite transactions, product-scoped search and example workspaces |
 | CSV, AI* | Portable interchange, Keychain and opt-in model requests |
 
@@ -43,3 +44,18 @@ Interface copy is paired at the point of use, with shared model labels, template
 在 macOS 14 或以上版本安装 Apple 命令行工具或 Xcode。运行上面的命令即可启动应用、执行测试、构建本机版或双架构版。测试所用的 Python 3 模拟服务仅监听回环地址。无第三方 Swift 依赖。界面回归需要已登录的桌面环境，输出位于 .build/screens。构建脚本只在 dist 中生成文件，不安装应用，不包含 Developer ID 签名或公证。
 
 应用在内存中维护产品库和搜索索引。保存前检查关联、版本和评分数据，通过 SQLite 事务写入当前快照，并保留上一份。两个进程同时打开同一数据时，较旧的进程会被阻止覆盖新数据。修改存储结构请先备份，兼容旧版读取或提供迁移工具。界面共享一套代码，系统菜单和原生面板可能沿用 macOS 语言。
+
+## Product website · 产品官网
+
+GitHub Pages serves the static site from the docs folder on main. Edit the shared layout in website/page.html and the paired English and Simplified Chinese copy in website/build.py. The version and asset URLs follow Info.plist. Keep the HTML files in sync when releasing a new version and confirm that its universal DMG and .sha256 file are public. No external fonts, analytics, application data or API keys are required.
+
+~~~sh
+python3 website/build.py
+python3 website/build.py --check
+node --check docs/site.js
+python3 -m http.server 9186 --bind 127.0.0.1 -d docs
+~~~
+
+Preview both http://127.0.0.1:9186/ and http://127.0.0.1:9186/zh/. Check the language switch, mobile menu, all five workflow steps, screenshot viewer, FAQ, download and checksum links. The app screenshots show the fictional sample workspaces. The alpine illustration was created with OpenAI image generation for this site.
+
+官网由 GitHub Pages 从 main 分支的 docs 目录发布。两种语言共用模板、样式和脚本。更新版本或修改文案后，用以上命令重新生成并核对页面，连同中英文首页一起提交。更新应用截图时请使用示例产品，避免带入个人数据。

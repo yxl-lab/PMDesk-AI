@@ -1,0 +1,21 @@
+name: Website
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check both locales against the shared template and app version
+        run: python3 website/build.py --check
+      - name: Validate browser script
+        run: node --check docs/site.js
