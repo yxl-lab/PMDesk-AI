@@ -19,19 +19,20 @@
   <meta property="og:url" content="$canonical">
   <meta property="og:locale" content="$locale">
   <meta property="og:locale:alternate" content="$other">
-  <meta property="og:image" content="${host}media/PMDesk-$lang.png">
+  <meta property="og:image" content="$social_image">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">$listing</script>
-  <link rel="preload" href="${base}media/strand.jpg" as="image">
-  <link rel="stylesheet" href="${base}site.css?v=$version">
+  <link rel="stylesheet" href="${base}site.css?v=$css_revision">
   <script src="${base}site.js?v=$version" defer></script>
   <noscript><style>.chapter p[hidden],dialog#install:not([open]){display:block;position:static}.chapter svg,.toggle,.copy,.appearance{display:none}.navlinks{display:flex}.chapter button,.preview{cursor:default}</style></noscript>
 </head>
 <body id="home">
   <a href="#main" class="skip">$skip</a>
-  <div class="scenery" aria-hidden="true"></div>
+  <div class="scenery" aria-hidden="true">
+    <img src="${base}media/ribbon-glass.webp" alt="" width="1774" height="887" fetchpriority="high">
+  </div>
   <header class="wrap">
     $brand
     <div class="menu-shell">

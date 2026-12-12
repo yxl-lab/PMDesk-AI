@@ -1,5 +1,6 @@
 """Render both static GitHub Pages entry points. Run with python3 website/build.py."""
 import argparse
+import hashlib
 import json
 import plistlib
 from html.parser import HTMLParser
@@ -138,12 +139,15 @@ def build(zh):
 
     cards = ''.join(f'''<article><span class="mark">{icon(glyph)}</span><h3>{name}</h3><p>{copy}</p><a href="{href}">{label} {icon("external")}</a></article>''' for glyph,name,copy,href,label in features)
     questions = ''.join(f'<details><summary>{question}{icon("plus")}</summary><p>{answer}</p></details>' for question,answer in faqs)
+    social_image = HOST + f'media/PMDesk-glass-{lang}.png'
+    css_revision = hashlib.sha256((SITE / 'site.css').read_bytes()).hexdigest()[:12]
     listing = {'@context':'https://schema.org','@type':'SoftwareApplication','name':NAME,'alternateName':'产品桌面',
                'applicationCategory':'BusinessApplication','operatingSystem':'macOS 14+','softwareVersion':VERSION,
                'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'inLanguage':['en','zh-Hans'],'description':description,
-               'url':canonical,'downloadUrl':DMG,'image':HOST+'media/PMDesk-'+lang+'.png','license':REPO+'/blob/main/LICENSE'}
+               'url':canonical,'downloadUrl':DMG,'image':social_image,'license':REPO+'/blob/main/LICENSE'}
     template = Template((ROOT/'website'/'page.html').read_text())
     html_out = template.substitute(
+        social_image=social_image, css_revision=css_revision,
         code=code, title=title, description=description, canonical=canonical, host=HOST, lang=lang,
         locale=t('en_US','zh_CN'), other=t('zh_CN','en_US'), base=base, listing=json.dumps(listing,ensure_ascii=False),
         brand=brand, name=NAME, artifact=ARTIFACT, skip=t('Skip to content','跳到正文'), top=t('Navigation','导航'),

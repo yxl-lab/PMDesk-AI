@@ -28,14 +28,21 @@ svg { flex: none }
 .wrap { width: min(1200px, 86%); margin-inline: auto }
 .skip { position: absolute; left: 4px; top: -90px; background: white; padding: 8px 16px; z-index: 3 }
 .skip:focus { top: 4px }
+/* The fold sits 40% across the glass artwork. Anchor that point independently
+   of the viewport crop so it clears the headline in both languages. */
 .scenery {
-  position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(775px, 53vw, 1020px);
-  background-color: #e6f4ff;
-  background-image: linear-gradient(90deg,#e7f4ff 5%,#e7f4ff 27%,#e7f4ff65 42%,transparent 54%),url(media/strand.jpg);
-  background-size: 100% 100%, auto 100%;
-  background-position: center top, calc(50% + min(7vw,120px)) top;
-  background-repeat: no-repeat;
-  mask-image: linear-gradient(black 0%,black 72%,transparent 100%);
+  --height: clamp(658px, 46vw, 794px);
+  --fold: 56%;
+  position: absolute; z-index: -1; inset: 0 0 auto;
+  height: var(--height); overflow: hidden;
+  background: linear-gradient(115deg, #f7fbff 4%, #ebf6ff 40%, #e7f4ff 58%);
+  mask-image: linear-gradient(black 75%, transparent);
+}
+.scenery img {
+  position: absolute; left: var(--fold); transform: translateX(-40%);
+  width: max(76vw, calc(2 * var(--height))); max-width: none; height: 100%;
+  object-fit: cover; object-position: center 55%;
+  mask-image: linear-gradient(90deg, transparent 10%, #000 36%);
 }
 header, .brand, .menu-shell, .navlinks, .actions, .actions a, .navlinks a, .button, .ctas, .support,
 .update, .mark, footer, footer nav, .command, .file-links, .help, .controls, .appearance, .appearance button, .keys { display:flex; align-items:center }
@@ -191,13 +198,10 @@ dialog::backdrop { background: #0d1738b0; backdrop-filter: blur(10px) }
 .controls { position: absolute; bottom: 22px; gap: 18px; justify-content: center }
 .count { font-variant-numeric: tabular-nums; font-weight: 550; min-width: 50px; text-align: center }
 .back svg { transform: rotate(180deg) }
-@media(min-width:1841px){
-  .scenery{background-position:center top,calc(50% + 14vw) top;background-size:100% 100%,max(2040px,85%) auto}
-}
 @media(max-width:1320px){
   .wrap{width:89%}
   .hero{padding-top:35px}
-  .scenery{background-size:100% 100%,auto 100%;background-position:center top,calc(50% + 14vw) top}
+  .scenery{--fold:57%; --height:654px}
   .menu-shell{gap:20px;padding-inline:20px}
   .navlinks,.actions{gap:20px}
   .intro{font-size:18px;width:458px}
@@ -209,7 +213,7 @@ dialog::backdrop { background: #0d1738b0; backdrop-filter: blur(10px) }
   .brand b{font-size:24px}
   .brand span,:lang(zh) .brand span{font-size:14px;margin-left:3px;padding-left:10px}
   .brand img{width:36px;height:36px}
-  .scenery{background-position:center top,calc(50% + 20vw) top}
+  .scenery{--fold:59%; --height:620px}
   .cards{gap:4%}
   .process{gap:4%}
   .chapter button{padding:18px 0}
@@ -228,7 +232,7 @@ dialog::backdrop { background: #0d1738b0; backdrop-filter: blur(10px) }
   .toggle svg{width:22px;height:22px}
   .toggle[aria-expanded=false] svg:last-child,.toggle[aria-expanded=true] svg:first-child{display:none}
   .actions{gap:17px}
-  .scenery{height:700px;background-size:100% 100%,auto 100%;background-position:center top,calc(50% + 26vw) top}
+  .scenery{--fold:62%; --height:589px}
   h1{font-size:clamp(40px, 5.5vw, 50px)}
   :lang(zh) h1{font-size:clamp(43px, 5.75vw, 52px)}
   .intro,:lang(zh) .intro{font-size:16px;max-width:390px}
@@ -252,8 +256,7 @@ dialog::backdrop { background: #0d1738b0; backdrop-filter: blur(10px) }
 }
 @media(max-width:760px){
   .hero{padding-top:28px}
-  .scenery{background-position:center top,calc(50% + 31vw) top;
-    background-image:linear-gradient(90deg,#e7f4ff 10%,#e7f4ff 31%,#e7f4ffae 56%,transparent 82%),url(media/strand.jpg)}
+  .scenery{--fold:max(69%, 456px); --height:566px}
   .github span{display:none}
   .actions{gap:14px}
   .brand{display:grid;grid-template-columns:auto auto;gap:3px 6px;align-items:center}
@@ -277,8 +280,8 @@ dialog::backdrop { background: #0d1738b0; backdrop-filter: blur(10px) }
   :lang(zh) h1{font-size:clamp(34px,10.5vw,56px);margin:19px 0 15px}
   .intro,:lang(zh) .intro{font-size:15px;line-height:1.55;width:82%;max-width:300px}
   :lang(zh) .intro{width:100%;max-width:330px;font-size:clamp(13px,3.75vw,16px)}
-  .scenery{background-position:center top,calc(50% + 45vw) top;background-size:100% 100%,auto 100%;
-    background-image:linear-gradient(90deg,#e7f4ff 10%,#e7f4fff2 52%,#e7f4ffae 70%,transparent 92%),url(media/strand.jpg)}
+  .scenery{--fold:min(496px, 87% + 30px); --height:560px}
+  .scenery img{mask-image:linear-gradient(90deg, transparent 31%, #0007 40%, black 49%)}
   .button{font-size:14px;min-height:46px}
   .ctas{gap:13px;margin-top:22px}
   .tour{background:#ffffffd9; padding-inline:12px;box-shadow:0 1px 4px #17296714}
@@ -319,8 +322,6 @@ dialog::backdrop { background: #0d1738b0; backdrop-filter: blur(10px) }
 @media(max-width:430px){
   .actions .github{display:none}
   .brand img{width:35px;height:35px}
-  .scenery{background-position:center top,calc(50% + 52vw) top;
-    background-image:radial-gradient(ellipse 99% 39% at 4% 51%,#e7f4ff 44%,#e7f4ffed 68%,transparent 98%),url(media/strand.jpg)}
 }
 @media(max-width:389px){
   .brand span{font-size:clamp(10px,3vw,11.5px)}
@@ -335,7 +336,6 @@ dialog::backdrop { background: #0d1738b0; backdrop-filter: blur(10px) }
   .brand b{font-size:19px}
   .support{font-size:10px}
   .button{font-size:13px;gap:6px}
-  .scenery{background-position:center top,calc(50% + 60vw) top}
   .ctas{gap:9px}
   .intro{font-size:14px}
 }
