@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.png" alt="Roadsprig" width="100"></p>
+<p align="center"><a href="https://yxl-lab.github.io/Roadsprig/"><img src="assets/logo.png" alt="Roadsprig" width="100"></a></p>
 
 <h1 align="center">Roadsprig</h1>
 <p align="center"><b>Trace every release back to a customer need.</b></p>
@@ -10,6 +10,8 @@ Roadsprig is a product manager’s workspace for Mac. Keep interviews, backlog s
 ![Roadsprig Today with the next release, first review completion, upcoming work and new feedback](assets/en-today.png)
 
 ### Try it with a real decision
+
+[Take the five-step tour](https://yxl-lab.github.io/Roadsprig/#workflow) to follow a customer request from feedback to release review. No installation required.
 
 Open **Canopy**, the fictional sample product. Your team is considering a guest review beta. A client abandoned sign-up and sent a screenshot instead.
 
@@ -44,7 +46,7 @@ Open **Canopy**, the fictional sample product. Your team is considering a guest 
 
 ## Installation
 
-**macOS 14 Sonoma or later.** Download the universal DMG and its SHA-256 file from [Releases](https://github.com/yxl-lab/Roadsprig/releases). In the folder containing both, run the following command for version 1.1.0.
+**macOS 14 Sonoma or later.** The [installation guide](https://yxl-lab.github.io/Roadsprig/#install) includes the universal DMG, its SHA-256 file and a copyable verification command. Both files are also available on [GitHub Releases](https://github.com/yxl-lab/Roadsprig/releases). For version 1.1.0, run this command in the folder containing both files.
 
 ~~~sh
 shasum -a 256 -c Roadsprig-1.1.0-universal.dmg.sha256
@@ -68,4 +70,4 @@ Run **./scripts/test.sh** for the local test suite or **./scripts/build.sh --uni
 
 What gets lost between a customer conversation and release day? [Share a workflow](https://github.com/yxl-lab/Roadsprig/issues/new/choose) using fictional data. English and Chinese reports, localization reviews and pull requests are welcome.
 
-[Design research](docs/DESIGN.md) · [Verification](docs/VERIFICATION.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
+[Website source](website/README.md) · [Design research](docs/DESIGN.md) · [Verification](docs/VERIFICATION.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

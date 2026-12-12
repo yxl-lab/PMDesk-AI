@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.png" alt="路芽" width="100"></p>
+<p align="center"><a href="https://yxl-lab.github.io/Roadsprig/zh/"><img src="assets/logo.png" alt="路芽" width="100"></a></p>
 
 <h1 align="center">Roadsprig · 路芽</h1>
 <p align="center"><b>让每次上线，都有用户需求可追溯。</b></p>
@@ -10,6 +10,8 @@
 ![今日工作台中的发布进度、关键指标、逾期跟进和用户反馈](assets/zh-today.png)
 
 ### 用一个真实的产品问题上手
+
+[在官网查看五步演示](https://yxl-lab.github.io/Roadsprig/zh/#workflow)，看看团队如何从客户反馈走到发布评审，无需安装应用。
 
 首次启动选择虚构示例「小满协作」。客户在手机上打开审稿链接，遇到注册页就退了出去，最后靠截图交付意见。你的团队需要判断，免注册审稿值得做吗？
 
@@ -47,7 +49,7 @@
 
 ## 安装
 
-需要 **macOS 14 或以上版本**。从 [Releases](https://github.com/yxl-lab/Roadsprig/releases) 下载通用 DMG 和同名 SHA-256 校验文件。将两个文件放在同一目录，进入该目录后执行以下命令。
+需要 **macOS 14 或以上版本**。[官网安装说明](https://yxl-lab.github.io/Roadsprig/zh/#install) 提供安装包、校验文件和可复制的校验命令。也可以从 [Releases](https://github.com/yxl-lab/Roadsprig/releases) 下载通用 DMG 和同名 SHA-256 校验文件。将两个文件放在同一目录，进入该目录后执行以下命令。
 
 ~~~sh
 shasum -a 256 -c Roadsprig-1.1.0-universal.dmg.sha256
@@ -71,4 +73,4 @@ swift run Roadsprig
 
 欢迎用中文或英文[分享产品工作中的卡点](https://github.com/yxl-lab/Roadsprig/issues/new/choose)。请用虚构案例替代真实客户资料。也欢迎改进模板、校对本地化表达或提交代码。
 
-[设计调研](docs/DESIGN.md) · [回归记录](docs/VERIFICATION.md) · [后续方向](ROADMAP.md) · [更新日志](CHANGELOG.md) · [隐私与安全](SECURITY.md) · [MIT 许可证](LICENSE)
+[官网源码](website/README.md) · [设计调研](docs/DESIGN.md) · [回归记录](docs/VERIFICATION.md) · [后续方向](ROADMAP.md) · [更新日志](CHANGELOG.md) · [隐私与安全](SECURITY.md) · [MIT 许可证](LICENSE)
