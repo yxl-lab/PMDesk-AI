@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+scratch="$(mktemp -d)"
+trap 'rm -rf "$scratch"' EXIT
+swiftc -parse-as-library -swift-version 5 -O -target "$(uname -m)-apple-macosx14.0" \
+    Sources/Roadsprig/{Model,Library,Sample,Templates,CSV,Store,ReleaseBrief}.swift \
+    Tests/Core/*.swift -o "$scratch/checks"
+"$scratch/checks" "$scratch"

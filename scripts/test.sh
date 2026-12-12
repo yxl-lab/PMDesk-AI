@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+swift build
+./scripts/test-core.sh
+./scripts/test-csv.sh
+./scripts/test-ai.sh
+./scripts/test-editor.sh
+if [[ "${1:-}" == "--ui" ]]; then
+    ./scripts/test-editor.sh --ui
+    ./scripts/test-planning.sh
+    ./scripts/render.sh
+fi
