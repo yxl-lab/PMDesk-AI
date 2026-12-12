@@ -5,35 +5,36 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>$title</title>
   <meta name="description" content="$description">
-  <meta name="theme-color" content="#e3f5e9">
+  <meta name="theme-color" content="#E7F4FF">
   <link rel="canonical" href="$canonical">
   <link rel="alternate" hreflang="en" href="$host">
   <link rel="alternate" hreflang="zh-Hans" href="${host}zh/">
   <link rel="alternate" hreflang="x-default" href="$host">
-  <link rel="icon" type="image/png" href="${base}media/logo.png">
-  <link rel="apple-touch-icon" href="${base}media/logo.png">
+  <link rel="icon" type="image/png" href="${base}media/logo.png?v=$version">
+  <link rel="apple-touch-icon" href="${base}media/logo.png?v=$version">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Roadsprig">
+  <meta property="og:site_name" content="Planstrand">
   <meta property="og:title" content="$title">
   <meta property="og:description" content="$description">
   <meta property="og:url" content="$canonical">
   <meta property="og:locale" content="$locale">
   <meta property="og:locale:alternate" content="$other">
-  <meta property="og:image" content="${host}media/Roadsprig-$lang.png">
+  <meta property="og:image" content="${host}media/Planstrand-$lang.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">$listing</script>
-  <link rel="preload" href="${base}media/alpine.jpg" as="image">
-  <link rel="stylesheet" href="${base}site.css">
-  <script src="${base}site.js" defer></script>
-  <noscript><style>.chapter p[hidden],dialog#install:not([open]){display:block;position:static}.chapter svg,.toggle,.copy{display:none}.navlinks{display:flex}.chapter button,.preview{cursor:default}</style></noscript>
+  <link rel="preload" href="${base}media/strand.jpg" as="image">
+  <link rel="stylesheet" href="${base}site.css?v=$version">
+  <script src="${base}site.js?v=$version" defer></script>
+  <noscript><style>.chapter p[hidden],dialog#install:not([open]){display:block;position:static}.chapter svg,.toggle,.copy,.appearance{display:none}.navlinks{display:flex}.chapter button,.preview{cursor:default}</style></noscript>
 </head>
 <body id="home">
   <a href="#main" class="skip">$skip</a>
   <div class="scenery" aria-hidden="true"></div>
   <header class="wrap">
     $brand
+    <div class="menu-shell">
     <nav aria-label="$top" id="nav" class="navlinks">
       <a href="#workflow">$workflow</a>
       <a href="#features">$features</a>
@@ -45,21 +46,30 @@
       <a href="$repo" class="github" aria-label="GitHub">$i_github<span>GitHub</span></a>
       <button class="toggle" type="button" aria-expanded="false" aria-label="$toggle" aria-controls="nav">$i_menu$i_close</button>
     </div>
+    </div>
   </header>
   <main id="main">
-    <section class="hero">
-      <a class="update" href="#workflow"><span>v$version</span>$new $i_arrow</a>
+    <section class="hero wrap">
+      <div class="hero-text">
+      <a class="update" href="#trace"><span>v$version</span>$new $i_arrow</a>
       <h1>$headline</h1>
       <p class="intro">$intro</p>
       <div class="ctas">$download<a href="#workflow" class="button tour">$demo $i_arrow</a></div>
       <p class="support"><span>$os</span><a href="#install" data-install>$installLabel</a></p>
+      </div>
+      <div class="showcase">
       <button class="hero-view" data-view="0" type="button" aria-label="$zoom · $alt">
         <span class="window">
           <span class="macbar" aria-hidden="true"><i></i><i></i><i></i></span>
-          <img src="$today" width="1180" height="770" fetchpriority="high" alt="$alt">
+          <img src="$today" data-light="$today" data-dark="$todayDark" width="1180" height="770" fetchpriority="high" alt="$alt">
         </span>
         <span class="expand">$i_expand</span>
       </button>
+      <div class="appearance" role="group" aria-label="$appearance">
+        <button type="button" aria-pressed="true" data-theme="light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>$light</button>
+        <button type="button" aria-pressed="false" data-theme="dark"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>$dark</button>
+      </div>
+      </div>
     </section>
     <section id="workflow" class="wrap section">
       <div class="heading">
@@ -70,6 +80,19 @@
       <div class="process">
         <div class="chapters">$panels</div>
         <div class="previews">$panelsImages</div>
+      </div>
+    </section>
+    <section id="trace" class="section">
+      <div class="wrap guide">
+        <div>
+          <span class="kicker">$traceLabel</span>
+          <h2>$traceTitle</h2>
+          <p>$traceCopy</p>
+          <span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>L</kbd>$traceShortcut</span>
+        </div>
+        <button class="preview trace-shot" type="button" data-view="6" aria-label="$zoom · $traceLabel">
+           <img loading="lazy" width="790" height="608" src="$traceImage" alt="$traceAlt"><span>$i_expand</span>
+        </button>
       </div>
     </section>
     <section id="features" class="section">
@@ -83,7 +106,7 @@
       <div>$questions</div>
     </section>
     <section class="closing">
-      <img src="${base}media/logo.png" width="84" height="84" alt="" loading="lazy">
+      <img src="${base}media/logo.png?v=$version" width="84" height="84" alt="" loading="lazy">
       <h2>$ready</h2>
       <p>$free</p>
       <div class="ctas">$download<a href="$repo" class="button repo">$i_github GitHub</a></div>
@@ -92,7 +115,7 @@
   </main>
   <footer class="wrap">
     $brand
-    <nav aria-label="Roadsprig">
+    <nav aria-label="Planstrand">
       <a href="$repo/blob/main/LICENSE">$license</a><a href="$repo/blob/main/SECURITY.md">$privacy</a>
       <a href="$release">$changelog</a><a href="$guide">$guideLabel</a><a href="$repo">GitHub $i_external</a>
     </nav>
@@ -103,10 +126,11 @@
     <p class="requirements">v$version · $os</p>
     <div class="file-links">$download<a class="checksum" href="$checksum">$checksumText $i_external</a></div>
     <p>$installCopy</p>
-    <div class="command"><code>shasum -a 256 -c Roadsprig-$version-universal.dmg.sha256</code>
+    <div class="command"><code>shasum -a 256 -c Planstrand-$version-universal.dmg.sha256</code>
       <button class="copy" type="button" data-copy="$copy" data-done="$copied" aria-live="polite">$copy</button>
     </div>
     <p>$installSecond</p>
+    <p class="upgrade"><strong>$upgradeTitle</strong> $upgrade</p>
     <p class="caution">$caution</p>
     <div class="help"><a href="https://support.apple.com/$appleLang/102445">$appleGuide $i_external</a>
       <a href="$repo/blob/main/$sourcePath">$source $i_external</a></div>

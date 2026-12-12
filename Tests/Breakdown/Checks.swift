@@ -55,7 +55,9 @@ struct BreakdownChecks {
         print("Passed bilingual spec extraction, exclusions, milestone selection and duplicate preview")
 
         let scratch = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
-        let defaults = UserDefaults(suiteName: "RoadsprigBreakdown-\(UUID())")!
+        let suite = "PlanstrandBreakdown-\(UUID())"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
         for zh in [false, true] {
             let url = scratch.appending(path: zh ? "zh.sqlite" : "en.sqlite")
             let store = Store(url: url, defaults: defaults)

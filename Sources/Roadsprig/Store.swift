@@ -3,7 +3,7 @@ import UniformTypeIdentifiers
 
 enum Panel: Identifiable {
     case edit(Item)
-    case preferences, palette
+    case preferences, palette, links
     case product(Bool)
     case assistant
     case trace(UUID)
@@ -13,6 +13,7 @@ enum Panel: Identifiable {
         case .edit(let item): return item.id.uuidString
         case .preferences: return "preferences"
         case .palette: return "palette"
+        case .links: return "links"
         case .product: return "product"
         case .assistant: return "assistant"
         case .trace: return "trace"
@@ -51,14 +52,17 @@ final class Store: ObservableObject {
     var current: Product? { library.current }
     var items: [Item] { current?.items ?? [] }
     var available: Bool { current != nil && panel == nil }
+    // Shared with Roadsprig 1.x so an upgrade opens the existing library in place.
     static let folder = URL.applicationSupportDirectory.appending(path: "Roadsprig", directoryHint: .isDirectory)
+
+    static let databaseURL = folder.appending(path: "Library.sqlite")
 
     init(url: URL? = nil, defaults: UserDefaults = .standard) {
         self.defaults = defaults
         language = defaults.string(forKey: "language") ?? "auto"
         theme = defaults.string(forKey: "theme") ?? "auto"
         do {
-            let db = try Vault(url: url ?? Self.folder.appending(path: "Library.sqlite"))
+            let db = try Vault(url: url ?? Self.databaseURL)
             vault = db
             library = try db.read()
             reindex()
@@ -178,7 +182,7 @@ final class Store: ObservableObject {
     func export(csv: Bool) {
         let dialog = NSSavePanel()
         dialog.allowedContentTypes = [csv ? .commaSeparatedText : .json]
-        dialog.nameFieldStringValue = csv ? "Roadsprig.csv" : "Roadsprig-\(Date.now.ISO8601Format().prefix(10)).json"
+        dialog.nameFieldStringValue = csv ? "Planstrand.csv" : "Planstrand-\(Date.now.ISO8601Format().prefix(10)).json"
         guard dialog.runModal() == .OK, let url = dialog.url else { return }
         do {
             if csv, let current {

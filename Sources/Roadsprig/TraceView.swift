@@ -116,7 +116,7 @@ struct TraceView: View {
     func export(_ brief: ReleaseBrief) {
         let dialog = NSSavePanel()
         dialog.allowedContentTypes = [UTType(filenameExtension: "md") ?? .plainText]
-        dialog.nameFieldStringValue = "Roadsprig-brief.md"
+        dialog.nameFieldStringValue = PlanstrandIdentity.name(zh) + (zh ? "-发布简报.md" : "-brief.md")
         guard dialog.runModal() == .OK, let url = dialog.url else { return }
         do { try brief.markdown(includeQuotes: quotes).write(to: url, atomically: true, encoding: .utf8) } catch {
             problem = error.localizedDescription

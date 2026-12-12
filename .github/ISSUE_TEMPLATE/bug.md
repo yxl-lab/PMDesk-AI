@@ -1,13 +1,14 @@
 ---
 name: Report a bug / 反馈问题
-about: Help us reproduce an unexpected result / 帮助我们复现异常
+about: Help us reproduce a problem in Planstrand / 帮助我们复现主线中的问题
 title: ""
 ---
-<!-- Remove personal data, customer quotes and API keys. 请先移除个人资料、客户原话和密钥。 -->
+<!-- Remove private data, API keys and customer quotes. 请移除个人资料、密钥和客户原话。 -->
+<!-- For security reports, see SECURITY.md. 安全漏洞请按 SECURITY.md 私下报告。 -->
 
 ### What happened? / 实际表现
 
-### Steps using a sample product / 用示例产品复现
+### Steps to reproduce with Canopy or 小满协作 / 用示例产品复现
 
 1.
 2.
@@ -17,6 +18,7 @@ title: ""
 
 ### Environment / 使用环境
 
-- Roadsprig version
-- macOS version and chip
-- Interface language and region
+- Planstrand version / 主线版本
+- Previous version if upgrading / 如涉及升级，请注明旧版本
+- macOS version and chip / macOS 版本和芯片
+- Interface language and region / 界面语言和地区

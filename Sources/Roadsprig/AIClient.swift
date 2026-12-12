@@ -36,6 +36,7 @@ struct AIConfiguration: Codable, Equatable, Sendable {
     var model: String
     var output: AIOutput = .app
 
+    // Preserve the v1.1 preference domain and the saved endpoint when upgrading.
     static let preference = "roadsprig.ai.configuration.v1"
 
     static func saved(in defaults: UserDefaults = .standard) -> Self? {
@@ -82,7 +83,7 @@ enum AIError: Error, Equatable {
         case .key:
             return zh ? "请检查此地址的 API 密钥。" : "Check the API key for this endpoint."
         case .keychain:
-            return zh ? "无法访问钥匙串，请检查是否已解锁并授权访问。" : "Unlock Keychain and allow Roadsprig to access the key."
+            return zh ? "请解锁钥匙串，允许「主线」访问密钥。" : "Unlock Keychain and allow Planstrand to access the key."
         case .invalidResponse:
             return zh
                 ? "未收到有效文本，请检查接口是否兼容 Chat Completions。"
@@ -107,7 +108,8 @@ enum AIError: Error, Equatable {
 actor AIKeys {
     static let shared = AIKeys()
 
-    private func query(_ url: URL) -> [String: Any] {
+    // The service and full endpoint identify existing secrets independently of the display name.
+    static func query(_ url: URL) -> [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: "Roadsprig AI",
@@ -116,7 +118,7 @@ actor AIKeys {
     }
 
     func read(_ url: URL) throws -> String {
-        var search = query(url)
+        var search = Self.query(url)
         search[kSecReturnData as String] = true
         var item: CFTypeRef?
         let status = SecItemCopyMatching(search as CFDictionary, &item)
@@ -127,7 +129,7 @@ actor AIKeys {
     }
 
     func store(_ value: String, for url: URL) throws {
-        let match = query(url)
+        let match = Self.query(url)
         let changes = [kSecValueData as String: Data(value.utf8)]
         var status = SecItemUpdate(match as CFDictionary, changes as CFDictionary)
         if status == errSecItemNotFound {
@@ -137,7 +139,7 @@ actor AIKeys {
     }
 
     func remove(_ url: URL) throws {
-        let status = SecItemDelete(query(url) as CFDictionary)
+        let status = SecItemDelete(Self.query(url) as CFDictionary)
         guard status == errSecSuccess || status == errSecItemNotFound else { throw AIError.keychain }
     }
 }

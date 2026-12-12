@@ -14,7 +14,7 @@ struct PlanningChecks {
     static func main() throws {
         NSApplication.shared.setActivationPolicy(.prohibited)
         let scratch = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
-        let suite = "Roadsprig.PlanningTests." + UUID().uuidString
+        let suite = "Planstrand.PlanningTests." + UUID().uuidString
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
 

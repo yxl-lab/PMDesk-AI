@@ -1,0 +1,8 @@
+﻿kind,title,body,source,tags,stage,owner,due,reach,impact,confidence,effort,date,value,unit,target
+"feedback","同步反馈","The label said ""Roadsprig"", twice.
+是在路芽里看到的。","Support","Beta;同步","active","","","","","","","","","",""
+"idea","Review on mobile","","","","review","PM","2027-01-15","900.0","2.0","80.0","3.0","","","",""
+"spec","Mobile review","## Goal
+Reduce friction.","","","done","","","","","","","","","",""
+"metric","首审完成率","","","","active","","","","","","","2027-01-14","40.0","%","60.0"
+"metric","首审完成率","","","","active","","","","","","","2027-01-15","57.5","%","60.0"

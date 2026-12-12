@@ -78,9 +78,9 @@ struct PlanningView: View {
     private func stageColor(_ stage: Stage) -> Color {
         switch stage {
         case .todo: return .secondary
-        case .active: return .blue
+        case .active: return .leaf
         case .review: return .violet
-        case .done: return .leaf
+        case .done: return .dim
         }
     }
 
@@ -201,7 +201,7 @@ struct PlanningView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(zh ? "如何评估需求优先级" : "Compare backlog items").font(.headline)
                     Text(zh ? "覆盖人数 × 影响程度 × 置信度 ÷ 投入人月" : "Reach × Impact × Confidence ÷ Effort")
-                        .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.sprig)
+                        .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.leaf)
                     Text(
                         zh
                             ? "以一个季度为周期，估算能触达多少人、对单个用户的帮助有多大，再按证据的可信程度折算。投入按整支团队的总人月计算。"
@@ -464,6 +464,7 @@ struct PlanningView: View {
 
     // A restored product can retain all of the original item IDs. Bind each
     // drag to its product so a drop cannot modify another copy of that item.
+    // Preserve the v1.x transfer format across the name change.
     func dragToken(_ task: Item) -> String {
         "roadsprig-task-\(store.current?.id.uuidString ?? "")-\(task.id.uuidString)"
     }

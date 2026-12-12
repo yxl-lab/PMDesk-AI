@@ -215,7 +215,7 @@ struct RecordRow: View {
                     .foregroundStyle(item.stage == .done ? Color.leaf : Color.dim)
             }.menuStyle(.borderlessButton).fixedSize()
             Menu {
-                Button((zh ? "转为" : "Create linked ") + next.single(zh)) { store.create(next, from: item) }
+                Button((zh ? "新建关联" : "Create linked ") + next.single(zh)) { store.create(next, from: item) }
                 Button(zh ? "编辑与关联…" : "Edit & link…") { store.open(id: item.id) }
                 Button(item.pinned ? (zh ? "取消置顶" : "Unpin") : (zh ? "置顶" : "Pin")) {
                     var changed = item
@@ -260,6 +260,8 @@ struct Palette: View {
             add(kind.name(zh), kind.icon, go) { store.go(kind) }
             add((zh ? "新建" : "New ") + kind.single(zh), "plus", zh ? "新建" : "Create") { store.create(kind) }
         }
+        add(zh ? "主线追踪" : "Trace links", "point.3.connected.trianglepath.dotted", "⇧ ⌘ L") { store.panel = .links }
+        add(zh ? "AI 助手" : "AI assistant", "sparkles", zh ? "打开" : "Open") { store.panel = .assistant }
         add(zh ? "设置与数据" : "Settings & data", "gearshape", "⌘ ,") { store.panel = .preferences }
         return results
     }

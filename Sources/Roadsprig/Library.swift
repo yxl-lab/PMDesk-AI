@@ -7,7 +7,7 @@ enum LibraryError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalid: return "The library is invalid or requires a newer version. / 数据无效或需要新版应用。"
-        case .conflict: return "Another window changed this library. Reopen Roadsprig. / 数据已在其他窗口修改，请重新打开应用。"
+        case .conflict: return "Another window changed this library. Reopen Planstrand. / 产品库已在其他窗口修改，请重新打开「主线」。"
         case .storage(let detail): return detail
         }
     }

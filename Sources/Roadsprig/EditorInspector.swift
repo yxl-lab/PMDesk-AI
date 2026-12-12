@@ -356,7 +356,7 @@ private struct EditorLinkPicker: View {
                                     Image(systemName: item.kind.icon).frame(width: 20)
                                     Text(item.title).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
                                     Image(systemName: checked ? "checkmark.circle.fill" : "circle")
-                                        .foregroundStyle(checked ? Color.sprig : Color.secondary)
+                                        .foregroundStyle(checked ? Color.leaf : Color.secondary)
                                 }
                                 .padding(7)
                                 .background(

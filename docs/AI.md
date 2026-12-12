@@ -1,8 +1,8 @@
-# Optional AI · 可选的 AI 助手
+# AI in Planstrand · 主线的 AI 助手
 
 ## Connect a model
 
-All core features run offline. Open the AI model panel in settings or the product assistant in the editor. Pick a preset or enter a full OpenAI-compatible Chat Completions URL and a model ID supported by your provider.
+All core features run offline. Open **Settings & data → AI model** or click **Ask AI** in the editor. Pick a preset or enter a full OpenAI-compatible Chat Completions URL and a model ID supported by your provider.
 
 | Provider | Endpoint | Model example |
 | --- | --- | --- |
@@ -18,17 +18,21 @@ All core features run offline. Open the AI model panel in settings or the produc
 
 The active model, URL and language live in app preferences. API keys are stored separately in [macOS Keychain](https://developer.apple.com/documentation/security/using-the-keychain-to-manage-user-secrets), scoped to each full endpoint. Neither is included in workspace exports. Changing the endpoint clears a typed key. Leaving the field blank reuses the saved key for that endpoint. To delete an old key, enter the corresponding URL and select **Remove key**. The provider controls its own retention and billing. Check its policies before sending customer data.
 
-If a request fails, check the URL, model access, local server, key and quota. A compatible endpoint must accept text messages with system and user roles and return non-streaming text in `choices[0].message.content`. No additional server is required for Roadsprig. Run `./scripts/test-ai.sh` to check the integration against a loopback fixture using Python 3 and Swift, without any provider account or Keychain access.
+If a request fails, check the URL, model access, local server, key and quota. A compatible endpoint must accept text messages with system and user roles and return non-streaming text in `choices[0].message.content`. Planstrand itself needs no server. Run `./scripts/test-ai.sh` to check the integration against a loopback fixture using Python 3 and Swift, without any provider account or Keychain access.
+
+**Upgrading from Roadsprig?** Planstrand still uses the Keychain service `Roadsprig AI`. Check the saved endpoint and model before sending your first request. Removing a key also affects the old app on this Mac.
 
 ## 使用自己的模型
 
-日常工作无需联网。打开设置里的「AI 模型」，或在编辑器中进入「产品助手」。可以点选上表中的预设，也可以自行填写兼容 Chat Completions 的完整接口地址和模型名称。
+日常工作无需联网。进入「设置与数据 → AI 模型」，或在编辑器中打开「产品助手」。可以点选上表中的预设，也可以自行填写兼容 Chat Completions 的完整接口地址和模型名称。
 
 1. 想在本机处理访谈资料时，先启动 Ollama，填入已下载到这台 Mac 上的模型名称，密钥可留空。若有离线要求，请确认本机服务不会将请求转发到云端。
 2. 使用云端模型时，核对 HTTPS 地址后再填写该服务的 API 密钥。地址不能包含账号、密码或查询参数，应用会拒绝重定向。仅 localhost、127.0.0.1 或 ::1 可使用 HTTP。
 3. 选择默认输出语言。「测试连接」仅发送“Reply with OK.”，可能产生费用。点击「保存模型设置」后生效。
 4. 在产品助手里载入评审、复盘等模板，也可直接改写指令。输出语言可单独切换。先删去素材中的敏感内容，确认目标接口后点击「发送并生成」。请求包含界面显示的语言规则、指令、编辑后的素材和模型名称。应用不会额外读取其他文件。停止请求无法撤回已发送的内容。
 5. 核对引用和指标数据，再把生成稿复制或插入文档。回到编辑器后记得保存。
+
+从路芽升级后，主线继续使用原来的钥匙串服务 `Roadsprig AI`。首次发送前请核对接口与模型。移除密钥也会影响这台 Mac 上的旧版应用。
 
 应用偏好设置记录当前接口、模型和输出语言。密钥按完整地址单独存入 macOS 钥匙串。工作区导出文件不包含这些配置和密钥。更改地址时会清空尚未保存的密钥，留空则沿用该地址已保存的密钥。若需删除旧密钥，请填回对应的接口地址，再点击「移除密钥」。发送前请了解服务商的计费方式和数据留存政策。
 

@@ -37,11 +37,16 @@ import SwiftUI
         }
         store.language = "en"
         try render(Workspace(store: store), "welcome")
+        store.language = "zh"
+        try render(Workspace(store: store), "welcome-zh", width: 960, height: 640, dark: true)
         for zh in [false, true] {
             store.language = zh ? "zh" : "en"
             precondition(store.add(Sample.product(zh: zh)))
             let prefix = store.language + "-"
-            try render(Workspace(store: store), prefix + "today", dark: zh)
+            try render(Workspace(store: store), prefix + "today")
+            try render(Workspace(store: store), prefix + "today-dark", dark: true)
+            try render(LinkExplorer(store: store), prefix + "links", width: 790, height: 608, dark: zh)
+            try render(LinkExplorer(store: store), prefix + "links-alt", width: 790, height: 608, dark: !zh)
             try render(Workspace(store: store), prefix + "compact", width: 960, height: 640, dark: !zh)
             for kind in Kind.allCases {
                 store.go(kind)

@@ -1,4 +1,4 @@
-# Roadsprig website · 路芽官网
+# Planstrand · Workspace for Product Managers / 主线 · 产品经理工作台
 
 [English website](https://yxl-lab.github.io/Roadsprig/) · [中文官网](https://yxl-lab.github.io/Roadsprig/zh/) · [App source](../Sources/Roadsprig/)
 
@@ -23,9 +23,9 @@ python3 website/build.py --check
 python3 -m http.server 9186 --bind 127.0.0.1 -d docs
 ~~~
 
-Open [English](http://127.0.0.1:9186/) and [简体中文](http://127.0.0.1:9186/zh/) to check the tour, screenshot viewer and installation links. Press Ctrl+C to stop the preview.
+Open [English](http://127.0.0.1:9186/) and [简体中文](http://127.0.0.1:9186/zh/) to check the tour, Trace links, the appearance switch and installation links. Press Ctrl+C to stop the preview.
 
-请分别打开两个语言版本，检查演示、截图放大和安装链接。按 Ctrl+C 停止预览。
+请分别打开两个语言版本，检查工作流程、主线追踪、深浅色预览和安装链接。按 Ctrl+C 停止预览。
 
 ## Publish · 发布
 

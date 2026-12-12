@@ -1,12 +1,21 @@
-# Contributing · 参与贡献
+# Contributing to Planstrand · 参与主线开发
 
-English and Chinese are both welcome. A useful first contribution is a short, repeatable example of a product decision that was hard to document. Use fictional data. Remove keys, private URLs and customer details before posting screenshots or logs.
+We welcome issues and pull requests in English and Simplified Chinese. A helpful first contribution is a [workflow example](https://github.com/yxl-lab/Roadsprig/issues/new/choose). What decision were you trying to make? Where did you lose track of the evidence? Use a fictional product such as Canopy and remove customer details, private URLs and keys from logs and screenshots.
 
-1. Fork the repository and create a topic branch. See [Development](docs/DEVELOPMENT.md) for build and test commands.
-2. Keep a change focused on one workflow. For new record types, cover storage compatibility, bidirectional links, templates, search and CSV. Document any migration and provide a rollback path.
-3. When copy changes, write for each locale. Check long titles, small windows, dark appearance and keyboard access. Avoid translating customer text or changing user data on a locale switch.
-4. Run the tests and explain what you verified. Include a before/after view for visible changes. Keep generated disk images, personal databases, local settings and model responses out of Git.
+1. Fork the repository and create a topic branch. See the [development guide](docs/DEVELOPMENT.md) for build and test commands. Discuss major changes to storage, protocols or dependencies in an issue first.
+2. Keep each change focused on one workflow. For new record types, check storage compatibility, links in both directions, search, templates and CSV. Document migration and rollback if the data format changes. Preserve existing Roadsprig libraries, settings and Keychain identifiers.
+3. Write for each language in its own context. Check long titles, narrow windows, dark appearance and keyboard access. Switching languages must leave saved records intact.
+4. Run the relevant tests and report what you checked and what remains untested. For visible changes, include before and after screenshots using fictional data. Keep generated disk images, personal databases, local settings and model responses out of Git.
 
-Contributions are under the repository's MIT license. Raise a design issue before large protocol, storage or dependency changes. For security reports use [the private reporting guidance](SECURITY.md).
+Contributions use the [MIT license](LICENSE). For vulnerabilities, follow the [private reporting instructions](SECURITY.md).
 
-欢迎使用中文提交问题和代码。请从一个具体工作场景出发，使用虚构数据说明遇到的困难。涉及文案时，请同时检查中英文语境、紧凑窗口、深色模式和键盘操作。修改存储结构需说明迁移与回退方式。提交前运行[开发指南](docs/DEVELOPMENT.md)中的测试，注明覆盖范围。请勿提交真实客户资料、密钥、数据库、模型输出或安装包。贡献采用仓库内的 MIT 许可证。
+## 中文贡献指南
+
+欢迎用中文或英文[提出问题或分享工作场景](https://github.com/yxl-lab/Roadsprig/issues/new/choose)。可以用「小满协作」举例，说明当时需要做什么决定、在哪一步找不到依据。截图和日志请先去掉客户资料、私有链接及密钥。
+
+1. Fork 仓库后新建分支，参照[开发说明](docs/DEVELOPMENT.md)构建和测试。涉及存储结构、协议或依赖的大改动，请先开议题讨论。
+2. 每次提交聚焦一个场景。新增记录类型时，请检查存储兼容性、双向关联、搜索、模板及 CSV 导入导出。数据格式变更需要说明迁移与回退方案。请保留旧版路芽的产品库路径、配置和钥匙串标识。
+3. 中英文文案分别按使用习惯撰写，检查长标题、窄窗口、深色模式和键盘操作。切换界面语言应保留用户原文。
+4. 提交时写明已验证的范围和未覆盖的情况。界面改动请附上使用虚构数据的前后对比图。请勿提交安装包、个人数据库、本机设置或模型回复。
+
+贡献采用仓库的 [MIT 许可证](LICENSE)。发现安全漏洞请按[安全说明](SECURITY.md)私下报告。

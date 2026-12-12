@@ -10,7 +10,8 @@ final class EditorQuitGuard: NSObject, NSApplicationDelegate {
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard let zh = Self.unsaved.values.first else { return .terminateNow }
         let alert = NSAlert()
-        alert.messageText = zh ? "要放弃更改并退出路芽吗？" : "Discard your changes and quit Roadsprig?"
+        let name = PlanstrandIdentity.name(zh)
+        alert.messageText = zh ? "放弃更改并退出「\(name)」？" : "Discard your changes and quit \(name)?"
         alert.informativeText =
             zh ? "记录尚未保存。继续编辑即可返回并保存。" : "Your changes haven’t been saved. Keep editing to go back and save them."
         alert.addButton(withTitle: zh ? "继续编辑" : "Keep Editing")
@@ -106,7 +107,7 @@ struct EditorView: View {
         }
         .onDisappear { EditorQuitGuard.unsaved[item.id] = nil }
         .sheet(isPresented: $assistant) {
-            AIAssistantView(zh: zh, context: assistantContext, onInsert: append)
+            AIAssistantView(zh: zh, context: assistantContext, onInsert: append).tint(Color.sprig)
         }
         .sheet(isPresented: $history) {
             EditorHistory(revisions: draft.revisions, zh: zh) { revision in

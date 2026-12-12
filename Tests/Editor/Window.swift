@@ -61,7 +61,7 @@ enum EditorWindowChecks {
         guard let screen = NSScreen.main, screen.visibleFrame.width >= 1050, screen.visibleFrame.height >= 732 else {
             throw Failure("Use a Mac with at least 1050 × 732 available points")
         }
-        let suite = "RoadsprigEditor-\(UUID())"
+        let suite = "PlanstrandEditor-\(UUID())"
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = Store(url: scratch.appending(path: "Library.sqlite"), defaults: defaults)

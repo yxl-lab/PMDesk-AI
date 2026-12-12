@@ -19,8 +19,8 @@ struct AISettingsView: View {
             Label(zh ? "AI 模型" : "AI model", systemImage: "sparkles").font(.headline)
             Text(
                 zh
-                    ? "使用你自己的 API 密钥或本机模型。只有点击测试或发送时，才会请求该服务。"
-                    : "Use your own key or a local model. Roadsprig contacts the service only when you test or send."
+                    ? "使用自己的 API 密钥或本机模型。「主线」仅在你测试连接或发送素材时访问该服务。"
+                    : "Use your own key or a local model. Planstrand contacts the service only when you test or send."
             )
             .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
 
@@ -93,7 +93,13 @@ struct AISettingsView: View {
             }
             Text(zh ? "API 密钥" : "API key").fontWeight(.medium)
             SecureField(
-                zh ? "留空沿用此地址的密钥，本机可不填" : "Leave blank to reuse this endpoint’s key. Optional locally.", text: $newKey
+                zh ? "留空沿用此地址的密钥，本机可不填" : "Leave blank to reuse this endpoint’s key. Optional locally.",
+                text: Binding(
+                    get: { newKey },
+                    set: {
+                        newKey = $0
+                        feedback = ""
+                    })
             )
             .accessibilityLabel(zh ? "API 密钥" : "API key")
             Text(

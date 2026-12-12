@@ -42,11 +42,19 @@ steps.forEach((button, i) => {
     }
   });
 });
-one('.update').addEventListener('click', () => choose(2));
+const heroImage = one('.hero-view img');
+const themes = all('[data-theme]');
+function setAppearance(theme) {
+  const dark = theme === 'dark';
+  heroImage.src = heroImage.dataset[theme];
+  one('.window').classList.toggle('dark', dark);
+  themes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.theme === theme)));
+}
+themes.forEach(button => button.addEventListener('click', () => setAppearance(button.dataset.theme)));
 const language = one('.language');
 const languagePath = language.getAttribute('href');
 function syncLanguageLink() {
-  const hash = ['#workflow', '#features', '#faq', '#install'].includes(location.hash) ? location.hash : '';
+  const hash = ['#workflow', '#trace', '#features', '#faq', '#install'].includes(location.hash) ? location.hash : '';
   language.setAttribute('href', languagePath + hash);
 }
 syncLanguageLink();

@@ -1,8 +1,8 @@
-# Work with CSV · 批量导入与导出
+# Planstrand CSV guide · 主线批量导入与导出
 
 ## Capture a round of customer calls
 
-Save a UTF-8 CSV file with a header row. Pick the destination product in Roadsprig before importing. Omit `kind` for feedback. A quote, comma or line break inside a cell requires double quotes around the cell. Double any literal quote. Standard CRLF and LF files both work, with or without the UTF-8 byte order mark.
+Save a UTF-8 CSV file with a header row. Select the destination product in Planstrand and choose **Settings & data → Data → Import CSV…**. Omit `kind` for feedback. A quote, comma or line break inside a cell requires double quotes around the cell. Double any literal quote. Standard CRLF and LF files both work, with or without the UTF-8 byte order mark.
 
 ```csv
 title,body,source,tags,owner,due
@@ -37,11 +37,11 @@ Use one row per observation. Importing the same file again appends the rows agai
 | date, value | 日期，数值 | YYYY-MM-DD and a finite number / 日期和数值需成对填写 |
 | unit, target | 单位，目标值 | Optional / 可选 |
 
-**Export** includes one product, with one row per reading. CSV is a flat interchange format. Use JSON backups for links, revision history, full timestamps and IDs. To reduce [spreadsheet formula risk](https://owasp.org/www-community/attacks/CSV_Injection), Roadsprig quotes fields and prefixes formula-like text with an apostrophe, which remains on reimport. When working with untrusted CSVs, import text as text in your spreadsheet. Applications vary in how they handle escapes after saving.
+**Export** includes one product, with one row per reading. CSV is a flat interchange format. Use JSON backups for links, revision history, full timestamps and IDs. To reduce [spreadsheet formula risk](https://owasp.org/www-community/attacks/CSV_Injection), Planstrand quotes fields and prefixes formula-like text with an apostrophe, which remains on reimport. When working with untrusted CSVs, import text as text in your spreadsheet. Applications vary in how they handle escapes after saving.
 
 ## 从反馈整理到效果复盘
 
-选择要导入的产品，准备带表头的 UTF-8 CSV 文件。中英文表头均可。未填写类型的普通记录会进入「用户反馈」。正文含英文逗号、双引号或换行时，请用英文双引号包住整个单元格，正文中的每个双引号写两次。
+准备带表头的 UTF-8 CSV 文件。在主线中切换到目标产品，再点「设置与数据 → 数据 → 导入 CSV…」。中英文表头均可。未填写类型的普通记录会进入「用户反馈」。正文含英文逗号、双引号或换行时，请用英文双引号包住整个单元格，正文中的每个双引号写两次。
 
 ```csv
 标题,正文,来源,标签,负责人,截止日期

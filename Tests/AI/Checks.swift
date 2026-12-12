@@ -1,4 +1,5 @@
 import Foundation
+import Security
 
 @main
 struct AIChecks {
@@ -32,10 +33,26 @@ struct AIChecks {
             fatalError("invalid key")
         } catch { check(error as? AIError == .key, "header characters") }
 
-        let suite = "RoadsprigAI.Tests." + UUID().uuidString
+        let suite = "PlanstrandAI.Tests." + UUID().uuidString
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         check(AIConfiguration.saved(in: defaults) == nil, "opt-in")
+        // The old preference payload and Keychain identity must survive the rename. Constructing a
+        // lookup dictionary here does not call SecItemCopyMatching or touch any user's credentials.
+        let oldConfig =
+            #"{"endpoint":"https://model.example.org/lab/v1/chat/completions","model":"fixture","output":"chinese"}"#
+        defaults.set(Data(oldConfig.utf8), forKey: "roadsprig.ai.configuration.v1")
+        guard let restored = AIConfiguration.saved(in: defaults) else { fatalError("Missing v1.1 model settings") }
+        let restoredURL = try restored.address()
+        check(restored.model == "fixture" && restored.output == .chinese, "v1.1 model and independent output")
+        let query = AIKeys.query(restoredURL)
+        check(query[kSecClass as String] as? String == kSecClassGenericPassword as String, "v1.1 key class")
+        check(query[kSecAttrService as String] as? String == "Roadsprig AI", "v1.1 Keychain service")
+        check(
+            query[kSecAttrAccount as String] as? String == "https://model.example.org/lab/v1/chat/completions",
+            "v1.1 keys remain scoped to the full endpoint")
+        check(AIError.message(AIError.keychain, zh: true).contains("主线"), "localized key access guidance")
+        check(AIError.message(AIError.keychain, zh: false).contains("Planstrand"), "English key access guidance")
         var saved = AIProfile.deepSeek.settings
         saved.output = .english
         try saved.save(in: defaults)

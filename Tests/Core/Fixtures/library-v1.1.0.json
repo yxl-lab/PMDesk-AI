@@ -1,0 +1,153 @@
+{
+  "products" : [
+    {
+      "id" : "12DA1800-0100-4000-8000-000000000008",
+      "items" : [
+
+      ],
+      "name" : "Archive",
+      "vision" : ""
+    },
+    {
+      "id" : "12DA1800-0100-4000-8000-000000000007",
+      "items" : [
+        {
+          "body" : "The label said \"Roadsprig\", twice.\n是在路芽里看到的。",
+          "confidence" : 80,
+          "effort" : 1,
+          "id" : "12DA1800-0100-4000-8000-000000000001",
+          "impact" : 1,
+          "kind" : "feedback",
+          "links" : [
+            "12DA1800-0100-4000-8000-000000000002"
+          ],
+          "owner" : "",
+          "pinned" : false,
+          "reach" : 100,
+          "readings" : [
+
+          ],
+          "revisions" : [
+
+          ],
+          "source" : "Support",
+          "stage" : "active",
+          "tags" : [
+            "Beta",
+            "同步"
+          ],
+          "target" : 100,
+          "title" : "同步反馈",
+          "unit" : "",
+          "updated" : 1799971200
+        },
+        {
+          "body" : "",
+          "confidence" : 80,
+          "due" : 1799971200,
+          "effort" : 3,
+          "id" : "12DA1800-0100-4000-8000-000000000002",
+          "impact" : 2,
+          "kind" : "idea",
+          "links" : [
+            "12DA1800-0100-4000-8000-000000000001",
+            "12DA1800-0100-4000-8000-000000000003"
+          ],
+          "owner" : "PM",
+          "pinned" : true,
+          "reach" : 900,
+          "readings" : [
+
+          ],
+          "revisions" : [
+
+          ],
+          "source" : "",
+          "stage" : "review",
+          "tags" : [
+
+          ],
+          "target" : 100,
+          "title" : "Review on mobile",
+          "unit" : "",
+          "updated" : 1799971200
+        },
+        {
+          "body" : "## Goal\nReduce friction.",
+          "confidence" : 80,
+          "effort" : 1,
+          "id" : "12DA1800-0100-4000-8000-000000000003",
+          "impact" : 1,
+          "kind" : "spec",
+          "links" : [
+            "12DA1800-0100-4000-8000-000000000002",
+            "12DA1800-0100-4000-8000-000000000004"
+          ],
+          "owner" : "",
+          "pinned" : false,
+          "reach" : 100,
+          "readings" : [
+
+          ],
+          "revisions" : [
+            {
+              "body" : "路芽 · Roadsprig",
+              "date" : 1799884800,
+              "id" : "12DA1800-0100-4000-8000-000000000006",
+              "title" : "Review v1"
+            }
+          ],
+          "source" : "",
+          "stage" : "done",
+          "tags" : [
+
+          ],
+          "target" : 100,
+          "title" : "Mobile review",
+          "unit" : "",
+          "updated" : 1799971200
+        },
+        {
+          "body" : "",
+          "confidence" : 80,
+          "effort" : 1,
+          "id" : "12DA1800-0100-4000-8000-000000000004",
+          "impact" : 1,
+          "kind" : "metric",
+          "links" : [
+            "12DA1800-0100-4000-8000-000000000003"
+          ],
+          "owner" : "",
+          "pinned" : false,
+          "reach" : 100,
+          "readings" : [
+            {
+              "date" : 1799884800,
+              "value" : 40
+            },
+            {
+              "date" : 1799971200,
+              "value" : 57.5
+            }
+          ],
+          "revisions" : [
+
+          ],
+          "source" : "",
+          "stage" : "active",
+          "tags" : [
+
+          ],
+          "target" : 60,
+          "title" : "首审完成率",
+          "unit" : "%",
+          "updated" : 1799971200
+        }
+      ],
+      "name" : "Roadsprig study",
+      "vision" : "研究路芽"
+    }
+  ],
+  "selection" : "12DA1800-0100-4000-8000-000000000007",
+  "version" : 1
+}

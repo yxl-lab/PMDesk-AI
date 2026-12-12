@@ -2,7 +2,9 @@
 import argparse
 import json
 import plistlib
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 from string import Template
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,7 +13,7 @@ HOST = 'https://yxl-lab.github.io/Roadsprig/'
 REPO = 'https://github.com/yxl-lab/Roadsprig'
 VERSION = plistlib.loads((ROOT / 'Info.plist').read_bytes())['CFBundleShortVersionString']
 RELEASE = f'{REPO}/releases/tag/v{VERSION}'
-DMG = f'{REPO}/releases/download/v{VERSION}/Roadsprig-{VERSION}-universal.dmg'
+DMG = f'{REPO}/releases/download/v{VERSION}/Planstrand-{VERSION}-universal.dmg'
 ICONS = {
     'apple': '<path fill="currentColor" stroke="none" d="M17.05 12.54c.03 3.2 2.79 4.26 2.82 4.27-.03.08-.44 1.52-1.45 3.01-.88 1.3-1.79 2.6-3.23 2.63-1.42.03-1.88-.84-3.5-.84-1.61 0-2.12.81-3.46.87-1.39.05-2.46-1.4-3.35-2.69-1.82-2.63-3.22-7.44-1.36-10.68C4.45 7.5 6.1 6.48 7.9 6.46c1.36-.03 2.65.92 3.49.92.82 0 2.38-1.14 4.02-.97.69.03 2.61.28 3.84 2.1-.1.06-2.23 1.31-2.2 4.03M14.4 4.68c.74-.9 1.24-2.16 1.1-3.41-1.07.04-2.37.72-3.14 1.62-.69.79-1.29 2.09-1.13 3.3 1.18.09 2.43-.6 3.17-1.51Z"/>',
     'github': '<path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.19c-3.23.7-3.91-1.35-3.91-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.09 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.39.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11.08 11.08 0 0 1 5.82 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.15v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>',
@@ -26,7 +28,6 @@ ICONS = {
     'languages': '<path d="M2 6h12M8 3v3m4 0c-1 6-5 10-10 12M5 9c1 3 3.5 6 6.2 7.7M13 21l4.4-11L22 21m-7.8-3h6.6"/>',
     'spark': '<path d="M10 4c1 6 2 8 8 9-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-9Zm9-2v6m-3-3h6"/>',
     'book': '<path d="M3 5a10 10 0 0 1 9 1 10 10 0 0 1 9-1v14a10 10 0 0 0-9 1 10 10 0 0 0-9-1zM12 6v14"/>',
-    'leaf': '<path d="M20.5 3C17 5 9 2 5 8a7 7 0 0 0 10 10c5-3 5-10 5.5-15ZM3 21 14 10"/>',
 }
 
 def icon(name):
@@ -43,8 +44,8 @@ def build(zh):
     code = t('en', 'zh-Hans')
     guide = f"{REPO}/blob/main/docs/GUIDE{t('', '.zh-CN')}.md"
     canonical = HOST + t('', 'zh/')
-    title = t('Roadsprig — A local-first Mac workspace for product managers',
-              '路芽 Roadsprig — 产品经理的本地 Mac 工作台')
+    title = t('Planstrand · Workspace for Product Managers on Mac',
+              '主线 · 产品经理工作台 | Planstrand for Mac')
     description = t('Follow customer feedback into a spec, plan tasks and check what changed after release. Free, open source and built for macOS.',
                     '从用户原话追到上线结果。在本机记录反馈、评估需求、编写 PRD、拆分任务和复盘指标。原生 macOS 应用，开源免费，支持中英文和自带密钥接入 AI。')
     steps = [
@@ -83,10 +84,13 @@ def build(zh):
            '用 Ollama 运行本机模型，或用自己的密钥接入兼容服务。发给服务商前可修改指令和素材，密钥存放在 macOS 钥匙串。'),
          f'{REPO}/blob/main/docs/AI.md', t('Connect a model','配置 AI 助手'))
     ]
+    upgrade = t('Back up your library to JSON and quit Roadsprig before opening Planstrand. It uses your existing library and preferences on this Mac. Use one version at a time.',
+                '先在旧版导出 JSON 备份并退出路芽，再打开主线。新版会沿用这台 Mac 上的产品库和偏好设置，请勿同时运行两个版本。')
     faqs = [
-        (t('Is Roadsprig free?', '路芽可以免费使用吗？'),
-         t(f'Yes. Roadsprig is open source under the <a href="{REPO}/blob/main/LICENSE">MIT license</a>. No subscription or sign-in is required. If you connect a paid AI provider, it may bill you for requests.',
-           f'可以。路芽按 <a href="{REPO}/blob/main/LICENSE">MIT 许可证</a>开源，无需订阅或注册。只有在你主动接入收费的模型服务时，服务商才可能按请求计费。')),
+        (t('I use Roadsprig. How do I upgrade?', '正在用路芽，如何升级到主线？'), upgrade),
+        (t('Is Planstrand free?', '主线可以免费使用吗？'),
+         t(f'Yes. Planstrand is open source under the <a href="{REPO}/blob/main/LICENSE">MIT license</a>. No subscription or sign-in is required. If you connect a paid AI provider, it may bill you for requests.',
+           f'可以。主线按 <a href="{REPO}/blob/main/LICENSE">MIT 许可证</a>开源，无需订阅或注册。只有在你主动接入收费的模型服务时，服务商才可能按请求计费。')),
         (t('Which Macs are supported?', '支持哪些 Mac？'),
          t('The universal download includes Apple silicon and Intel builds for macOS 14 Sonoma or later. There are no Windows, Linux or mobile editions.',
            '通用安装包同时包含 Apple 芯片和 Intel 版本，需要 macOS 14 Sonoma 或更新系统。目前没有 Windows、Linux 或手机端。')),
@@ -98,20 +102,22 @@ def build(zh):
          t('Yes. Search, RICE scoring, task extraction, charts and release briefs all run locally. A connected model only receives a request when you explicitly test the connection or send a prompt.',
            '可以。搜索、RICE 评分、任务拆分、趋势图和发布简报都能离线使用。只有主动测试连接或发送指令时，应用才会请求你配置的模型服务。')),
         (t('Does it sync my work across devices?', '工作资料能在不同设备间同步吗？'),
-         t('Roadsprig is a single-user workspace. There is no background sync or live collaboration. Use a JSON backup to move your library between Macs. The database and exports are unencrypted. Protect them as you would your original notes.',
+         t('Planstrand is a single-user workspace. There is no background sync or live collaboration. Use a JSON backup to move your library between Macs. The database and exports are unencrypted. Protect them as you would your original notes.',
            '目前是个人本机工作台，没有云同步或多人实时协作。换 Mac 时请使用 JSON 导出和恢复。数据库和备份文件均未加密，请像保护原始访谈资料一样妥善保管。'))
     ]
 
     def image(name):
-        return f'{base}media/{lang}-{name}.png'
+        return f'{base}media/{lang}-{name}.png?v={VERSION}'
 
     def product(title):
-        return f'<a class="brand" href="#home" aria-label="{title}"><img width="44" height="44" src="{base}media/logo.png" alt="">Roadsprig</a>'
+        name = t('Planstrand','主线')
+        category = t('Workspace for Product Managers','产品经理工作台')
+        return f'<a class="brand" href="#home" aria-label="{title}"><img width="42" height="42" src="{base}media/planstrand.svg" alt=""><b>{name}</b><span>{category}</span></a>'
 
     def download():
         return f'<a class="button download" href="{DMG}">{icon("apple")}{t("Download for Mac","下载 Mac 版")}</a>'
 
-    alt = t('Roadsprig Today showing a release, upcoming tasks, customer feedback and a metric', '今日工作台，包含发布进度、任务、新反馈和关键指标')
+    alt = t('Planstrand Today showing a release, upcoming tasks, customer feedback and a metric', '今日工作台，包含发布进度、任务、新反馈和关键指标')
     zoom = t('Enlarge screenshot','放大查看截图')
     panels = ''
     images = ''
@@ -127,40 +133,48 @@ def build(zh):
 
     cards = ''.join(f'''<article><span class="mark">{icon(glyph)}</span><h3>{name}</h3><p>{copy}</p><a href="{href}">{label} {icon("external")}</a></article>''' for glyph,name,copy,href,label in features)
     questions = ''.join(f'<details><summary>{question}{icon("plus")}</summary><p>{answer}</p></details>' for question,answer in faqs)
-    listing = {'@context':'https://schema.org','@type':'SoftwareApplication','name':'Roadsprig','alternateName':'路芽',
+    listing = {'@context':'https://schema.org','@type':'SoftwareApplication','name':'Planstrand','alternateName':'主线',
                'applicationCategory':'BusinessApplication','operatingSystem':'macOS 14+','softwareVersion':VERSION,
                'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'inLanguage':['en','zh-Hans'],'description':description,
-               'url':canonical,'downloadUrl':DMG,'image':HOST+'media/Roadsprig-'+lang+'.png','license':REPO+'/blob/main/LICENSE'}
+               'url':canonical,'downloadUrl':DMG,'image':HOST+'media/Planstrand-'+lang+'.png','license':REPO+'/blob/main/LICENSE'}
     template = Template((ROOT/'website'/'page.html').read_text())
     html_out = template.substitute(
         code=code, title=title, description=description, canonical=canonical, host=HOST, lang=lang,
         locale=t('en_US','zh_CN'), other=t('zh_CN','en_US'), base=base, listing=json.dumps(listing,ensure_ascii=False),
-        brand=product(t('Roadsprig home','路芽首页')), skip=t('Skip to content','跳到正文'), top=t('Navigation','导航'),
+        brand=product(t('Planstrand · Workspace for Product Managers','主线 · 产品经理工作台')), skip=t('Skip to content','跳到正文'), top=t('Navigation','导航'),
         workflow=t('Workflow','工作流程'), features=t('Features','产品特性'), faq=t('FAQ','常见问题'), faqHeading=t('Frequently asked questions','常见问题'),
         toggle=t('Open menu','展开菜单'), langLink=t('./zh/','../'), langName=t('简体中文','English'), alternate=t('zh-Hans','en'),
         repo=REPO, guide=guide, guideLabel=t('User guide','使用指南'), release=RELEASE, version=VERSION,
-        new=t('Plan tasks from a spec','从 PRD 批量拆分任务'), download=download(),
-        headline=t('From feedback to <em>release.</em>', '从用户反馈<span class="second">到<em>产品上线</em></span>'),
-        intro=t('A native Mac workspace for product managers. Connect customer insights, specs, and the work you ship in one place.',
-                '路芽是为产品经理设计的原生 Mac 工作台。<br>把用户原话、需求文档、迭代任务和上线结果连在一起。'),
-        demo=t('Explore the workflow','查看工作流程'), os=t('macOS 14+ · Apple silicon & Intel','macOS 14 及以上 · Apple 芯片与 Intel'),
+        new=t('Trace links', '主线追踪'), download=download(),
+        headline=t('From request<br>to release.', '从需求到交付，<br>一条主线。'),
+        intro=t('Connect customer feedback, specs and sprint tasks in a native Mac app. See why you shipped and what changed.',
+                '把用户反馈、需求文档和迭代任务串起来。<br>在 Mac 上随时回看决策依据，跟进上线效果。'),
+        demo=t('Take the tour','看工作流程'), os=t('macOS 14+ · Apple silicon & Intel','macOS 14 及以上 · Apple 芯片与 Intel'),
+        todayDark=image('today-dark'), appearance=t('Screenshot appearance','工作台截图外观'),
+        light=t('Light','浅色'), dark=t('Dark','深色'),
+        traceTitle=t('Why did we build this?', '当初为什么做这条需求？'),
+        traceCopy=t('Choose any two records in your product. Planstrand finds a shortest path through the links you saved. Open a record to check the reasoning, or copy the titles for a review.',
+                    '选择同一产品里的两条记录，主线会沿已有的关联找出一条最短路径。逐条打开看依据，或只复制标题带到评审会上。'),
+        traceLabel=t('Trace links','主线追踪'), traceShortcut=t('Open Trace links','打开主线追踪'),
+        traceImage=image('links'), traceAlt=t('From a sign-up complaint to guest review and the first review completion rate', '从客户卡在注册页的反馈，一路追踪到免注册审稿和首审完成率'),
+        upgrade=upgrade, upgradeTitle=t('Upgrading from Roadsprig?', '从路芽升级'),
         installLabel=t('Installation notes','安装说明'), today=image('today'), alt=alt, zoom=zoom,
-        caseTitle=t('Follow a single request.','跟着一条需求走一遍。'),
+        caseTitle=t('Follow one customer request.','跟着一条需求走一遍。'),
         caseIntro=t('Inside Canopy, the included sample product, a studio wants clients to review a draft without creating an account.',
                     '在内置的「小满协作」示例里，一家工作室希望客户无需注册，就能在线审稿。'),
         panels=panels, panelsImages=images, cards=cards, questions=questions,
-        featureHeading=t('Built for your Mac.','为你的 Mac 而生。'),
+        featureHeading=t('Your work, on your Mac.','工作资料，留在自己的 Mac 上。'),
         faqMore=t('Still curious?','想了解更多？'), issues=t('Ask on GitHub','去 GitHub 提问'),
-        ready=t('Start with a customer question.','就从一条用户反馈开始。'),
-        free=t('Free and open source under MIT.','免费使用，按 MIT 许可证开源。'),
+        ready=t('Start with your next request.','就从一条用户反馈开始。'),
+        free=t('Free and open source. No account required.','开源免费，无需注册，下载后即可在本机使用。'),
         license=t('MIT license','MIT 许可证'), privacy=t('Privacy','隐私与安全'), changelog=t('Releases','版本更新'),
         close=t('Close','关闭'), previous=t('Previous screenshot','上一张'), next=t('Next screenshot','下一张'),
         screenshots=t('App screenshots','产品截图'), checksum=DMG+'.sha256',
-        installTitle=t('Install Roadsprig','安装路芽'), checksumText=t('SHA-256 file','SHA-256 校验文件'),
+        installTitle=t('Install Planstrand','安装主线'), checksumText=t('SHA-256 file','SHA-256 校验文件'),
         installCopy=t('Download the universal DMG and its checksum file to the same folder. Run this command in that folder to check file integrity.',
                       '把通用 DMG 和校验文件下载到同一文件夹。在该目录运行下面的命令，检查文件完整性。'),
-        installSecond=t('Open the disk image and drag Roadsprig into Applications. Launch the copy in Applications.',
-                        '打开磁盘映像，将 Roadsprig 拖入「应用程序」，再从「应用程序」中启动。'),
+        installSecond=t('Open the disk image and drag Planstrand into Applications. Launch the copy in Applications.',
+                        '打开磁盘映像，将 Planstrand 拖入「应用程序」，再从「应用程序」中启动。'),
         caution=t('This release is ad hoc signed and <strong>has no Apple notarization</strong>. macOS may block the first launch. Only proceed if you trust the source. A checksum does not verify the publisher.',
                   '此版本采用临时签名，<strong>未经 Apple 公证</strong>，首次启动可能被 macOS 拦截。校验值只能验证文件完整性。请确认来源可信后再打开。'),
         appleGuide=t('Apple’s guidance','Apple 安全说明'), appleLang=t('en-us','zh-cn'), source=t('Build from source','从源码构建'),
@@ -168,6 +182,52 @@ def build(zh):
         languageSwitcher=t('Switch language','切换语言'),
         **{f'i_{key}':icon(key) for key in ICONS})
     return html_out
+
+
+class PageCheck(HTMLParser):
+    """Check both locales offline, including references loaded by the appearance switch."""
+
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        self.ids = set()
+        self.targets = set()
+        self.links = set()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            name = attrs['id']
+            if name in self.ids:
+                raise SystemExit(f'{self.path}: duplicate id {name}')
+            self.ids.add(name)
+        self.targets.update(attrs.get('aria-controls', '').split())
+        for key in ('href', 'src', 'data-light', 'data-dark'):
+            if attrs.get(key):
+                self.links.add(attrs[key])
+        if attrs.get('property') == 'og:image':
+            self.links.add(attrs['content'])
+
+    def verify(self, content):
+        self.feed(content)
+        self.close()
+        base = HOST + self.path.relative_to(SITE).as_posix()
+        for link in self.links:
+            if link.startswith('#'):
+                self.targets.add(link[1:])
+                continue
+            absolute = urljoin(base, link)
+            if not absolute.startswith(HOST):
+                continue
+            local = SITE / urlsplit(absolute[len(HOST):]).path
+            if local.is_dir():
+                local /= 'index.html'
+            if not local.is_file() or not local.stat().st_size:
+                raise SystemExit(f'{self.path}: missing file for {link}')
+        if self.targets - self.ids:
+            raise SystemExit(f'{self.path}: unresolved targets {self.targets - self.ids}')
+        if not {DMG, DMG + '.sha256'} <= self.links:
+            raise SystemExit(f'{self.path}: missing versioned download or checksum')
 
 
 if __name__=='__main__':
@@ -180,6 +240,7 @@ if __name__=='__main__':
         if args.check:
             if path.read_text()!=content:
                 raise SystemExit(f'Out of date: {path}. Run python3 website/build.py.')
+            PageCheck(path).verify(content)
         else:
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text(content)

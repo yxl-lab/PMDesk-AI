@@ -10,6 +10,18 @@ struct CSVChecks {
 
     static func main() throws {
         let original = Product(name: "Project")
+        // Frozen v1.1.0 export of the synthetic product in Tests/Core/Fixtures, normalized to LF.
+        let fixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appending(path: "Fixtures/product-v1.1.0.csv")
+        let legacy = try String(contentsOf: fixture, encoding: .utf8)
+        let imported = try CSV.ingest(legacy, into: original)
+        check(imported.items.map(\.kind) == [.feedback, .idea, .spec, .metric], "v1.1 CSV record kinds")
+        check(imported.items[0].body == "The label said \"Roadsprig\", twice.\n是在路芽里看到的。", "unmodified quotes")
+        check(imported.items[1].stage == .review && imported.items[1].rice == 480, "v1.1 RICE and stage")
+        check(imported.items[3].readings.map(\.value) == [40, 57.5], "v1.1 CSV metric aggregation")
+        check(
+            CSV.export(imported).replacingOccurrences(of: "\r\n", with: "\n") == legacy,
+            "legacy spreadsheet columns, values and escaping round trip")
         let csv =
             "\u{feff}title,body,source,tags,owner,due,extra\r\n"
             + "\"Quotes, commas\",\"One \"\"quote\"\"\r\n二\",Inbox,\"UX,Setup\",Mae,2024-02-29,✓\r\n" + "Second,,,,,,"

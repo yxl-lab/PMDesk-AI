@@ -1,5 +1,13 @@
 # Changelog · 更新日志
 
+## 1.2.0 · Planstrand / 主线
+
+- Roadsprig is now **Planstrand · Workspace for Product Managers**. A folded blue ribbon ties together the Mac icon, welcome screen, Today, light and dark themes and the [bilingual website](https://yxl-lab.github.io/Roadsprig/).
+- Press **⇧⌘L** for **Trace links**. Search two records, trace a shortest path between them, reverse the search, open the evidence or copy a list of record titles and types. Everything runs locally.
+- Existing libraries, preferences and Keychain identifiers stay in place. Save your work, export a backup and quit Roadsprig before starting Planstrand. [Upgrade instructions](docs/GUIDE.md#install-or-upgrade)
+
+路芽更名为 **主线 · 产品经理工作台**。Mac 图标、欢迎页、今日页和[中英文官网](https://yxl-lab.github.io/Roadsprig/zh/)统一采用蓝色折带。按 **⇧⌘L** 打开「主线追踪」，从反馈查到里程碑和指标，或反向追溯决策依据。升级前请保存草稿、导出备份并退出路芽，主线会沿用原产品库。[升级说明](docs/GUIDE.zh-CN.md#安装或从路芽升级)
+
 ## 1.1.0 · First public build
 
 - Plan tasks from an existing spec. Review extracted acceptance criteria, choose a milestone and sprint, and add tasks together. Existing titles are skipped.

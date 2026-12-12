@@ -28,7 +28,7 @@ struct CoreChecks {
 
     static func main() throws {
         // A fresh subfolder and suite keep every run isolated from the installed app.
-        let runID = "Roadsprig.test." + UUID().uuidString
+        let runID = "Planstrand.test." + UUID().uuidString
         let directory = URL(fileURLWithPath: CommandLine.arguments[1]).appendingPathComponent(runID)
         let defaults = UserDefaults(suiteName: runID)!
         defer { defaults.removePersistentDomain(forName: runID) }
@@ -37,6 +37,7 @@ struct CoreChecks {
         try history()
         try backupValidation()
         try persistence(directory, defaults)
+        try compatibility(directory, defaults)
         try workflow(directory, defaults)
         try measure(directory, defaults)
         print("Core checks passed (\(count))")

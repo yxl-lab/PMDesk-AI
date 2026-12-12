@@ -54,9 +54,9 @@ jobs:
           echo "release=v$version" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: Roadsprig-macOS
+          name: Planstrand-macOS
           path: |
-            dist/*.dmg*
+            dist/Planstrand-*.dmg*
             dist/notes.md
           if-no-files-found: error
           retention-days: 7
@@ -71,7 +71,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Roadsprig-macOS
+          name: Planstrand-macOS
       - name: Publish a new tag and verified assets
         env:
           GH_TOKEN: ${{ github.token }}
@@ -80,4 +80,4 @@ jobs:
           set -euo pipefail
           sha256sum -c *.sha256
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Roadsprig $TAG · 路芽" --notes-file notes.md *.dmg *.sha256
+            --title "Planstrand $TAG · 主线" --notes-file notes.md *.dmg *.sha256
