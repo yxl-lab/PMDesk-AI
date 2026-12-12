@@ -5,20 +5,24 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: Publish a new release from main after verification
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   test:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 20
     outputs:
       release: ${{ steps.version.outputs.release }}
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
           persist-credentials: false
       - name: Compile and test
         run: ./scripts/test.sh
@@ -27,18 +31,17 @@ jobs:
       - name: Verify the disk image and both CPU architectures
         run: ./scripts/check-package.sh
       - id: version
-        name: Check for newly added release notes
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'yxl-lab/Roadsprig'
+        name: Require release notes for the app version
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && github.repository == 'yxl-lab/Roadsprig'
         shell: bash
         run: |
           set -euo pipefail
           version=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Info.plist)
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           note="releases/v$version.md"
-          if git diff-tree --no-commit-id -r --diff-filter=A --name-only HEAD | grep -Fxq "$note"; then
-            cp "$note" dist/notes.md
-            echo "release=v$version" >> "$GITHUB_OUTPUT"
-          fi
+          test -s "$note"
+          cp "$note" dist/notes.md
+          echo "release=v$version" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: Roadsprig-macOS
@@ -50,7 +53,7 @@ jobs:
 
   publish:
     needs: test
-    if: needs.test.outputs.release != '' && github.event_name == 'push' && github.repository == 'yxl-lab/Roadsprig' && github.ref == 'refs/heads/main'
+    if: needs.test.outputs.release != '' && github.event_name == 'workflow_dispatch' && inputs.publish && github.repository == 'yxl-lab/Roadsprig' && github.ref == 'refs/heads/main'
     permissions:
       contents: write
     runs-on: ubuntu-latest
